@@ -32,7 +32,7 @@ def tts(ep):
             raise SystemExit(f"TTS failed for line {i}")
 
 def clean(ep):
-    """Trim silence and cut stray trailing blips (a sound after a >=0.25 s gap that lasts < 0.4 s)."""
+    """Trim silence and cut stray trailing blips (a sound after a >=0.25 s gap that lasts < 0.3 s; real words are longer)."""
     L = json.load(open(ep / "lines.json"))
     report = []
     for i in range(len(L)):
@@ -47,7 +47,7 @@ def clean(ep):
             run = run + 1 if q else 0
             if run * 0.02 >= 0.25:
                 rest = len(quiet) - j - 1
-                if 0 < rest * 0.02 < 0.4 and j > len(quiet) * .4:
+                if 0 < rest * 0.02 < 0.3 and j > len(quiet) * .4:
                     cut = (j - run + 1) * w; break
         if cut:
             a = a[:cut + int(sr * .06)]; fade = min(len(a), int(sr * .06)); a[-fade:] *= np.linspace(1, 0, fade)
