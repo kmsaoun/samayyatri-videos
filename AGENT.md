@@ -87,3 +87,11 @@ If any step fails (TTS Space down for >20 min, Buffer error, push refused), do N
 
 ## Experiments
 * About once a week, make a 90–120 s episode (or a 2-parter) instead of 60–75 s, and mention in your message to Khaled that it is a length test.
+
+## Sunday series: "Bina iske kaise jeete?" (How would you live without it?)
+* Every SUNDAY slot (15:00) gets a "Bina iske kaise jeete?" episode instead of Samay Yatra. Mon–Sat = Samay Yatra.
+* Same role-play format and pipeline, but the problem is an everyday modern thing that doesn't exist yet (fridge, clock, AC, soap...).
+  The viewer becomes a real historical role, tries the obvious idea (fails), finds the old method, the science is shown, then "Aur ye sach mein hota tha..." with a verified source.
+* Badge: `BINA ISKE KAISE JEETE? #N`. Take topics from `topics.json → sunday_series.queue`, bump `sunday_series.next`. Episode folder `pipeline/episodes/bikNN`, videos `videos/bikNN_<slug>.mp4`.
+* `pipeline/episodes/bik01/` (fridge, Akbar's abdar) is the reference episode Khaled approved — match its pacing, countdown, and look.
+* Share line idea: "Ye video us dost ko bhejo jo bina <thing> ke ek din nahi reh sakta."

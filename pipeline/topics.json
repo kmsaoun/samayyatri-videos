@@ -98,5 +98,55 @@
    "next_tease": "NEXT YATRA",
    "role": "Wright brothers ke saathi mechanic (Kitty Hawk, 1903)"
   }
- ]
+ ],
+ "sunday_series": {
+  "name": "Bina iske kaise jeete?",
+  "next": 2,
+  "badge_prefix": "BINA ISKE KAISE JEETE? #",
+  "example": "pipeline/episodes/bik01",
+  "queue": [
+   {
+    "n": 2,
+    "topic": "Clock: how people told time without clocks (sundial / water clock ghatika in ancient India)",
+    "role": "Raja ke samay-rakshak (ghatika waale)",
+    "verify": "ghatika water clock: bowl with hole sinks in ~24 minutes"
+   },
+   {
+    "n": 3,
+    "topic": "AC: how Mughal/old Indian homes stayed cool (khus ki tatti wetted screens, thick walls, jaali)",
+    "role": "Shahi mahal ke kaarigar, Delhi garmi",
+    "verify": "Bernier described wetted khus pavilions; evaporative cooling"
+   },
+   {
+    "n": 4,
+    "topic": "Soap: how people washed before soap (reetha/soapnut, shikakai)",
+    "role": "Purane gaon ke dhobi",
+    "verify": "reetha contains saponins"
+   },
+   {
+    "n": 5,
+    "topic": "Toothbrush: datun (neem/babool twig)",
+    "role": "Gurukul ke shishya",
+    "verify": "neem twig chewing stick use"
+   },
+   {
+    "n": 6,
+    "topic": "Refrigerating food without a fridge: pickling with salt/oil, drying (achaar, sun-drying)",
+    "role": "Rasoi ke mukhya baawarchi",
+    "verify": "salt/oil reduce water activity, slows microbes"
+   },
+   {
+    "n": 7,
+    "topic": "Matchbox/lighter: making fire (flint and steel / friction)",
+    "role": "Yatri caravan ka rakhwala",
+    "verify": "flint & steel sparks, tinder"
+   },
+   {
+    "n": 8,
+    "topic": "Mobile phone / message: how messages travelled (pigeon post, harkara runners, dak chowki relays)",
+    "role": "Mughal dak ke harkara",
+    "verify": "dak chowki relay system speed figures"
+   }
+  ]
+ }
 }
