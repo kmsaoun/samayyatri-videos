@@ -12,9 +12,9 @@ Repo: `kmsaoun/samayyatri-videos` (public). It hosts the pipeline (`pipeline/`) 
 * Series name on screen: `SAMAY YATRA #N`. Channel name: Samay Yatri.
 * 60–75 s vertical Short, 1080×1920, 30 fps.
 * Line 0 is always `ये आप हैं।` / `Ye aap hain.` → `SC_intro`.
-* Line 1: a relatable "you" problem that sets up the mystery (2nd person, "aap").
+* Line 1: "you" gets a mission with stakes (see Story rules).
 * Line 2: `... तो घड़ी दबाइए... और चलिए, <N> साल पीछे।` → `SC_portal` (watch tap, then year counter).
-* Lines 3–9: the story. "You" is IN the story (aap dekhte hain / aap naapte hain...). Real science explained simply.
+* Lines 3–9: the story (stakes → failed first try → aha → final surprising fact). "You" is IN the story (aap dekhte hain / aap naapte hain...). Real science explained simply.
 * Last line: a two-sided question to the viewer + `कमेंट में लिखिए, और अगली समय यात्रा के लिए फ़ॉलो कीजिए।` → `SC_cta`.
 * 11 lines total is typical. Narration is spoken Hindi (Devanagari in `lines.json`, column 0) — the voice model needs Devanagari.
   Column 1 is the **Hinglish** caption text, word for word the same sentence.
@@ -25,6 +25,21 @@ Repo: `kmsaoun/samayyatri-videos` (public). It hosts the pipeline (`pipeline/`) 
 * Helpers: `grad([...colors])`, `ground(c1,c2)`, `sun(x,y,r)`, `rays(x,y,alpha,n,rot)`, `sunGlow`, `vignette(a)`, `dust(t)`, `columns(top)`, `palm(x,base,h)`, `arches(y,col)`, `pillar(cx,base,h)`, `qutub(...)`, `earth(cx,cy,r)`, `crownObj`, `goldBar`, `tank`, `sea()`, `stickProp(x,base,h)`, `chip(text,x,y,k,bg,fg,size)`, `bigText(text,y,size,fill)`. Constants: `W=1080,H=1920,FLR=1380` (ground line), `CORAL, INK, GLOW, GOLD, WOOD`, easing `ease, back, clamp, lerp, rng`.
   Look at `pipeline/episodes/ep04/scenes.js` for a full working example (props defined at the top of the file, one scene per line).
 * Chips (on-screen labels) are SHORT Hinglish/English in CAPS, e.g. `7 METER`, `ZANG: 0%`, `DHOOP GHADI!`. Keep chips away from the top badge (y≈140) and from captions (y≈1640).
+
+
+## Story rules — make it a STORY, not a fact list (most important section)
+Every episode follows this arc. A viewer must feel "aage kya hoga?" every few seconds.
+1. **Stakes in line 1.** "You" gets a mission with a consequence: a deadline, a punishment, a danger, people laughing at you.
+   e.g. "Raja ne kaha: kal subah tak jawaab do, warna..." / "Registaan mein paani khatam ho raha hai..." / "Sab aap par hans rahe hain..."
+2. **A ticking clock or a rival.** Someone doubts "you", or time is running out. Use one black stickman as the doubter.
+3. **The obvious answer FAILS (mid-twist, around 40–50 %).** Show the first idea not working before the real answer.
+4. **The "aha" reveal** — the real science, shown visually, explained in one simple sentence.
+5. **Save the most surprising true fact for the end** ("Aur sabse hairaan karne waali baat...").
+6. **One funny beat** per episode (YOU's reaction, the watch misbehaving, the doubter's face).
+7. **Cliffhanger end:** the comment question, then tease the next trip in one line.
+* Big topics may be told in **two parts** (max one 2-parter per week): Part 1 ends right at the mid-twist with "Part 2 kal!". Badge: `SAMAY YATRA #N · PART 1`.
+* Keep sentences short and spoken (how a friend tells a story), never textbook Hindi.
+* Each queue item in topics.json has a `hook` (the stakes idea) and a `twist` — use them, but verify every fact first.
 
 ## Facts — the channel lives or dies on being right
 * Before writing, research the topic with WebSearch (at least 3 searches, prefer encyclopedias, universities, ASI/government, museum sites).

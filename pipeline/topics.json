@@ -1,16 +1,90 @@
-{"next_episode": 5,
+{
+ "next_episode": 5,
  "queue": [
-  {"ep":5,"topic":"Rani ki Vav stepwell, Patan, Gujarat (~1060s CE, Queen Udayamati): 7 storeys down, cooler air & water storage","next_tease":"KAILASA MANDIR"},
-  {"ep":6,"topic":"Kailasa temple, Ellora Cave 16 (~8th c. CE, Rashtrakuta king Krishna I): carved top-down from one rock","next_tease":"ARYABHATA"},
-  {"ep":7,"topic":"Aryabhata (499 CE, Aryabhatiya): Earth rotates on its axis; value of pi approx 3.1416","next_tease":"JANTAR MANTAR"},
-  {"ep":8,"topic":"Jantar Mantar Jaipur (~1730s, Sawai Jai Singh II): Samrat Yantra sundial accurate to ~2 seconds","next_tease":"DHOLAVIRA"},
-  {"ep":9,"topic":"Dholavira (Harappan, Gujarat): reservoirs & water harvesting in a desert","next_tease":"WOOTZ STEEL"},
-  {"ep":10,"topic":"Wootz steel from South India: crucible steel behind famous 'Damascus' swords","next_tease":"SHUNYA (ZERO)"},
-  {"ep":11,"topic":"Brahmagupta (628 CE, Brahmasphutasiddhanta): rules for zero as a number","next_tease":"GUTENBERG"},
-  {"ep":12,"topic":"Gutenberg printing press (~1450, Mainz): movable metal type","next_tease":"GALILEO"},
-  {"ep":13,"topic":"Galileo 1610: telescope reveals Jupiter's moons","next_tease":"PYRAMID"},
-  {"ep":14,"topic":"Great Pyramid of Giza (~2560 BCE): aligned to true north with remarkable accuracy","next_tease":"ANTIKYTHERA"},
-  {"ep":15,"topic":"Antikythera mechanism (~2nd c. BCE): ancient Greek analog 'computer' predicting eclipses","next_tease":"NALANDA"},
-  {"ep":16,"topic":"Nalanda university (5th c. CE onward, Bihar): huge library, students from across Asia","next_tease":"WRIGHT BROTHERS"},
-  {"ep":17,"topic":"Wright brothers 1903, Kitty Hawk: first powered flight, 12 seconds","next_tease":"NEXT YATRA"}
- ]}
+  {
+   "ep": 5,
+   "topic": "Rani ki Vav stepwell, Patan, Gujarat (built ~1060s CE, Queen Udayamati)",
+   "hook": "Registaan mein garmi 45 degree, kuan sookh raha hai; Rani ka hukum: aisa kuan banao jismein garmiyon mein bhi paani aur thandak ho",
+   "twist": "7 manzil neeche thandak — aur ye kuan sadiyon tak mitti mein dabaa raha, baad mein khudaai mein mila (verify dates)",
+   "next_tease": "KAILASA MANDIR"
+  },
+  {
+   "ep": 6,
+   "topic": "Kailasa temple, Ellora Cave 16 (~8th c. CE, Rashtrakuta king Krishna I), carved top-down from one rock",
+   "hook": "Aap mistri ho: ek hi chattan se poora mandir kaatna hai, upar se neeche; ek galti = sab barbaad",
+   "twist": "Lakhon ton patthar hataaya gaya (verify the commonly cited estimate) aur koi jod nahi",
+   "next_tease": "ARYABHATA",
+   "parts": 2
+  },
+  {
+   "ep": 7,
+   "topic": "Aryabhata (499 CE, Aryabhatiya): Earth rotates on its axis; pi approx 3.1416",
+   "hook": "Sab kehte hain aasmaan ghoomta hai; aap kehte ho dharti ghoomti hai, aur log aap par haste hain",
+   "twist": "Ye baat Europe mein Copernicus se lagbhag 1000 saal pehle (verify)",
+   "next_tease": "SUSHRUTA"
+  },
+  {
+   "ep": 8,
+   "topic": "Sushruta Samhita: ancient Indian rhinoplasty using a forehead/cheek skin flap",
+   "hook": "Ek sipahi ki naak kat gayi hai; aapke paas na anesthesia, na hospital",
+   "twist": "Yahi 'Indian method' 1700s-1800s mein British surgeons ne seekha aur Europe le gaye (verify; keep visuals non-graphic)",
+   "next_tease": "JANTAR MANTAR"
+  },
+  {
+   "ep": 9,
+   "topic": "Jantar Mantar Jaipur (~1730s, Sawai Jai Singh II): Samrat Yantra sundial, ~2 s precision",
+   "hook": "Raja ko samay chahiye seconds tak sahi; aapki ghadi ab bhi time nahi batati",
+   "twist": "Duniya ki sabse badi patthar ki dhoop ghadi (verify)",
+   "next_tease": "ANTIKYTHERA"
+  },
+  {
+   "ep": 10,
+   "topic": "Antikythera mechanism (~2nd c. BCE): ancient Greek geared 'computer' for eclipses",
+   "hook": "Samundar ki tali mein 2000 saal purana dooba jahaaz; aap gotakhor ho, andar kuch ajeeb mila",
+   "twist": "Is jaisi gear machine agle ~1000+ saal tak dobara nahi bani (verify)",
+   "next_tease": "WOOTZ STEEL"
+  },
+  {
+   "ep": 11,
+   "topic": "Wootz steel from South India: crucible steel behind famous Damascus swords",
+   "hook": "Yuddh kal hai; aapki talwar toot jaati hai, dushman ki nahi",
+   "twist": "Iska raaz sadiyon tak kho gaya (verify)",
+   "next_tease": "DHOLAVIRA"
+  },
+  {
+   "ep": 12,
+   "topic": "Dholavira (Harappan, Gujarat): reservoirs & water harvesting in a desert",
+   "hook": "Shehar registaan mein hai, baarish saal mein kuch din; paani khatam hua toh shehar khatam",
+   "twist": "Har boond bachaane ke liye pathar ke bade-bade talaab (verify sizes)",
+   "next_tease": "SHUNYA (ZERO)"
+  },
+  {
+   "ep": 13,
+   "topic": "Brahmagupta (628 CE): rules for zero as a number",
+   "hook": "Aapke paas 5 aam hain, 5 kha liye... ab kitne? Us zamaane mein iska koi number nahi tha",
+   "twist": "Zero ke bina aaj ka computer nahi chalta (0 aur 1)",
+   "next_tease": "GALILEO"
+  },
+  {
+   "ep": 14,
+   "topic": "Galileo 1610: telescope reveals Jupiter's moons",
+   "hook": "Sab maante hain har cheez dharti ke chaaron taraf ghoomti hai; aapke haath mein ek naya telescope hai",
+   "twist": "Is sach ki wajah se Galileo ko zindagi bhar ghar mein nazarband rehna pada (verify; stay neutral)",
+   "next_tease": "PYRAMID"
+  },
+  {
+   "ep": 15,
+   "topic": "Great Pyramid of Giza (~2560 BCE): aligned to true north with great accuracy",
+   "hook": "Firaun ka hukum: pyramid bilkul uttar ki taraf, aur aapke paas compass nahi",
+   "twist": "Galti ek degree ke chhote se hisse jitni (verify the figure)",
+   "next_tease": "WRIGHT BROTHERS"
+  },
+  {
+   "ep": 16,
+   "topic": "Wright brothers 1903, Kitty Hawk: first powered flight, 12 seconds",
+   "hook": "Sab kehte hain insaan kabhi nahi udega; aap cycle ki dukaan mein kaam karte ho",
+   "twist": "Pehli udaan sirf 12 second ki thi (verify)",
+   "next_tease": "NEXT YATRA"
+  }
+ ]
+}
