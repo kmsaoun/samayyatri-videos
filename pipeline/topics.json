@@ -1,14 +1,6 @@
 {
- "next_episode": 7,
+ "next_episode": 8,
  "queue": [
-  {
-   "ep": 7,
-   "topic": "Aryabhata (499 CE, Aryabhatiya): Earth rotates on its axis; pi approx 3.1416",
-   "hook": "Sab kehte hain aasmaan ghoomta hai; aap kehte ho dharti ghoomti hai, aur log aap par haste hain",
-   "twist": "Ye baat Europe mein Copernicus se lagbhag 1000 saal pehle (verify)",
-   "next_tease": "SUSHRUTA",
-   "role": "Aryabhata, 23 saal ke ganitagya (Kusumapura, 499 CE)"
-  },
   {
    "ep": 8,
    "topic": "Sushruta Samhita: ancient Indian rhinoplasty using a forehead/cheek skin flap",
