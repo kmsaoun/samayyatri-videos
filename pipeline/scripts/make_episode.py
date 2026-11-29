@@ -78,7 +78,7 @@ def timing(ep):
     json.dump({"dur": dur, "lines": T}, open(ep / "timing.json", "w"))
     (ep / "timing.js").write_text("window.TM=" + json.dumps({"dur": dur, "lines": T}) + ";")
     js = {"badge": cfg["badge"], "year": cfg["year"], "tap": cfg.get("tap", 1.4), "portal": cfg.get("portal", 3.4),
-          "portalLine": cfg.get("portalLine", 2), "question": cfg["question"], "next": cfg["next"], "ctaAt": cfg.get("ctaAt", 4.5)}
+          "portalLine": cfg.get("portalLine", 2), "question": cfg["question"], "next": cfg["next"], "ctaAt": cfg.get("ctaAt", 4.5), "role": cfg.get("role",""), "roleAt": cfg.get("roleAt",1.1), "roleX": cfg.get("roleX",400)}
     (ep / "config.js").write_text("window.CFG=" + json.dumps(js, ensure_ascii=False) + ";")
     html = (ENGINE / "pre.html").read_text() + (ENGINE / "lib_extra.js").read_text() + "\n" + \
            (ep / "scenes.js").read_text() + "\nfunction COVER(){\n" + (ep / "cover.js").read_text() + "\n}\n" + (ENGINE / "post.html").read_text()
@@ -136,7 +136,10 @@ def mix(ep):
     cwd = os.getcwd(); os.chdir(ep)
     m = Mix(D, seed=4); m.air_bed([(0, .2), (D, .2)])
     pl = cfg.get("portalLine", 2)
-    m.sfx("impactglass-light-001", ST[pl] + cfg.get("tap", 1.4), 1.2, 7000, .2, .2, .5); m.whoosh(ST[pl] + cfg.get("portal", 3.4) - .2, g=.45)
+    if pl >= 0:
+        m.sfx("impactglass-light-001", ST[pl] + cfg.get("tap", 1.4), 1.2, 7000, .2, .2, .5); m.whoosh(ST[pl] + cfg.get("portal", 3.4) - .2, g=.45)
+    if cfg.get("role"):
+        m.sfx("impactglass-light-001", cfg.get("roleAt", 1.1) * .6 + .3, 1.2, 7000, .2, .2, .5); m.whoosh(cfg.get("roleAt", 1.1) + .15, g=.4)
     m.sfx("impactglass-light-001", D - 1.6, 1.2, 7000, .2, .2, .5)
     for i in range(1, len(L)): m.whoosh(ST[i] - .15, g=.12)
     for e in cfg.get("sfx", []):  # {"line":k,"at":sec,"kind":"clang|splash|bell|ding|whoosh"}

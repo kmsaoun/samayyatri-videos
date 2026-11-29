@@ -36,3 +36,18 @@ function SC_cta(lt,d,t){grad(['#FFE6C2','#F8CFA0']);rays(540,500,.1,12,t*.05);gr
 function introYou(lt,t,px=540,s=1.2){const k=back(clamp(lt/.4));const p=pose('shock');you(px,FLR,s*k,p,{face:'shock',t,blink:blinkAt(lt)});
  const a=clamp((lt-.2)/.3);if(a>0){x.save();x.globalAlpha=a;x.strokeStyle=CORAL;x.lineWidth=12;x.lineCap='round';const ax=px-290;x.beginPath();x.moveTo(ax,620);x.quadraticCurveTo(ax-10,760,ax+110,820);x.stroke();x.beginPath();x.moveTo(ax+110,820);x.lineTo(ax+65,790);x.moveTo(ax+110,820);x.lineTo(ax+80,862);x.stroke();
  x.font='800 92px "Baloo 2"';x.fillStyle=CORAL;x.textAlign='center';x.lineWidth=12;x.strokeStyle='#fff';x.strokeText('YOU',ax,590);x.fillText('YOU',ax,590);x.restore()}}
+// SC_role(drawBg, youOpts): line 0 "Ye aap hain... ghadi dabaate hi aap ban jaate ho <ROLE>".
+// 0–1.1 s: YOU on cream with the YOU arrow; tap + cyan flash; then the episode's world (drawBg) with YOU now in the role
+// (youOpts = stick props for YOU, e.g. {hammer:1} or {turban:'#E8D9B0'}) and the chip CFG.role (e.g. "AAP = RAJA KE LOHAR · 400 CE").
+function SC_role(drawBg,youOpts={}){return (lt,d,t)=>{const T1=CFG.roleAt||1.1;
+ if(lt<T1){grad(['#FFE6C2','#F8CFA0']);ground('#E6BE8E','#C99B68');const p=lt<T1*.6?pose('wave'):pose('tap');if(lt<T1*.6)p.rH=[100+Math.sin(lt*10)*22,-395];
+  you(540,FLR,1.35*back(clamp(lt/.35)),p,{face:'big',t,boost:lt>T1*.6?clamp((lt-T1*.6)/(T1*.4)):0});
+  x.save();x.globalAlpha=clamp((lt-.15)/.25);x.strokeStyle=CORAL;x.lineWidth=12;x.lineCap='round';x.beginPath();x.moveTo(250,620);x.quadraticCurveTo(240,760,360,820);x.stroke();x.font='800 92px "Baloo 2"';x.fillStyle=CORAL;x.textAlign='center';x.fillText('YOU',250,590);x.restore()}
+ else{drawBg(lt-T1,t);you(CFG.roleX||400,FLR,1.15,lt-T1<.6?pose('shock'):pose('hips'),Object.assign({face:lt-T1<.6?'shock':'proud',t},youOpts));
+  chip(CFG.role||'',W/2,320,clamp((lt-T1-.2)/.2),'#1d1d1f','#FFD23F',50);
+  const f=clamp(1-(lt-T1)/.35);if(f>0){x.fillStyle=`rgba(200,250,255,${f})`;x.fillRect(0,0,W,H)}}
+ vignette(.25)}}
+// countdown(lt,start,label): a 3-2-1 "SOCHO!" timer for the decision beat (draw it on top of the scene).
+function countdown(lt,start,label='SOCHO...'){const k=lt-start;if(k<0||k>3.2)return;const n=3-Math.floor(k);if(n<1)return;
+ x.save();x.translate(W/2,560);const s=1+.25*(1-(k%1));x.scale(s,s);x.fillStyle='rgba(29,29,31,.85)';x.beginPath();x.arc(0,0,110,0,7);x.fill();x.strokeStyle='#FFD23F';x.lineWidth=10;x.beginPath();x.arc(0,0,110,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-(k%1)));x.stroke();
+ x.fillStyle='#FFD23F';x.font='800 130px "Baloo 2"';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),0,8);x.restore();chip(label,W/2,730,1,'#fff','#1d1d1f',46)}

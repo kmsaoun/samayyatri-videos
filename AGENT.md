@@ -11,12 +11,22 @@ Repo: `kmsaoun/samayyatri-videos` (public). It hosts the pipeline (`pipeline/`) 
 
 * Series name on screen: `SAMAY YATRA #N`. Channel name: Samay Yatri.
 * 60–75 s vertical Short, 1080×1920, 30 fps.
-* Line 0 is always `ये आप हैं।` / `Ye aap hain.` — but the FIRST FRAME must already show the mystery/problem: `SC[0]=(lt,d,t)=>{ <draw line 1's problem scene>; introYou(lt,t); }` (use `SC_intro` only if nothing visual fits).
-* Line 1: "you" gets a mission with stakes (see Story rules).
-* Line 2: `... तो घड़ी दबाइए... और चलिए, <N> साल पीछे।` → `SC_portal` (watch tap, then year counter).
-* Lines 3–9: the story (stakes → failed first try → aha → final surprising fact). "You" is IN the story (aap dekhte hain / aap naapte hain...). Real science explained simply.
-* Second-to-last or last line includes ONE share line, e.g. `ये वीडियो उस दोस्त को भेजो जो कहता है हिस्ट्री बोरिंग है।` (Instagram ranks DM sends very high).
-* Last line: a two-sided question to the viewer + `कमेंट में लिखिए, और अगली समय यात्रा के लिए फ़ॉलो कीजिए।` → `SC_cta`.
+* **The viewer IS the main character (role-play).** We never tell a story about someone else ("How did X do Y?").
+  We put the viewer inside it: "Ye aap hain... aur ghadi dabaate hi, aap ban jaate ho <ROLE> — <place>, <year>."
+  From then on the viewer IS that person, with personal stakes, and has to solve the problem. Like "You are a massive
+  coffee company and you have a problem", not "How did Nescafe make coffee popular in Japan?"
+  e.g. "Aap ho Raja Chandragupta ke sabse bade lohar", "Aap ho Rani Udayamati ke mukhya kaarigar", "Aap ho Archimedes".
+* Script beats (11 lines is typical):
+  0. `ये आप हैं... और घड़ी दबाते ही, आप बन जाते हैं <role>!` → `SC[0]=SC_role(drawBg, {props for YOU})`, `CFG.role` chip e.g. `AAP = RAJA KE LOHAR · 400 CE`.
+     (YOU keeps the coral body + watch, and gets ONE role prop: hammer, turban, scroll, crown...)
+  1. The order / problem lands on YOU personally, with a consequence ("Kal subah tak... warna..."). A black stickman (king, boss, rival) gives it.
+  2. Decision beat: "Aap kya karoge? Socho..." — draw `countdown(lt,start)` (3-2-1) so the viewer actually thinks.
+  3. YOU try the obvious answer → it FAILS (show it failing).
+  4–7. YOU find the real solution step by step ("Phir aapko ek idea aata hai..."), the science shown visually.
+  8. Payoff: it works, the rival/king is shocked.
+  9. Reality reveal: "Aur ye sach mein hua tha..." + the most surprising TRUE fact (date, place, what survives today).
+  10. Share line + two-sided question + follow: `ये वीडियो उस दोस्त को भेजो जो... आप होते, तो A या B? कमेंट में लिखिए, और अगली समय यात्रा के लिए फ़ॉलो कीजिए।` → `SC_cta`.
+  `SC_portal` (year counter) is optional now — use it only if a story needs a time jump mid-way.
 * 11 lines total is typical. Narration is spoken Hindi (Devanagari in `lines.json`, column 0) — the voice model needs Devanagari.
   Column 1 is the **Hinglish** caption text, word for word the same sentence.
 * Characters (do not redesign):
@@ -30,7 +40,7 @@ Repo: `kmsaoun/samayyatri-videos` (public). It hosts the pipeline (`pipeline/`) 
 
 ## Story rules — make it a STORY, not a fact list (most important section)
 Every episode follows this arc. A viewer must feel "aage kya hoga?" every few seconds.
-1. **Stakes in line 1.** "You" gets a mission with a consequence: a deadline, a punishment, a danger, people laughing at you.
+1. **Stakes in line 1.** The viewer, in their role, gets a mission with a consequence: a deadline, a punishment, a danger, people laughing at you.
    e.g. "Raja ne kaha: kal subah tak jawaab do, warna..." / "Registaan mein paani khatam ho raha hai..." / "Sab aap par hans rahe hain..."
 2. **A ticking clock or a rival.** Someone doubts "you", or time is running out. Use one black stickman as the doubter.
 3. **The obvious answer FAILS (mid-twist, around 40–50 %).** Show the first idea not working before the real answer.
@@ -55,8 +65,8 @@ Every episode follows this arc. A viewer must feel "aage kya hoga?" every few se
 2. Read `pipeline/topics.json`; take the first queue item whose `ep` == `next_episode`. Research it (see Facts).
 3. Create `pipeline/episodes/epNN/` (two digits) with:
    * `lines.json` — `[[devanagari, hinglish], ...]`
-   * `config.json` — e.g. `{"badge":"SAMAY YATRA #5","year":1060,"portalLine":2,"tap":1.6,"portal":4.0,"gaps":{"0":0.45,"2":1.9},"question":"Aap kya banaate?","next":"KAILASA MANDIR","ctaAt":4.6,"sfx":[{"line":5,"at":3.0,"kind":"bell"}]}`
-     (`year` negative = BCE. `tap`/`portal` = seconds into line 2 where the watch is tapped / the portal starts; set `tap` ≈ when "ghadi dabaaiye" is said, `portal` ≈ 1.6–2.5 s later. `gap` after line 2 must stay ≈1.9 s so the portal has time. sfx kinds: clang, splash, bell, ding, whoosh.)
+   * `config.json` — e.g. `{"badge":"SAMAY YATRA #5","role":"AAP = RANI KE KAARIGAR · 1060 CE","roleAt":1.1,"year":1060,"portalLine":-1,"gaps":{"0":0.45,"2":0.5},"question":"Aap kya banaate?","next":"KAILASA MANDIR","ctaAt":4.6,"sfx":[{"line":5,"at":3.0,"kind":"bell"}]}`
+     (`roleAt` = seconds into line 0 when the watch is tapped (≈ when "ghadi dabaate hi" is said). `portalLine` = -1 when no portal scene is used (otherwise the line index, with `tap`/`portal` seconds and a ≈1.9 s gap after it). `year` negative = BCE. Leave a 3.2 s gap after the decision line so the countdown has room. sfx kinds: clang, splash, bell, ding, whoosh.)
    * `scenes.js` — `const SC=[]; SC[0]=SC_intro; SC[1]=...; SC[2]=SC_portal; ... SC[last]=SC_cta;` one scene function `(lt,d,t)=>{...}` per line (lt = seconds into the scene, d = scene length, t = global time).
    * `cover.js` — body of a function that draws the cover/thumbnail: background, a big prop, YOU shocked (`you(230,FLR+80,1.25,pose('shock'),{face:'shock',t:.5})`), `bigText('LINE ONE',230,160,'#fff'); bigText('LINE TWO?!',410,190,'#FFD23F');`, a yellow chip with the hook and `chip(CFG.badge,...)`. Headline = curiosity, almost-clickbait but TRUE (e.g. "1600 SAAL / ZERO ZANG?!", "PATTHAR KI / GHADI?!").
 4. `python3 pipeline/scripts/make_episode.py pipeline/episodes/epNN --stage tts` (voice via the free VoxCPM Space, reference voice `pipeline/voice/vox_deep.wav`; it retries when the queue is busy). It prints each line's length and auto-cuts stray trailing blips.
