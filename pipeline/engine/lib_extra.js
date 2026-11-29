@@ -31,3 +31,8 @@ function SC_cta(lt,d,t){grad(['#FFE6C2','#F8CFA0']);rays(540,500,.1,12,t*.05);gr
  const k=clamp((lt-1.2)/.3);if(k>0){x.save();x.translate(540,420);x.scale(back(k),back(k));x.fillStyle='#fff';x.beginPath();x.roundRect(-440,-120,880,220,40);x.fill();x.beginPath();x.moveTo(-60,98);x.lineTo(0,170);x.lineTo(40,98);x.fill();
  x.fillStyle='#1d1d1f';let fs=64;x.font=`800 ${fs}px "Baloo 2"`;while(x.measureText(CFG.question).width>820){fs-=2;x.font=`800 ${fs}px "Baloo 2"`}x.textAlign='center';x.textBaseline='middle';x.fillText(CFG.question,0,-10);x.restore()}
  chip('AGLI YATRA: '+CFG.next,W/2,690,clamp((lt-CFG.ctaAt)/.2),'#1d1d1f','#FFD23F',50);vignette(.2)}
+// introYou: YOU pops in with the "YOU" arrow over ANY background. Use it in SC[0] after drawing the mystery scene:
+//   SC[0]=(lt,d,t)=>{ /* draw line-1's problem scene here */ introYou(lt,t); };
+function introYou(lt,t,px=540,s=1.2){const k=back(clamp(lt/.4));const p=pose('shock');you(px,FLR,s*k,p,{face:'shock',t,blink:blinkAt(lt)});
+ const a=clamp((lt-.2)/.3);if(a>0){x.save();x.globalAlpha=a;x.strokeStyle=CORAL;x.lineWidth=12;x.lineCap='round';const ax=px-290;x.beginPath();x.moveTo(ax,620);x.quadraticCurveTo(ax-10,760,ax+110,820);x.stroke();x.beginPath();x.moveTo(ax+110,820);x.lineTo(ax+65,790);x.moveTo(ax+110,820);x.lineTo(ax+80,862);x.stroke();
+ x.font='800 92px "Baloo 2"';x.fillStyle=CORAL;x.textAlign='center';x.lineWidth=12;x.strokeStyle='#fff';x.strokeText('YOU',ax,590);x.fillText('YOU',ax,590);x.restore()}}

@@ -11,10 +11,11 @@ Repo: `kmsaoun/samayyatri-videos` (public). It hosts the pipeline (`pipeline/`) 
 
 * Series name on screen: `SAMAY YATRA #N`. Channel name: Samay Yatri.
 * 60–75 s vertical Short, 1080×1920, 30 fps.
-* Line 0 is always `ये आप हैं।` / `Ye aap hain.` → `SC_intro`.
+* Line 0 is always `ये आप हैं।` / `Ye aap hain.` — but the FIRST FRAME must already show the mystery/problem: `SC[0]=(lt,d,t)=>{ <draw line 1's problem scene>; introYou(lt,t); }` (use `SC_intro` only if nothing visual fits).
 * Line 1: "you" gets a mission with stakes (see Story rules).
 * Line 2: `... तो घड़ी दबाइए... और चलिए, <N> साल पीछे।` → `SC_portal` (watch tap, then year counter).
 * Lines 3–9: the story (stakes → failed first try → aha → final surprising fact). "You" is IN the story (aap dekhte hain / aap naapte hain...). Real science explained simply.
+* Second-to-last or last line includes ONE share line, e.g. `ये वीडियो उस दोस्त को भेजो जो कहता है हिस्ट्री बोरिंग है।` (Instagram ranks DM sends very high).
 * Last line: a two-sided question to the viewer + `कमेंट में लिखिए, और अगली समय यात्रा के लिए फ़ॉलो कीजिए।` → `SC_cta`.
 * 11 lines total is typical. Narration is spoken Hindi (Devanagari in `lines.json`, column 0) — the voice model needs Devanagari.
   Column 1 is the **Hinglish** caption text, word for word the same sentence.
@@ -66,10 +67,13 @@ Every episode follows this arc. A viewer must feel "aage kya hoga?" every few se
 8. Schedule in Buffer (organization "My organization" `6b0a97bc15e103588b7aaffe`):
    * YouTube channel `6b0c20b58541f09ecbe3c594`: `create_post` with `schedulingType:"automatic"`, `mode:"customScheduled"`, `dueAt` = today 15:00 Europe/Copenhagen (if it is already past 14:30, use tomorrow 15:00 and say so), asset video URL, `metadata.youtube = {type:"short", title:<TITLE>, categoryId:"27", privacy:"public", madeForKids:false, notifySubscribers:true}`, text = description.
    * Instagram channel `6b0c21c88541f09ecbe3cc37`: same time, asset video with `metadata.thumbnailOffset = cover_offset_ms`, `metadata.instagram = {type:"reel", shouldShareToFeed:true}` (no firstComment — free plan), text = caption.
-   * TITLE: short Hindi question in Devanagari + `| English keyword`, like the big Hindi channels: `1600 साल से इस Iron Pillar पर जंग क्यों नहीं लगी? | Delhi Iron Pillar`. Under 70 characters.
+   * TITLE: short Hindi question in Devanagari + `| English keyword`, like the big Hindi channels: `1600 साल से इस Iron Pillar पर जंग क्यों नहीं लगी? | Delhi Iron Pillar`. Under 70 characters. Best patterns (from the niche's biggest hits): `दुनिया/भारत का पहला ... कैसे बना?` (only when it is TRUE), `<year> में ... कैसे ...?`, `... क्यों ...?`, and `(Part 1)` for 2-parters.
    * Description: 2 sentences in Hinglish (keyword in the first sentence, mention "Samay Yatra #N") + exactly 3 hashtags (`#Topic #Science|#History #SamayYatra`).
-   * IG caption: one hook line under 125 characters that does NOT give the answer + the comment question + 3 lowercase hashtags.
+   * IG caption: one hook line under 125 characters that does NOT give the answer and contains the words people would search for (e.g. "Konark sun temple", "ancient India science") + a share line ("Us dost ko bhejo jo...") + the A/B question + 3 lowercase hashtags.
    * Never put "AI" or "Claude" in titles/captions.
 9. Finish with a short message to Khaled (Hinglish/English, no Devanagari): episode number + topic, scheduled time, the title (with a Hinglish reading), and the **pinned comment** text for him to post by hand (two-sided A/B question with emojis). Mention anything you were unsure about.
 
 If any step fails (TTS Space down for >20 min, Buffer error, push refused), do NOT post something broken: leave a Buffer **draft** if you can, and tell Khaled exactly what failed.
+
+## Experiments
+* About once a week, make a 90–120 s episode (or a 2-parter) instead of 60–75 s, and mention in your message to Khaled that it is a length test.
