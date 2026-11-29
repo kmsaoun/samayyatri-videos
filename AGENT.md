@@ -88,10 +88,14 @@ If any step fails (TTS Space down for >20 min, Buffer error, push refused), do N
 ## Experiments
 * About once a week, make a 90–120 s episode (or a 2-parter) instead of 60–75 s, and mention in your message to Khaled that it is a length test.
 
-## Sunday series: "Bina iske kaise jeete?" (How would you live without it?)
-* Every SUNDAY slot (15:00) gets a "Bina iske kaise jeete?" episode instead of Samay Yatra. Mon–Sat = Samay Yatra.
+## Series schedule (decided by Khaled, 29 Nov 2026)
+* **Until Fri 4 Dec 2026:** Samay Yatra episodes every day (ep04 on 30 Nov is already scheduled; the task fills 1–4 Dec with ep05–ep08).
+* **From Sat 5 Dec 2026:** switch to **"Bina iske kaise jeete?" (How would you live without it?) EVERY DAY**, numbered #1, #2, #3...
+  #1 (fridge, pipeline/episodes/bik01) is already scheduled for 5 Dec, so the task starts at #2 on 6 Dec.
+  Samay Yatra only comes back if Khaled asks (e.g. after comparing numbers).
 * Same role-play format and pipeline, but the problem is an everyday modern thing that doesn't exist yet (fridge, clock, AC, soap...).
   The viewer becomes a real historical role, tries the obvious idea (fails), finds the old method, the science is shown, then "Aur ye sach mein hota tha..." with a verified source.
-* Badge: `BINA ISKE KAISE JEETE? #N`. Take topics from `topics.json → sunday_series.queue`, bump `sunday_series.next`. Episode folder `pipeline/episodes/bikNN`, videos `videos/bikNN_<slug>.mp4`.
+* Badge: `BINA ISKE KAISE JEETE? #N`. Topics from `topics.json → sunday_series.queue` (the name is historical; it is now the daily series), bump `sunday_series.next`, and append new everyday-object topics when fewer than 5 remain (glasses, umbrella, calculator, mirror, lock & key, paper, shampoo, mosquito repellent, map/GPS...). Episode folder `pipeline/episodes/bikNN`, videos `videos/bikNN_<slug>.mp4`.
 * `pipeline/episodes/bik01/` (fridge, Akbar's abdar) is the reference episode Khaled approved — match its pacing, countdown, and look.
 * Share line idea: "Ye video us dost ko bhejo jo bina <thing> ke ek din nahi reh sakta."
+* Big objects can be told in parts (Part 1 / Part 2) like the top channels — max one 2-parter a week.
