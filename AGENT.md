@@ -99,3 +99,9 @@ If any step fails (TTS Space down for >20 min, Buffer error, push refused), do N
 * `pipeline/episodes/bik01/` (fridge, Akbar's abdar) is the reference episode Khaled approved — match its pacing, countdown, and look.
 * Share line idea: "Ye video us dost ko bhejo jo bina <thing> ke ek din nahi reh sakta."
 * Big objects can be told in parts (Part 1 / Part 2) like the top channels — max one 2-parter a week.
+
+## Colour rule (from Khaled, 29 Nov) — applies to every new video, 2D or 3D
+* Bina iske #1 (fridge, 3D) was approved but is **too red overall**. Do not repeat that palette.
+* Each episode gets its OWN dominant palette that contrasts with the previous episode (e.g. cool blue/teal night, green garden, white marble + turquoise, golden desert, purple dusk). Keep red as an accent only (banners, YOU's hoodie), never the main wall/floor colour.
+* Within a video, alternate warm and cool locations so shots don't all look the same.
+* Reference 3D episode: videos/bik01_fridge_3d.mp4 (source: s3d/index4.html style — characters as cutout cards in a lit 3D set, ink outlines, depth of field, quick-push camera moves).
