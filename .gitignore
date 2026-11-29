@@ -1,0 +1,15 @@
+pipeline/episodes/*/l*.wav
+pipeline/episodes/*/t*.wav
+pipeline/episodes/*/vo.wav
+pipeline/episodes/*/audio.wav
+pipeline/episodes/*/scenes/
+pipeline/episodes/*/silent.mp4
+pipeline/episodes/*/main.mp4
+pipeline/episodes/*/final.mp4
+pipeline/episodes/*/list.txt
+pipeline/episodes/*/tmp_still.jpg
+pipeline/episodes/*/index.html
+pipeline/episodes/*/timing.js
+pipeline/episodes/*/config.js
+**/.sfxcache/
+__pycache__/

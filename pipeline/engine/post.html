@@ -1,0 +1,8 @@
+// ---------- master ----------
+window.render=function(t){let i=0;while(i<L.length-1&&t>=ST[i+1])i++;const lt=t-ST[i],d=ST[i+1]-ST[i];
+ x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);SC[i](lt,d,t);x.restore();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
+ if(i!==CFG.portalLine||lt<CFG.portal)badge(t);captions(t)};
+window.SCENE_STARTS=ST;
+window.drawCover=function(){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;COVER();return cv.toDataURL('image/jpeg',.93)};
+function bigText(t,y,size,fill,rot=-.03){x.save();x.translate(W/2,y);x.rotate(rot);x.font=`800 ${size}px "Baloo 2"`;let w=x.measureText(t).width;if(w>1000){size=size*1000/w;x.font=`800 ${size}px "Baloo 2"`}x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=size*.22;x.strokeStyle='#111';x.strokeText(t,0,0);x.fillStyle=fill;x.fillText(t,0,0);x.restore()}
+</script></body></html>
