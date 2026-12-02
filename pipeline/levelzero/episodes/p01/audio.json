@@ -1,0 +1,11 @@
+{"music":[{"from":"s1","to":"s5","mood":"sad"},{"from":"s6","to":"s9","mood":"tense"}],
+ "murmur":["s1","s2","s3"],"laughs":[{"shot":"s1","n":6},{"shot":"s2","n":8}],
+ "footsteps":[{"shot":"s3","skip":[1.7,3.0]}],
+ "rain":["s4a","s4b","s5","s6","s7","s8","s9"],
+ "pulse":["s7"],"heartbeat":["s8"],
+ "typing":[{"line":"a1","frac":1,"pitch":1400},{"line":"a2","frac":0.9,"pitch":1400},{"line":"a3","frac":0.95,"pitch":1100}],
+ "sfx":[{"kind":"thud","line":"v1","frac":0.72,"off":0.42},{"kind":"clang","line":"v1","frac":0.72,"off":0.42},
+        {"kind":"hum","shot":"s6","at":0.9},{"kind":"ting","shot":"s6","at":2.0},
+        {"kind":"whoosh","line":"r2","off":-0.3},{"kind":"boom","line":"r2","off":-0.05},
+        {"kind":"alarm","line":"a2","frac":0.74}],
+ "end_hit":true}

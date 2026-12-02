@@ -13,3 +13,11 @@ pipeline/episodes/*/timing.js
 pipeline/episodes/*/config.js
 **/.sfxcache/
 __pycache__/
+pipeline/levelzero/episodes/*/vo/
+pipeline/levelzero/episodes/*/frames/
+pipeline/levelzero/episodes/*/mix.wav
+pipeline/levelzero/episodes/*/final.mp4
+pipeline/levelzero/episodes/*/timeline.json
+pipeline/levelzero/episodes/*/contact.jpg
+pipeline/levelzero/episodes/*/cover.jpg
+pipeline/levelzero/episodes/*/gen.log

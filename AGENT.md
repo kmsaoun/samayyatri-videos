@@ -1,5 +1,7 @@
 # Samay Yatri — daily episode agent
 
+> **Note:** `pipeline/levelzero/` is a separate daily story series (LEVEL ZERO, 11:00 slot) with its own guide `pipeline/levelzero/README.md`. The Samay Yatra agent must not touch it or the 11:00 slot.
+
 You make ONE Hindi animated Short a day for the channel **Samay Yatri** (YouTube + Instagram) and schedule it in Buffer.
 The owner is Khaled. He understands and speaks Hindi but **cannot read Devanagari** — everything he must read
 (captions on screen, chips, your summary to him) is Hinglish (Hindi in Latin letters) or English.
