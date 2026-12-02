@@ -188,3 +188,55 @@ function papaPhoto(){
 <path d="M-30 112 Q0 100 30 112 Q0 122 -30 112Z" fill="#1a1412"/></g>
 ${eyes(-26,26,72,{r:7,brow:'flat'})}<path d="M-14 128 Q0 138 14 128" stroke="#5a2a1a" stroke-width="4" fill="none"/>`;
 }
+/* ROHAN push-up, side view facing right (Part 2). ground y=0. up 0..1 (arms bent..straight), flat 0..1 (collapsed on floor),
+   expr: brow (sad/angry/up/flat), mouthT, tint (app glow), sweat 0..1, bruise 0..1 */
+function rohanPush({up=1,flat=0,expr='sad',mouthT='flat',tint=0,sweat=0,bruise=0}={}){
+  const lr=(a,b,k)=>a+(b-a)*k;
+  const h=lr(95+125*up,40,flat);
+  const F=[-330,-22],S=[150,-h],H=[F[0]+0.42*(S[0]-F[0]),F[1]+0.42*(S[1]-F[1])-8*(1-flat)];
+  const hand=[lr(S[0]+15,S[0]+130,flat),-8];
+  const E=[lr(S[0]-75*(1-up),S[0]+60,flat),lr((S[1]+hand[1])/2-12*(1-up),-26,flat)];
+  const C=[lr(S[0]+82,S[0]+92,flat),lr(S[1]-38,-80,flat)];
+  const tilt=lr(8,-6,flat);
+  const thick=(d,w,c)=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="${w+12}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  const by=-28, B={sad:`M14 ${by+2} Q34 ${by+8} 60 ${by-4}`,angry:`M14 ${by-8} L60 ${by+4}`,up:`M14 ${by} Q36 ${by-16} 62 ${by-6}`,flat:`M14 ${by} L60 ${by}`};
+  let sw='';if(sweat>0)[[-40,-70],[-58,-30],[10,-92]].forEach(([x,y],i)=>{sw+=`<path d="M${x} ${y} q8 14 0 22 q-8 -8 0 -22z" fill="#bfe8ff" stroke="${O}" stroke-width="3" opacity="${sweat}"/>`});
+  return `<g stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="-60" cy="4" rx="${300}" ry="18" fill="#000" opacity=".25"/>
+${thick(`M${F[0]} ${F[1]} L${H[0]} ${H[1]}`,46,'#2c3454')}
+<ellipse cx="${F[0]-16}" cy="-12" rx="34" ry="17" fill="#3a2a22" stroke="${O}" stroke-width="6"/>
+${thick(`M${H[0]} ${H[1]} L${S[0]} ${S[1]}`,84,'#efece4')}
+<path d="M${H[0]+10} ${H[1]+26} L${S[0]-10} ${S[1]+30}" stroke="#d2ccbe" stroke-width="22" fill="none"/>
+${thick(`M${S[0]+30} ${S[1]-10} L${C[0]-20} ${C[1]+40}`,36,'#b87a52')}
+<g transform="translate(${C[0]} ${C[1]}) rotate(${tilt})" stroke="${O}" stroke-width="6">
+<ellipse cx="0" cy="0" rx="72" ry="80" fill="${SK}"/>
+<path d="M-40 -60 Q-80 -20 -70 30 Q-50 70 -10 78 Q-60 30 -40 -60Z" fill="${SKD}" stroke="none"/><ellipse cx="0" cy="0" rx="72" ry="80" fill="none"/>
+<ellipse cx="0" cy="0" rx="69" ry="77" fill="#8fe4ff" opacity="${tint}" stroke="none"/>
+<ellipse cx="-24" cy="6" rx="13" ry="20" fill="${SKD}"/>
+<path d="M-74 14 Q-84 -78 6 -82 Q68 -78 70 -30 L48 -46 L34 -22 L16 -50 L0 -24 L-16 -48 L-30 -22 Q-52 -18 -56 10 Q-64 6 -74 14Z" fill="#1a1412"/>
+<ellipse cx="22" cy="32" rx="18" ry="12" fill="#6a3a7a" opacity="${bruise*.75}" stroke="none"/>
+<path d="M66 4 Q82 18 68 26" fill="${SK}" stroke-width="4"/>
+<rect x="12" y="-22" width="48" height="36" rx="10" fill="#fff" stroke-width="5"/><line x1="12" y1="-6" x2="-18" y2="-4" stroke-width="5"/>
+<circle cx="${expr=='up'?38:42}" cy="-3" r="${expr=='up'?6:8}" fill="${O}" stroke="none"/>
+<path d="${B[expr]||B.sad}" stroke-width="6" fill="none"/>
+</g><g transform="translate(${C[0]} ${C[1]}) rotate(${tilt})">${mouth(46,44,mouthT)}${sw}</g>
+${thick(`M${S[0]} ${S[1]+6} L${E[0]} ${E[1]} L${hand[0]} ${hand[1]-10}`,30,SK)}
+<circle cx="${hand[0]+4}" cy="${hand[1]-4}" r="20" fill="${SKD}" stroke="${O}" stroke-width="6"/>
+</g>`;
+}
+/* PIHU asleep in bed, front view from above (Part 2). head center (0,-30) */
+function pihuSleep({breath=0,smile=true}={}){
+  const b=breath*4;
+  return `<g stroke="${O}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="-330" y="-150" width="660" height="460" rx="36" fill="#4a3c78"/>
+<ellipse cx="0" cy="-40" rx="200" ry="86" fill="#efe6ff"/><path d="M-160 -10 Q0 20 160 -10" fill="none" stroke="#c8bce6" stroke-width="5"/>
+<ellipse cx="-108" cy="-50" rx="28" ry="44" fill="#1a1214" transform="rotate(60 -108 -50)"/><ellipse cx="108" cy="-50" rx="28" ry="44" fill="#1a1214" transform="rotate(-60 108 -50)"/>
+<circle cx="-86" cy="-66" r="10" fill="#e0204a"/><circle cx="86" cy="-66" r="10" fill="#e0204a"/>
+<ellipse cx="0" cy="-30" rx="88" ry="96" fill="${SK}"/><path d="M34 -110 Q92 -70 84 0 Q72 50 30 62 Q72 -10 34 -110Z" fill="${SKD}" stroke="none"/><ellipse cx="0" cy="-30" rx="88" ry="96" fill="none"/>
+<path d="M-90 -30 Q-100 -132 0 -132 Q100 -132 90 -30 Q80 -80 48 -84 Q20 -70 0 -90 Q-20 -70 -48 -84 Q-80 -80 -90 -30Z" fill="#1a1214"/>
+<path d="M-320 ${60-b} Q0 ${30-b} 320 ${60-b} L330 310 L-330 310Z" fill="#ffd040"/>
+<path d="M60 ${45-b} Q200 ${40-b} 320 ${60-b} L330 310 L80 310Z" fill="#e8b020" stroke="none"/><path d="M-320 ${60-b} Q0 ${30-b} 320 ${60-b} L330 310 L-330 310Z" fill="none"/>
+<g stroke="#e8902a" stroke-width="5">${[-220,-110,0,110,220].map(x=>`<line x1="${x}" y1="${110-b}" x2="${x+10}" y2="290"/>`).join('')}</g>
+<circle cx="-60" cy="${62-b}" r="18" fill="${SK}"/>
+</g>${eyes(-32,32,-12,{type:'closed',brow:'up'})}<ellipse cx="-56" cy="22" rx="14" ry="8" fill="#ff7a8a" opacity=".55"/><ellipse cx="56" cy="22" rx="14" ry="8" fill="#ff7a8a" opacity=".55"/>${mouth(0,30,smile?'smile':'flat')}`;
+}
