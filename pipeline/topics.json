@@ -76,16 +76,10 @@
  ],
  "sunday_series": {
   "name": "Bina iske kaise jeete?",
-  "next": 2,
+  "next": 3,
   "badge_prefix": "BINA ISKE KAISE JEETE? #",
   "example": "pipeline/episodes/bik01",
   "queue": [
-   {
-    "n": 2,
-    "topic": "Clock: how people told time without clocks (sundial / water clock ghatika in ancient India)",
-    "role": "Raja ke samay-rakshak (ghatika waale)",
-    "verify": "ghatika water clock: bowl with hole sinks in ~24 minutes"
-   },
    {
     "n": 3,
     "topic": "AC: how Mughal/old Indian homes stayed cool (khus ki tatti wetted screens, thick walls, jaali)",
