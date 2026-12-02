@@ -21,10 +21,16 @@ using the look described in story_bible.md, and keep it for all later parts.
 ## Daily procedure
 1. `cd` into the repo (you have push access). `bash pipeline/levelzero/scripts/setup.sh` (~10 min: torch, voxcpm, models).
 2. Read `state.json` → N = next_part. If N > 20: the season is over — do nothing except tell Khaled. Read Part N in story_bible.md.
-3. **Script.** Write TWO versions of the ~60 s script for Part N from the bible beats (same events, different wording/pacing).
+3. **Script.** Write TWO versions of the script for Part N from the bible beats (same events, different wording/pacing).
    Score each 1–10 on: clarity for a phone viewer who half-listens, hook in first 3 s, twist landing, emotional punch,
-   fits 55–65 s (~130–150 spoken words). Use the higher-scoring one (Khaled finds reading scripts hard and wants you to choose).
-   Short spoken sentences, simple Hindi, the way a friend tells a story. Narrator (N) carries most lines; max 3 speaking characters.
+   story richness. Use the higher-scoring one (Khaled finds reading scripts hard and wants you to choose). Save both + scores
+   in `episodes/pNN/scripts.md`.
+   **More voice, more story (Khaled, 3 Dec, from Part 3 on):** 160–190 spoken words, final video 80–95 s. Narrator talks
+   through the pictures: no stretch longer than ~1.5 s without a voice except the cover, the TING/twist freeze and the end card.
+   Use 4 beats instead of 2–3: add feelings, small concrete details (sounds, what Rohan thinks, what he sees) and a short
+   inner-voice line or two from Rohan, all inside Part N's bible events (never spoil later parts). Max 3 speaking characters,
+   max 2 locations still apply (this overrides the bible's "2–3 beats"). Keep each lines.json row ≤ ~14 words so
+   the caption stays 2–3 lines; more story = more rows, not longer rows. Short spoken sentences, simple Hindi, the way a friend tells a story.
 4. Create `episodes/pNN/` (two digits). Copy `episodes/p01/episode.html` and rewrite:
    - `DUR` defaults, `SPK` (display names), `TXT` (romanized captions, word-for-word the spoken line),
    - the timeline block (`shot(name,len,fn)` + `line(key,at)` — shot lengths derive from voice durations, keep that pattern),
@@ -32,23 +38,33 @@ using the look described in story_bible.md, and keep it for all later parts.
      Part 20 → "SEASON 2 JALD"). Aim for 8–11 shots, camera moves on every shot (`cam()` push-ins, zooms on reactions),
      lip-flap (`flap(G)`) while a character speaks, `ting()` + flash on app moments, panels typed with `typed()`.
    - Write `lines.json` rows `[key, speaker, devanagari, hinglish]` (speakers: N narrator, R Rohan, V Vicky, P Pihu, A app,
-     M Meera, K Kabir, B Baba, S Maa, D Deshpande, X anyone else). Write `gen_lines.json` the same, but split any line
-     longer than ~12 words into `key_1`, `key_2` rows (prep_vo joins them). Numbers in Devanagari words (पाँच, सौ).
+     M Meera, K Kabir, B Baba, S Maa, D Deshpande, X anyone else). Write `gen_lines.json` the same, but split every line
+     into chunks of at most ~6 words at sentence/pause boundaries: `key_1`, `key_2`, `key_3` rows (prep_vo joins them;
+     longer chunks get OOM-killed). No hyphenated words (पुशअप, not पुश-अप). Numbers in Devanagari words (पाँच, सौ).
    - Write `audio.json` (see the header of scripts/audio.py; p01 is the example): music moods per shot range
      (sad / hope / tense / action), rain/murmur ambience, ting, typing on panels, thud/punch/door etc. on actions, end_hit.
 5. Voices: `bash scripts/gen_all.sh episodes/pNN` (one fresh process per line — a second line in one process OOMs).
    Then `python3 scripts/check.py episodes/pNN/vo/*.wav` and compare each transcript with the intended Hindi.
    The model sometimes adds garbled extra words at the end or skips half a line → redo that line:
    `cd episodes/pNN && rm vo/KEY.wav && ONLY=KEY SEED=101 python3 ../../scripts/tts.py` (try seeds 101, 202, 303...).
-   Whisper spelling is loose (गय ते = गए थे) — judge meaning, not spelling. Then `python3 scripts/prep_vo.py episodes/pNN`.
+   Whisper spelling is loose (गय ते = गए थे) — judge meaning, not spelling. Then `python3 scripts/prep_vo.py episodes/pNN`, then speed every final line 15% (the voices are slow; pitch stays):
+   `for k in $(python3 -c "import json;print(' '.join(r[0] for r in json.load(open('episodes/pNN/lines.json'))))"); do ffmpeg -y -loglevel error -i episodes/pNN/vo/$k.wav -af atempo=1.15 /tmp/a.wav && mv /tmp/a.wav episodes/pNN/vo/$k.wav; done`
 6. Check stills: `python3 scripts/render.py episodes/pNN snap 0.5 3 6 ...` (18–24 times spread over the TOTAL it prints) and
    **open contact.jpg with Read and look at it**. Fix: characters cut off or overlapping wrongly, text clipped, black gaps
    (cam() clamps, but check), JS errors, captions covering faces in close-ups. Repeat until clean.
 7. Render: run `python3 scripts/render.py episodes/pNN 0 2` and `... 1 2` in parallel (~5 min), then
-   `python3 scripts/audio.py episodes/pNN` and `bash scripts/finalize.sh episodes/pNN NN`. Look at a few frames of final.mp4.
+   `python3 scripts/audio.py episodes/pNN` (it prints "voice over background"; it must be +13..+17 dB — the voice is meant
+   to be clearly louder than music since Part 3) and `bash scripts/finalize.sh episodes/pNN NN`.
+   **Then the sync check (Khaled, 3 Dec):** `python3 scripts/sync_check.py episodes/pNN`. It must print `SYNC OK`
+   (every voice inside its own shot, no overlaps, each voice found in the final mix within 1 frame of where the picture
+   expects it, no missing frames). Fix every FAIL, and fix dead-air WARNs by adding narration or shortening the pause.
+   Then open EVERY `sync_*.jpg` with Read and check line by line: the right character is on screen, his mouth moves only
+   while he speaks (closed in the "after" frame), the picture shows what the words say (counter/clock/panel numbers match
+   the words), captions match the voice. Fix, re-render the affected frames (delete them from frames/ and re-run render.py),
+   re-run audio/finalize/sync_check until clean. Look at a few frames of final.mp4 too.
    Never post a broken or unchecked video; if something can't be fixed, skip posting and say why.
 8. Publish files: copy `final.mp4` → `videos/lzNN_<slug>.mp4` and `cover.jpg` → `videos/lzNN_cover.jpg`. Do NOT commit
-   `vo/`, `frames/`, `mix.wav`, `final.mp4` inside episodes/ (add them to nothing; delete before commit). Commit the episode
+   `vo/`, `frames/`, `mix.wav`, `final.mp4`, `sync_*.jpg`, `contact.jpg`, `*.log`, `timeline.json` inside episodes/ (add them to nothing; delete before commit). Commit the episode
    source (episode.html, lines.json, gen_lines.json, audio.json) + any lib/ changes. Update `state.json`
    (next_part +1, last_scheduled) and `../published.json` (`{"ep":"lzNN","topic":"LEVEL ZERO Part N: <title>","date":...}`).
    Commit, `git -c push.negotiate=true push origin main`. Video URL = `https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/<COMMIT_SHA>/videos/lzNN_<slug>.mp4`
@@ -64,7 +80,7 @@ using the look described in story_bible.md, and keep it for all later parts.
    * Instagram `6b0c21c88541f09ecbe3cc37`: same time, same asset, metadata.instagram `{type:"reel", shouldShareToFeed:true}`,
      caption like the YouTube text with lowercase hashtags `#levelzero #hindistory #animation #storytime`. No firstComment.
 10. Finish with a short summary for Khaled (Hinglish/English): part number + title, when it goes live, the twist in one line,
-    and anything you had to fix or skip.
+    the video link, the sync-check result, and anything you had to fix or skip.
 
 ## Hard-won lessons (this machine: 2 CPUs, ~6 GB RAM, no GPU, allowlisted network)
 * download.pytorch.org is blocked → torch from PyPI. HuggingFace works only with HF_HUB_DISABLE_XET=1 (setup does it).
@@ -74,7 +90,8 @@ using the look described in story_bible.md, and keep it for all later parts.
   change how characters sound between parts.
 * Part 2 lesson: lines over ~6-8 words (and words with hyphens like पुश-अप) often get OOM-killed mid-generation. Split gen_lines.json
   into short sentence chunks (key_1, key_2, key_3) from the start; gen_all.sh retries killed lines with other seeds.
-* Voices come out slow: Part 2 voice was 70 s before cuts. Keep scripts ~110-120 spoken words, and if TOTAL > ~68 s after
-  prep_vo, speed each final vo/KEY.wav with ffmpeg atempo=1.15 (sounds natural) and/or cut a non-essential line.
+* Voices come out slow, hence the atempo=1.15 step. With it, ~2.1 spoken words per second (Part 2: 110 words = 53 s of voice).
+* audio.py voice level: each line is loudness-normalised + gently compressed, music/ambience ducked 60% under speech.
+  Part 2 (old mix) measured only +7 dB voice over background — that's what Khaled found too quiet.
 * One TTS line takes ~15–35 s of compute (+ ~40 s model load per process). Rendering ~1500 frames with 2 workers ≈ 5 min.
 * `audio.py` normalises; finalize.sh sets −14 LUFS for Shorts.

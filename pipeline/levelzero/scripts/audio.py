@@ -83,6 +83,7 @@ for f in A.get('sfx',[]):
 if A.get('end_hit') and 'end' in SH:
     e=SH['end']['s'];put(mus,e,tone(36.7,3.0,a=.005,r=1.2,h=(1,.6,.3,.2)),.55);put(mus,e,tone(midi(74),3,r=1.5,h=(1,.4)),.10);put(mus,e,tone(midi(77),3,r=1.5,h=(1,.4)),.08)
 put(sfx,0.05,tone(1318,1.2,r=.4),.18)   # cover-frame chime
+VO_RMS,DUCK,BED,SFX=.32,.6,1.0,.8   # Part 3+: louder voice (Khaled, 3 Dec). Older parts used peak-norm, duck .55, bed 1.0
 vo=z()
 for k,v in L.items():
     w,s0=sf.read(f'vo/{k}.wav');w=w if w.ndim==1 else w.mean(1)
@@ -90,7 +91,11 @@ for k,v in L.items():
     w=w/(np.max(np.abs(w))+1e-9)*.9;sp=tl['spk'][k]
     if sp=='A':d=int(.012*sr);w2=w.copy();w2[d:]+=.5*w[:-d];e=int(.11*sr);w2[e:]+=.25*w2[:-e];w=w2/np.max(np.abs(w2))*.9
     if sp in('N','D'):e=int(.07*sr);w2=w.copy();w2[e:]+=.12*w[:-e];w=w2/np.max(np.abs(w2))*.9
+    w=w*(VO_RMS/(np.sqrt(np.mean(w[np.abs(w)>.02]**2))+1e-9));w=np.tanh(1.6*w)/np.tanh(1.6)   # even loudness per line + gentle compression
     put(vo,v['s'],w)
-duck=1-.55*np.clip(lp(np.abs(vo),5)/.15,0,1)
-mix=vo+mus*duck+sfx+amb*duck;mix=mix/np.max(np.abs(mix))*.89
+duck=1-DUCK*np.clip(lp(np.abs(vo),5)/.12,0,1)
+bed=BED*(mus*duck+amb*duck)+SFX*sfx
+def _db(x,m):return 10*np.log10(np.mean(x[m]**2)+1e-12)
+_m=lp(np.abs(vo),5)>.05;print('voice over background: %+.1f dB (aim +13..+17)'%(_db(vo,_m)-_db(bed,_m)))
+mix=vo+bed;mix=mix/np.max(np.abs(mix))*.89
 sf.write('mix.wav',np.stack([mix,mix],1),sr);print('mix.wav',round(len(mix)/sr,1),'s')

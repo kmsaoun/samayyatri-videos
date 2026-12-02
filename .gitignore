@@ -21,3 +21,4 @@ pipeline/levelzero/episodes/*/timeline.json
 pipeline/levelzero/episodes/*/contact.jpg
 pipeline/levelzero/episodes/*/cover.jpg
 pipeline/levelzero/episodes/*/gen.log
+pipeline/levelzero/episodes/*/sync_*.jpg
