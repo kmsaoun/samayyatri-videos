@@ -72,5 +72,9 @@ using the look described in story_bible.md, and keep it for all later parts.
   Voice cloning (reference_wav_path) and multiple lines per process both OOM — keep one line per process.
 * Voices are "described voice + fixed seed per speaker" (tts.py D/SEEDS). Don't change descriptions or seeds: that would
   change how characters sound between parts.
+* Part 2 lesson: lines over ~6-8 words (and words with hyphens like पुश-अप) often get OOM-killed mid-generation. Split gen_lines.json
+  into short sentence chunks (key_1, key_2, key_3) from the start; gen_all.sh retries killed lines with other seeds.
+* Voices come out slow: Part 2 voice was 70 s before cuts. Keep scripts ~110-120 spoken words, and if TOTAL > ~68 s after
+  prep_vo, speed each final vo/KEY.wav with ffmpeg atempo=1.15 (sounds natural) and/or cut a non-essential line.
 * One TTS line takes ~15–35 s of compute (+ ~40 s model load per process). Rendering ~1500 frames with 2 workers ≈ 5 min.
 * `audio.py` normalises; finalize.sh sets −14 LUFS for Shorts.
