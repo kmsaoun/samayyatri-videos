@@ -3,7 +3,7 @@
 #   "sfx":[{"kind":K,"shot":"s2","at":1.2} | {"kind":K,"line":"v1","frac":0.72,"off":0.4}],
 #   "rain":["s4a",...],"murmur":["s1",...],"pulse":["s7"],"heartbeat":["s8"],"typing":[{"line":"a1","frac":1,"pitch":1400}],
 #   "footsteps":[{"shot":"s3","skip":[a,b]}],"laughs":[{"shot":"s2","n":8}],"end_hit":true}
-# kinds: ting (flash chime+boom), thud, clang, whoosh, boom, hum (1.1 s phone buzz), alarm, punch, swoosh, glass, door, crowd_gasp
+# kinds: ting (flash chime+boom), horn (truck, 1.3 s), peep (small car horn), thud, clang, whoosh, boom, hum (1.1 s phone buzz), alarm, punch, swoosh, glass, door, crowd_gasp
 import sys,os,json,numpy as np,soundfile as sf
 from scipy.signal import resample_poly,butter,lfilter
 os.chdir(sys.argv[1]);sr=48000
@@ -79,6 +79,8 @@ for f in A.get('sfx',[]):
     elif k=='swoosh':put(sfx,t,hp(noise(.25)*np.sin(np.linspace(0,np.pi,int(.25*sr))),1500),.15)
     elif k=='glass':[put(sfx,t+i*.03,tone(2000+rng.random()*3000,.4,a=.001,r=.1,h=(1,)),.06) for i in range(8)]
     elif k=='door':put(sfx,t,lp(noise(.3),600)*env(int(.3*sr),.01,.1),.3);put(sfx,t+.25,tone(90,.3,a=.002,r=.08),.4)
+    elif k=='horn':tt=np.arange(int(1.3*sr))/sr;hw=(np.sign(np.sin(2*np.pi*233*tt))+np.sign(np.sin(2*np.pi*294*tt)))*np.minimum(1,tt/.03)*np.minimum(1,(1.3-tt)/.15);put(sfx,t,lp(hw,2500),.10)
+    elif k=='peep':tt=np.arange(int(.35*sr))/sr;put(sfx,t,lp(np.sign(np.sin(2*np.pi*520*tt))*np.minimum(1,(.35-tt)/.05),3000),.04)
     elif k=='crowd_gasp':put(sfx,t,lp(hp(noise(.8),400),2500)*np.sin(np.linspace(0,np.pi,int(.8*sr))),.12)
 if A.get('end_hit') and 'end' in SH:
     e=SH['end']['s'];put(mus,e,tone(36.7,3.0,a=.005,r=1.2,h=(1,.6,.3,.2)),.55);put(mus,e,tone(midi(74),3,r=1.5,h=(1,.4)),.10);put(mus,e,tone(midi(77),3,r=1.5,h=(1,.4)),.08)

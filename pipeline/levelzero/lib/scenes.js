@@ -65,3 +65,57 @@ function panel(lines,{w=760,h=420,y=520,p=1,red=-1,t=0}={}){
 function typed(str,p){return str.slice(0,Math.floor(str.length*cl(p)))}
 function cam(inner,s,fx,fy,dx=0,dy=0){fx=Math.max(540/s,Math.min(1080-540/s,fx));fy=Math.max(960/s,Math.min(1920-960/s,fy));return `<g transform="translate(${540+dx} ${960+dy}) scale(${s}) translate(${-fx} ${-fy})">${inner}</g>`}
 function ting(p){if(p<=0||p>=1)return '';const sc=0.6+0.7*eo(p*3);const op=1-seg(p,.7,1);return `<g transform="translate(540 760) scale(${sc}) rotate(-8)" opacity="${op}"><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="24">TING!</text><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#4fd0ff">TING!</text></g>`}
+/* CROSSING (Part 3+, Charbagh chauraha at dusk). Road recedes to a vanishing point (540,820); zebra band y 1380..1560.
+   roadX(y) = half-width of the road at y. Characters on the zebra: feet ~1520, scale ~.62. Left footpath x<~180 at y 1520. */
+const roadHW=y=>30+(y-820)*0.42;
+function vehicle(kind,col){ // front view, ground y=0, width ~ 300
+  if(kind=='auto')return `<g stroke="${O}" stroke-width="6" stroke-linejoin="round"><path d="M-110 -40 L-100 -220 Q0 -270 100 -220 L110 -40Z" fill="#2a8a4a"/><path d="M-80 -200 Q0 -235 80 -200 L86 -120 L-86 -120Z" fill="#9ad0ff"/><rect x="-120" y="-60" width="240" height="40" rx="10" fill="#f0c020"/><circle cx="0" cy="-90" r="16" fill="#fff6c0"/><rect x="-100" y="-24" width="40" height="30" rx="6" fill="#1a1a1a"/><rect x="60" y="-24" width="40" height="30" rx="6" fill="#1a1a1a"/></g>`;
+  return `<g stroke="${O}" stroke-width="6" stroke-linejoin="round"><rect x="-140" y="-200" width="280" height="160" rx="24" fill="${col}"/><path d="M-110 -200 L-80 -280 L80 -280 L110 -200Z" fill="#9ad0ff"/><circle cx="-100" cy="-120" r="20" fill="#fff6c0"/><circle cx="100" cy="-120" r="20" fill="#fff6c0"/><rect x="-130" y="-40" width="50" height="40" rx="8" fill="#1a1a1a"/><rect x="80" y="-40" width="50" height="40" rx="8" fill="#1a1a1a"/></g>`;
+}
+function truckFront(lights=1){ // big Indian truck, front view, ground y=0, ~760 wide
+  return `<g stroke="${O}" stroke-width="10" stroke-linejoin="round">
+<rect x="-380" y="-1060" width="760" height="320" rx="20" fill="#e85a2a"/><rect x="-380" y="-1060" width="760" height="70" rx="20" fill="#2a6ad0"/>
+<text x="0" y="-1008" text-anchor="middle" font-size="54" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff" stroke="none">HORN OK PLEASE</text>
+<g stroke="none">${[-300,-180,-60,60,180,300].map((x,i)=>`<circle cx="${x}" cy="-880" r="34" fill="${['#ffd84a','#2ac0a0','#ff6a9a'][i%3]}"/>`).join('')}</g>
+<rect x="-360" y="-760" width="720" height="300" rx="18" fill="#f0a020"/><rect x="-320" y="-740" width="640" height="200" rx="14" fill="#7ab0d8"/><path d="M-320 -740 L-120 -740 L-320 -560Z" fill="#c8e4ff" stroke="none" opacity=".6"/>
+<rect x="-360" y="-460" width="720" height="300" fill="#d0d0d8"/><g stroke-width="8">${[0,1,2,3,4].map(i=>`<line x1="-200" y1="${-430+i*55}" x2="200" y2="${-430+i*55}"/>`).join('')}</g>
+<circle cx="-270" cy="-320" r="${60}" fill="#fff6c0"/><circle cx="270" cy="-320" r="60" fill="#fff6c0"/>
+<rect x="-400" y="-170" width="800" height="70" rx="12" fill="#3a3a44"/>
+<rect x="-360" y="-110" width="120" height="110" rx="16" fill="#151518"/><rect x="240" y="-110" width="120" height="110" rx="16" fill="#151518"/></g>
+<circle cx="-270" cy="-320" r="${200*lights}" fill="#fff6c0" opacity="${.45*lights}" filter="url(#b30)"/><circle cx="270" cy="-320" r="${200*lights}" fill="#fff6c0" opacity="${.45*lights}" filter="url(#b30)"/>`;
+}
+function walker(x,y,s,c,ph){ // simple passer-by silhouette, feet at y
+  const b=Math.sin(ph)*8;
+  return `<g transform="translate(${x} ${y-Math.abs(b)}) scale(${s})" stroke="${O}" stroke-width="6"><path d="M-30 -10 L-36 -260 L36 -260 L30 -10Z" fill="#2a2638"/><path d="M-70 -270 Q0 -300 70 -270 L60 -560 Q0 -590 -60 -560Z" fill="${c}"/><circle cx="0" cy="-650" r="68" fill="#a86a44"/><path d="M-68 -660 Q-60 -730 0 -728 Q60 -730 68 -660 Q40 -690 0 -690 Q-40 -690 -68 -660Z" fill="#1a1412"/></g>`;
+}
+function crossing(t,{traffic=1,crowd=0}={}){
+  let s=`<linearGradient id="skyX" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a7a"/><stop offset=".6" stop-color="#e8785a"/><stop offset="1" stop-color="#ffc07a"/></linearGradient>
+<rect width="1080" height="900" fill="url(#skyX)"/><circle cx="540" cy="800" r="150" fill="#ffe0a0" opacity=".9"/><circle cx="540" cy="800" r="420" fill="#ffd090" opacity=".25" filter="url(#b30)"/>`;
+  // Charbagh-style domes far away
+  s+=`<g fill="#b8586a" stroke="${O}" stroke-width="5" opacity=".85"><rect x="380" y="700" width="320" height="120"/><path d="M420 700 Q450 640 480 700Z M600 700 Q630 640 660 700Z M500 700 Q540 610 580 700Z"/><rect x="530" y="590" width="20" height="30"/></g>`;
+  // buildings both sides (perspective)
+  const bl=[[0,420,'#5a4a6a'],[150,520,'#6a4a5a'],[260,640,'#4e4466']],br=[[1080,420,'#5a4a6a'],[930,520,'#6a4a5a'],[820,640,'#4e4466']];
+  bl.forEach(([x,y,c],i)=>{s+=`<path d="M${x} ${y} L${x+140-i*20} ${y+80} L${x+140-i*20} 1000 L${x} 1000Z" fill="${c}" stroke="${O}" stroke-width="6"/>`;
+    for(let r=0;r<4;r++)s+=`<rect x="${x+20}" y="${y+120+r*80}" width="${36-i*6}" height="40" fill="${(r+i)%3?'#ffd890':'#3a3050'}" stroke="${O}" stroke-width="3"/>`});
+  br.forEach(([x,y,c],i)=>{s+=`<path d="M${x} ${y} L${x-140+i*20} ${y+80} L${x-140+i*20} 1000 L${x} 1000Z" fill="${c}" stroke="${O}" stroke-width="6"/>`;
+    for(let r=0;r<4;r++)s+=`<rect x="${x-56+i*6}" y="${y+120+r*80}" width="${36-i*6}" height="40" fill="${(r+i)%2?'#ffd890':'#3a3050'}" stroke="${O}" stroke-width="3"/>`});
+  s+=`<g font-family="Impact,Arial Black,Arial" font-weight="900" stroke="${O}" stroke-width="5"><rect x="10" y="600" width="170" height="70" fill="#e8283c"/><rect x="900" y="600" width="170" height="70" fill="#2a8a4a"/><rect x="170" y="700" width="120" height="50" fill="#f0c020"/></g>
+<g font-family="Impact,Arial Black,Arial" font-size="44" fill="#fff" text-anchor="middle"><text x="95" y="652">CHAI</text><text x="985" y="652">MEDICAL</text><text x="230" y="738" font-size="32" fill="#2a1610">PAAN</text></g>`;
+  // footpaths + road
+  s+=`<rect y="820" width="1080" height="1100" fill="#8a7a7a"/><path d="M540 820 L${540-roadHW(1920)} 1920 L${540+roadHW(1920)} 1920Z" fill="#4a4658" stroke="${O}" stroke-width="8"/>`;
+  s+=`<path d="M540 820 L${540-roadHW(1920)} 1920 L${540-roadHW(1920)-40} 1920Z M540 820 L${540+roadHW(1920)} 1920 L${540+roadHW(1920)+40} 1920Z" fill="#d8d0c0"/>`;
+  for(let i=0;i<7;i++){const y0=840+i*i*22+i*30,y1=y0+12+i*10;s+=`<path d="M${538} ${y0} L${542} ${y0} L${543+i} ${y1} L${537-i} ${y1}Z" fill="#f0e8c0" opacity=".8"/>`}
+  // zebra
+  const zy0=1380,zy1=1560;for(let k=-7;k<=7;k++){const a=k/7.6;const x0=540+a*roadHW(zy0),x1=540+a*roadHW(zy1),w0=22,w1=30;
+    s+=`<path d="M${x0-w0} ${zy0} L${x0+w0} ${zy0} L${x1+w1} ${zy1} L${x1-w1} ${zy1}Z" fill="#f4f0e4" opacity=".92"/>`}
+  // street lamps
+  [[300,1000,.5],[780,1000,.5],[110,1500,.95],[970,1500,.95]].forEach(([x,y,sc])=>{s+=`<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-8" y="-640" width="16" height="640" fill="#2a2a34" stroke="${O}" stroke-width="4"/><circle cx="0" cy="-650" r="22" fill="#ffe6a0"/><circle cx="0" cy="-650" r="110" fill="#ffd890" opacity=".3" filter="url(#b30)"/></g>`});
+  // traffic: vehicles coming toward camera along lanes, looping
+  if(traffic){[[0,.3,'#d04a4a','car'],[.37,-.35,'#f0c020','auto'],[.71,.45,'#4a7ad0','car']].forEach(([o,lane,c,k])=>{
+    const q=((t*0.22+o)%1);const y=830+Math.pow(q,2.2)*800;const sc=0.06+Math.pow(q,2.2)*0.75;const x=540+lane*roadHW(y);
+    if(y<1360)s+=`<g transform="translate(${x} ${y}) scale(${sc})" opacity="${Math.min(1,q*3)}">${vehicle(k,c)}</g>`;})}
+  // pedestrians on footpaths (behind characters)
+  for(let i=0;i<5;i++){const q=((t*0.05+i*0.21)%1);const x=i%2?1080-q*260+80:q*260-80;const y=1180+(i%3)*30;s+=walker(x,y,.36,['#7a4a8a','#3a6a8a','#8a6a3a','#5a7a4a','#8a3a4a'][i],t*7+i)}
+  s+=`<polygon points="540,760 640,760 1080,1500 860,1920" fill="url(#shaft)" opacity=".22"/>`;
+  return s;
+}

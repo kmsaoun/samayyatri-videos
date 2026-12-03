@@ -240,3 +240,41 @@ function pihuSleep({breath=0,smile=true}={}){
 <circle cx="-60" cy="${62-b}" r="18" fill="${SK}"/>
 </g>${eyes(-32,32,-12,{type:'closed',brow:'up'})}<ellipse cx="-56" cy="22" rx="14" ry="8" fill="#ff7a8a" opacity=".55"/><ellipse cx="56" cy="22" rx="14" ry="8" fill="#ff7a8a" opacity=".55"/>${mouth(0,30,smile?'smile':'flat')}`;
 }
+/* ANDHE BABA (Part 3+): feet 1000, head center 320. Stick in screen-right hand. glass 0..1 = dark glasses lowered
+   (1 = blank white eyes fully visible), phone 0..1 = old phone glowing in chest pocket, armL deg (+ reaches to screen-left),
+   mouthT, smile */
+function baba({mouthT='flat',glass=0,phone=0,armL=0,brow='flat'}={}){
+  const gy=330+44*glass;
+  const ph=phone>0?`<ellipse cx="-52" cy="500" rx="${90+90*phone}" ry="${80+70*phone}" fill="url(#pglow)" opacity="${phone}" stroke="none"/><g stroke="#aef0ff" stroke-width="6" opacity="${.7*phone}">${[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3+.3;return `<line x1="${-52+50*Math.cos(a)}" y1="${480+50*Math.sin(a)}" x2="${-52+(60+90*phone)*Math.cos(a)}" y2="${480+(60+90*phone)*Math.sin(a)}"/>`}).join('')}</g>`:'';
+  return `<g stroke="${O}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-60 800 L-70 985 L-14 985 L-6 800 Z" fill="#e6e1d4"/><path d="M6 800 L14 985 L70 985 L60 800 Z" fill="#cfc8b6"/>
+<path d="M-82 982 h70 v14 h-74z" fill="#6a3a22"/><path d="M14 982 h70 l6 14 h-74z" fill="#5a2e1a"/>
+<path d="M-92 470 Q0 440 92 470 L105 830 L-105 830 Z" fill="#f2ecdc"/>
+<path d="M30 455 Q72 462 92 470 L105 830 L40 830 Z" fill="#d6ceb8" stroke="none"/><path d="M-92 470 Q0 440 92 470 L105 830 L-105 830 Z" fill="none"/>
+<path d="M-10 466 L0 560 L10 466" fill="none" stroke-width="4"/>
+<rect x="-80" y="505" width="56" height="62" rx="6" fill="#e2dac6"/>
+${ph}<rect x="-72" y="${488-14*phone}" width="40" height="40" rx="6" fill="#222" stroke-width="5"/><rect x="-66" y="${494-14*phone}" width="28" height="22" rx="3" fill="${phone>0?'#aef0ff':'#3a4a5a'}" stroke="none" opacity="${.5+.5*phone}"/>
+<rect x="-80" y="520" width="56" height="48" rx="6" fill="#e2dac6"/>
+<path d="M-96 468 Q-20 520 70 700 L104 690 Q40 540 -40 455 Z" fill="#8a5a3a"/><path d="M20 560 Q50 620 70 700 L104 690 Q80 610 40 545Z" fill="#6e4428" stroke="none"/>
+<g transform="rotate(${armL} -92 478)"><path d="M-92 478 Q-120 590 -108 715" fill="none" stroke-width="40"/><path d="M-92 478 Q-120 590 -108 715" fill="none" stroke-width="28" stroke="#f2ecdc"/><circle cx="-108" cy="730" r="20" fill="${SK}"/></g>
+<line x1="128" y1="640" x2="150" y2="1000" stroke-width="18"/><line x1="128" y1="640" x2="150" y2="1000" stroke-width="9" stroke="#8a5a2e"/>
+<path d="M92 478 Q122 560 122 660" fill="none" stroke-width="40"/><path d="M92 478 Q122 560 122 660" fill="none" stroke-width="28" stroke="#d6ceb8"/><circle cx="126" cy="668" r="20" fill="${SKD}"/>
+<rect x="-22" y="408" width="44" height="50" fill="#b87a52"/>
+<ellipse cx="-84" cy="330" rx="14" ry="22" fill="${SK}"/><ellipse cx="84" cy="330" rx="14" ry="22" fill="${SKD}"/>
+<ellipse cx="0" cy="320" rx="84" ry="94" fill="${SK}"/>
+<path d="M30 245 Q90 285 82 355 Q70 405 25 415 Q70 345 30 245Z" fill="${SKD}" stroke="none"/><ellipse cx="0" cy="320" rx="84" ry="94" fill="none"/>
+<path d="M-84 330 Q-96 250 -66 236 Q-60 280 -70 318Z M84 330 Q96 250 66 236 Q60 280 70 318Z" fill="#f0f0ea"/>
+<ellipse cx="-22" cy="250" rx="18" ry="8" fill="#e8b48a" stroke="none" opacity=".7"/>
+<path d="M-80 345 Q-84 440 -40 480 Q0 505 40 480 Q84 440 80 345 Q66 380 40 388 Q0 372 -40 388 Q-66 380 -80 345Z" fill="#f4f2ea"/>
+<path d="M20 385 Q60 380 76 360 Q76 440 40 480 Q30 440 20 385Z" fill="#d8d4c8" stroke="none"/>
+</g>
+<path d="M-48 296 Q-30 284 -14 294 M14 294 Q30 284 48 296" stroke="#f4f2ea" stroke-width="9" fill="none" stroke-linecap="round"/>
+<g stroke="${O}" stroke-width="3"><ellipse cx="-32" cy="328" rx="19" ry="14" fill="#f4f6f8"/><ellipse cx="32" cy="328" rx="19" ry="14" fill="#f4f6f8"/></g>
+<ellipse cx="-32" cy="332" rx="8" ry="6" fill="#dfe6ec" opacity=".8"/><ellipse cx="32" cy="332" rx="8" ry="6" fill="#dfe6ec" opacity=".8"/>
+<path d="M2 345 Q-4 362 8 366" stroke="#8a5434" stroke-width="3" fill="none"/>
+<path d="M-34 384 Q-16 370 0 378 Q16 370 34 384 Q16 392 0 386 Q-16 392 -34 384Z" fill="#f4f2ea" stroke="${O}" stroke-width="3"/>
+${mouth(0,404,mouthT)}
+<g stroke="${O}" stroke-width="5"><line x1="-84" y1="${gy-6}" x2="-56" y2="${gy-2}"/><line x1="84" y1="${gy-6}" x2="56" y2="${gy-2}"/>
+<circle cx="-32" cy="${gy}" r="27" fill="#141418"/><circle cx="32" cy="${gy}" r="27" fill="#141418"/><path d="M-6 ${gy-4} Q0 ${gy-10} 6 ${gy-4}" fill="none"/></g>
+<path d="M-44 ${gy-12} Q-38 ${gy-18} -28 ${gy-16} M20 ${gy-12} Q26 ${gy-18} 36 ${gy-16}" stroke="#8aa0c0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`;
+}

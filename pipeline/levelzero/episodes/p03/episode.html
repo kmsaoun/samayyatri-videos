@@ -1,0 +1,180 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Arial,Helvetica,sans-serif}
+#cap{position:absolute;left:70px;right:70px;bottom:330px;text-align:center;color:#fff;font-size:52px;font-weight:bold;line-height:1.25;background:rgba(10,8,20,.72);border-radius:24px;padding:20px 26px;visibility:hidden}
+#cap b{color:#ffd84a}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg>
+<div id="cap"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .08 0"/></filter></svg>
+<div style="position:absolute;inset:0;filter:url(#grain);background:#888;mix-blend-mode:overlay;opacity:.4;pointer-events:none"></div>
+<script src="../../lib/cast.js"></script><script src="../../lib/scenes.js"></script>
+<script>
+const DUR=window.DUR||{"n1": 7.2, "a1": 2.2, "n2": 3.5, "n3": 4.9, "n4": 4.0, "n5": 4.5, "r1": 2.2, "r2": 4.0, "b1": 2.7, "n6": 4.9, "n7": 4.0, "r3": 1.7, "n8": 5.4, "n9": 3.6, "r4": 3.2, "a2": 3.0, "n10": 4.9, "b2": 2.2, "b3": 6.2, "r5": 2.2, "n11": 4.0, "n12": 2.7, "n13": 4.9, "a3": 3.0, "n14": 4.9};
+const SPK={"n1": "", "a1": "UTTHAN", "n2": "", "n3": "", "n4": "", "n5": "", "r1": "Rohan (mann mein)", "r2": "Rohan", "b1": "Baba", "n6": "", "n7": "", "r3": "Rohan (mann mein)", "n8": "", "n9": "", "r4": "Rohan", "a2": "UTTHAN", "n10": "", "b2": "Baba", "b3": "Baba", "r5": "Rohan", "n11": "", "n12": "", "n13": "", "a3": "UTTHAN", "n14": ""};
+const TXT={"n1": "Aaj ka quest: kisi ajnabi ki madad karo. Rohan ko laga, aasaan hai.", "a1": "Fail kiya, toh saza.", "n2": "Charbagh ka chauraha. Horn, dhool, bheed.", "n3": "Kinaare ek boodhe Baba. Kaala chashma, haath mein laathi.", "n4": "Log guzar rahe the. Koi nahi ruka.", "n5": "Rohan jaanta tha, andekha hona kaisa lagta hai.", "r1": "Yahi hai mera ajnabi.", "r2": "Baba, main aapko sadak paar kara doon?", "b1": "Haan beta. Bhagwan bhala kare.", "n6": "Aadhi sadak pe the... ki truck ka horn goonja.", "n7": "Truck seedha unki taraf aa raha tha.", "r3": "Hil, Rohan! Abhi!", "n8": "Palak jhapakte hi Rohan ne Baba ko peeche kheench liya.", "n9": "Truck naak ke saamne se nikal gaya.", "r4": "Yeh... yeh raftaar meri nahi thi.", "a2": "Quest poora hua. Speed +3.", "n10": "TING sunte hi Baba ne Rohan ka haath pakda.", "b2": "UTTHAN ne tumhe chuna?", "b3": "Sambhal ke, beta. Yeh app deti kam hai, leti zyada hai.", "r5": "Aap... aapko kaise pata?", "n11": "Baba ne dheere se chashma neeche kiya.", "n12": "Unki aankhen bilkul safed thi.", "n13": "Tabhi Baba ki jeb mein purana phone jal utha.", "a3": "Player. Level 80. Status: Retired.", "n14": "Baba dekh nahi sakte the. Par sab jaante the."};
+const L={};const SH=[];let T=0;
+function line(k,at){L[k]={s:at,e:at+DUR[k]};return L[k]}
+function shot(name,len,draw){SH.push({name,s:T,e:T+len,draw});T+=len}
+{ let s;
+ shot('thumb',1.0,thumb);
+ s=T;line('n1',s+0.2);line('a1',L.n1.e+0.25);shot('s1',0.2+DUR.n1+0.25+DUR.a1+0.35,s1);
+ s=T;line('n2',s+0.3);shot('s2',0.3+DUR.n2+0.3,s2);
+ s=T;line('n3',s+0.15);line('n4',L.n3.e+0.3);shot('s3',0.15+DUR.n3+0.3+DUR.n4+0.3,s3);
+ s=T;line('n5',s+0.15);line('r1',L.n5.e+0.3);shot('s4',0.15+DUR.n5+0.3+DUR.r1+0.3,s4);
+ s=T;line('r2',s+0.2);line('b1',L.r2.e+0.3);shot('s5',0.2+DUR.r2+0.3+DUR.b1+0.4,s5);
+ s=T;line('n6',s+0.3);line('n7',L.n6.e+0.15);shot('s6',0.3+DUR.n6+0.15+DUR.n7+0.15,s6);
+ s=T;line('r3',s+0.1);line('n8',L.r3.e+0.2);shot('s7',0.1+DUR.r3+0.2+DUR.n8+0.3,s7);
+ s=T;line('n9',s+0.2);line('r4',L.n9.e+0.4);shot('s8',0.2+DUR.n9+0.4+DUR.r4+0.3,s8);
+ s=T;window.S9T=s+0.3;line('a2',s+0.9);shot('s9',0.9+DUR.a2+0.6,s9);
+ s=T;line('n10',s+0.15);line('b2',L.n10.e+0.3);line('b3',L.b2.e+0.3);shot('s10',0.15+DUR.n10+0.3+DUR.b2+0.3+DUR.b3+0.3,s10);
+ s=T;line('r5',s+0.15);shot('s11',0.15+DUR.r5+0.4,s11);
+ s=T;line('n11',s+0.2);line('n12',L.n11.e+0.4);shot('s12',0.2+DUR.n11+0.4+DUR.n12+0.6,s12);
+ s=T;line('n13',s+0.15);line('a3',L.n13.e+0.5);shot('s13',0.15+DUR.n13+0.5+DUR.a3+1.0,s13);
+ s=T;line('n14',s+0.2);shot('s14',0.2+DUR.n14+1.0,s14);
+ shot('end',2.2,endcard);
+}
+window.TOTAL=T;window.LINES=L;
+const act=(k,t)=>L[k]&&t>=L[k].s&&t<L[k].e;
+const lp=(k,t)=>L[k]?cl((t-L[k].s)/(L[k].e-L[k].s)):0;
+const shS=n=>SH.find(x=>x.name==n).s;
+const VIG=`<rect width="1080" height="1920" fill="url(#vig)"/>`;
+const BIG=(txt,y,col,fs=150,r=0)=>`<g transform="translate(540 ${y}) rotate(${r})"><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="${fs/7}">${txt}</text><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="${col}">${txt}</text></g>`;
+const at=(x,y,sc,body)=>`<g transform="translate(${x} ${y}) scale(${sc})">${body}</g>`;
+// character with feet at (x,y): local feet y=1000
+const R_=(x,y,sc,o={})=>at(x,y-1000*sc,sc,rohan({bag:true,...o}));
+const B_=(x,y,sc,o={})=>at(x,y-1000*sc,sc,baba(o));
+const dim=(a)=>`<rect width="1080" height="1920" fill="#140a24" opacity="${a}"/>`;
+function speed(G,dir=1,op=.5){return `<g stroke="#fff6e0" stroke-width="7" stroke-linecap="round" opacity="${op}">${[0,1,2,3,4,5,6,7].map(i=>{const y=200+i*220+(i%2)*60;const x=((i*397+G*5200*dir)%1600+1600)%1600-260;return `<line x1="${x}" y1="${y}" x2="${x+260}" y2="${y}"/>`}).join('')}</g>`}
+function thumb(t,d,G){
+  const inner=crossing(1.2)+dim(.35)+B_(540,2560,2.3,{phone:.8,mouthT:'flat'});
+  return `<g>`+cam(inner,1,540,960)+`</g>`+`<rect width="1080" height="1920" fill="#0a0a20" opacity=".15"/>`+
+  `<g transform="translate(540 300) rotate(-4)"><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="26">LEVEL ZERO</text><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>`+
+  `<g transform="translate(540 420)"><rect x="-150" y="-10" width="300" height="100" rx="18" fill="#e8283c" stroke="#000" stroke-width="8"/><text y="70" text-anchor="middle" font-size="72" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 3</text></g>`+
+  BIG('ANDHE BABA?',1560,'#ffd84a',140,-3)+VIG;
+}
+function s1(t,d,G){
+  const p=lp('n1',G),q=lp('a1',G);
+  const inner=`<g style="filter:blur(5px)">${crossing(G)}</g>`+dim(.3)+`<ellipse cx="540" cy="1650" rx="620" ry="560" fill="url(#pglow)" opacity=".75"/>`+at(540,720,2.05,rohanBust({expr:p>.7?'up':'flat',mouthT:p>.75?'smile':'flat',tint:.3,screen:'#aef0ff'}));
+  return cam(inner,1.15+0.12*ez(t/d),540,1250)+
+   panel(['DAILY QUEST',typed('Kisi ajnabi ki',seg(p,.1,.35)),typed('madad karo.',seg(p,.35,.55)),typed('FAIL = SAZA',seg(q,0,.7))],{w:800,h:440,y:560,p:seg(t,0,.45),red:3,t:G})+ting(seg(t,0,1.2))+VIG;
+}
+function s2(t,d,G){
+  const inner=crossing(G)+B_(95,1760,.55,{});
+  const honk=Math.floor(G*3)%3==0?`<g font-family="Impact,Arial Black,Arial" font-size="70" fill="#fff6c0" stroke="${O}" stroke-width="4"><text x="${620+((G*40)%40)}" y="1150" transform="rotate(-8 640 1150)">PEEP!</text></g>`:'';
+  return cam(inner,1.0+0.15*ez(t/d),520,1200)+honk+VIG;
+}
+function s3(t,d,G){
+  const z=ez(seg(G,L.n3.s,L.n3.s+2.2));
+  const inner=crossing(G)+B_(150,1800,.75,{});
+  let fg='';
+  if(G>L.n4.s-0.2){for(let i=0;i<3;i++){const q=((G-L.n4.s)*0.45+i*0.36);const x=-300+((q*1700)%1700);fg+=`<g style="filter:blur(3px)" opacity=".92">${walker(x,2350,1.25,['#3a2a4a','#2a3a4a','#4a2a2a'][i],G*7+i)}</g>`}}
+  return cam(inner,1.15+1.25*z,200,1260)+fg+VIG;
+}
+function s4(t,d,G){
+  const inn=G>=L.r1.s-0.1;
+  const inner=`<g style="filter:blur(4px)">${crossing(G)}</g>`+dim(.3)+R_(540,2060,1.55,{expr:inn?'angry':'sad',mouthT:inn?'flat':'sad',look:inn?6:-4,tint:inn?.12:0});
+  const ring=inn?`<ellipse cx="540" cy="900" rx="${420+30*Math.sin(G*6)}" ry="${520}" fill="none" stroke="#5fd0ff" stroke-width="6" opacity=".35"/>`:'';
+  return cam(inner,1.05+0.25*ez(t/d),540,1000)+ring+VIG;
+}
+function s5(t,d,G){
+  const r=act('r2',G),b=act('b1',G);
+  const inner=crossing(G)+dim(.15)+R_(330,1940,1.3,{expr:'up',mouthT:r?flap(G):'flat',look:6,armR:G>L.b1.s?-28:0})+B_(770,1940,1.3,{mouthT:b?flap(G):(G>L.b1.e?'smile':'flat')});
+  const fx=G<L.b1.s-0.15?400:700;
+  return cam(inner,1.18+0.08*ez(t/d),fx,1080)+VIG;
+}
+function truckAt(k,xoff=0.18){ // k: 0 far -> 1 near (ground y)
+  const y=830+Math.pow(k,1.6)*700,sc=0.04+Math.pow(k,1.6)*0.55;return {y,sc,svg:at(540+xoff*roadHW(y),y,sc,truckFront(1))};
+}
+function s6(t,d,G){
+  const w=seg(G,shS('s6'),L.n7.e);const bob=Math.abs(Math.sin(G*6))*8;
+  const xr=200+230*w,xb=330+230*w;
+  const hornT=L.n6.s+DUR.n6*0.55;const k=G<hornT-0.5?0:0.55*ez(seg(G,hornT-0.5,L.n7.e));
+  const tr=G>hornT-0.5?truckAt(k).svg:'';
+  const flash=(G>hornT&&Math.floor(G*6)%2==0)?`<circle cx="${540+0.18*roadHW(truckAt(k).y)}" cy="${truckAt(k).y-60}" r="300" fill="#fff6c0" opacity=".25" filter="url(#b30)"/>`:'';
+  const inner=crossing(G,{traffic:G<hornT-0.5})+tr+flash+R_(xr,1530-bob,.62,{expr:'flat',mouthT:'flat',look:6,armR:-30})+B_(xb,1530,.62,{});
+  const zz=G<hornT?1.15:1.15+0.5*ez(seg(G,hornT,L.n7.e));
+  return cam(inner,zz,G<hornT?470:500,G<hornT?1300:1250,G>hornT?Math.sin(G*40)*4:0)+(G>hornT?BIG('HOOONK!',520,'#fff6c0',110,-6):'')+VIG;
+}
+function s7(t,d,G){
+  if(G<L.n8.s){
+    const k=seg(G,shS('s7'),L.n8.s);
+    const inner=crossing(G,{traffic:0})+`<circle cx="760" cy="900" r="${500+300*k}" fill="#fff6c0" opacity="${.35+.35*k}" filter="url(#b30)"/>`+R_(470,2300,2.3,{expr:'up',mouthT:'o',tint:.25,look:10});
+    return cam(inner,1.0,540,960,Math.sin(G*50)*6)+`<ellipse cx="540" cy="960" rx="700" ry="1100" fill="none" stroke="#5fd0ff" stroke-width="14" opacity=".4"/>`+VIG;
+  }
+  const p=seg(G,L.n8.s+0.2,L.n8.s+1.3);const pe=ez(p);
+  const xr=430-330*pe,xb=560-340*pe;const yy=1530+40*pe;
+  const k=0.55+0.25*seg(G,L.n8.s,L.n8.e);const tr=truckAt(k);
+  const inner=crossing(G,{traffic:0})+tr.svg+R_(xr,yy,.62,{expr:'angry',mouthT:'flat',armR:-45,tint:.3})+B_(xb,yy,.62,{});
+  const blurL=p>0&&p<1?speed(G,-1,.7):'';
+  return cam(inner,1.3,360,1300)+blurL+(p>0&&p<1?`<rect width="1080" height="1920" fill="#dff6ff" opacity="${.25*(1-p)}"/>`:'')+VIG;
+}
+function s8(t,d,G){
+  if(G<L.r4.s-0.2){
+    const k=seg(G,shS('s8'),L.n9.e);
+    const y=1400+k*1200,sc=0.85+k*2.4,x=640+k*700;
+    const tr=at(x,y,sc,truckFront(1));
+    const inner=crossing(G,{traffic:0})+R_(100,1570,.62,{expr:'up',mouthT:'o'})+B_(220,1570,.62,{});
+    return cam(inner,1.3,360,1300,Math.sin(G*60)*10)+cam(tr,1.3,360,1300)+speed(G,1,.5)+VIG;
+  }
+  const r=act('r4',G);
+  const dust=[0,1,2,3,4,5].map(i=>{const q=((G*0.3+i*0.17)%1);return `<circle cx="${100+i*170+30*Math.sin(G+i)}" cy="${1700-q*900}" r="${30+20*q}" fill="#c8b8a0" opacity="${.35*(1-q)}" filter="url(#b6)"/>`}).join('');
+  const inner=`<g style="filter:blur(4px)">${crossing(G,{traffic:0})}</g>`+dim(.2)+R_(540,2100,1.6,{expr:'up',mouthT:r?flap(G):(G<L.r4.s?'o':'flat'),look:0,tint:.15});
+  return cam(inner,1.1+0.2*ez(seg(G,L.r4.s,L.r4.e)),540,1050)+dust+VIG;
+}
+function s9(t,d,G){
+  const k=G-S9T;const p=lp('a2',G);
+  const inner=`<g style="filter:blur(5px)">${crossing(G,{traffic:0})}</g>`+dim(.3)+`<ellipse cx="540" cy="1650" rx="640" ry="620" fill="url(#pglow)" opacity=".9"/>`+at(540,720,2.05,rohanBust({expr:'up',mouthT:'o',tint:.38,screen:'#aef0ff'}));
+  const flashA=k>0?Math.max(0,1-k/0.35):0;
+  return cam(inner,1.25+0.08*ez(t/d),540,1300,k>0&&k<.4?Math.sin(k*90)*10:0)+
+   panel(['QUEST COMPLETE',typed('Ajnabi ki madad: OK',seg(p,0,.45)),typed('SPEED +3',seg(p,.55,.9))],{w:820,h:360,y:600,p:seg(k,0.3,0.7)})+ting(seg(k,0,1.4))+
+   `<rect width="1080" height="1920" fill="#dff6ff" opacity="${flashA}"/>`+VIG;
+}
+function s10(t,d,G){
+  const g=ez(seg(G,L.n10.s+DUR.n10*.35,L.n10.s+DUR.n10*.75));
+  const b=act('b2',G)||act('b3',G);
+  const inner=crossing(G)+dim(.2)+R_(330,1940,1.3,{expr:G>L.b2.s?'up':'flat',mouthT:'flat',look:6,armR:-12*g})+B_(770,1940,1.3,{armL:30*g,mouthT:b?flap(G):'flat',brow:'angry'});
+  const zb=ez(seg(G,L.b2.s-0.3,L.b2.s+0.4));
+  const sc=1.12+0.8*zb+0.15*ez(seg(G,L.b3.s,L.b3.e));
+  return cam(inner,sc,540+230*zb,1250-230*zb)+(G>L.n10.s+DUR.n10*.4&&G<L.n10.e?`<g opacity="${.6}"><circle cx="520" cy="1500" r="60" fill="none" stroke="#5fd0ff" stroke-width="6"/></g>`:'')+VIG;
+}
+function s11(t,d,G){
+  const r=act('r5',G);
+  const inner=`<g style="filter:blur(4px)">${crossing(G)}</g>`+dim(.3)+R_(540,2200,1.9,{expr:'up',mouthT:r?flap(G):(G<L.r5.s?'o':'flat'),look:8});
+  return cam(inner,1.05+0.15*ez(t/d),540,1000)+VIG;
+}
+function s12(t,d,G){
+  const gl=ez(seg(G,L.n11.s+DUR.n11*.3,L.n11.e));
+  const z=ez(seg(G,L.n12.s-0.2,L.n12.e));
+  const inner=`<g style="filter:blur(6px)">${crossing(G,{traffic:0})}</g>`+dim(.45)+B_(540,2760,2.6,{glass:gl,mouthT:'flat'});
+  const hb=G>L.n12.s?1+0.015*Math.max(0,Math.sin(G*7)):1;
+  return `<g style="filter:saturate(${1-0.5*z})">`+cam(inner,(1.05+0.55*z)*hb,540,910)+`</g>`+VIG;
+}
+function s13(t,d,G){
+  const ph=ez(seg(G,L.n13.s+DUR.n13*.5,L.n13.e));
+  const k=G-L.a3.s+0.3;const p=lp('a3',G);
+  const inner=`<g style="filter:blur(5px)">${crossing(G,{traffic:0})}</g>`+dim(.5)+B_(540,2400,2.0,{glass:1,phone:ph});
+  const fz=1.1+0.3*ez(seg(G,L.n13.s,L.a3.s));
+  return cam(inner,fz,470,1380)+(k>0?`<rect width="1080" height="1920" fill="#050818" opacity=".45"/>`+
+   panel(['UTTHAN',typed('PLAYER',seg(p,0,.25)),typed('LEVEL 80',seg(p,.3,.55)),typed('STATUS: RETIRED',seg(p,.6,.95))],{w:820,h:440,y:620,p:seg(k,0,.4),red:3,t:G})+ting(seg(k,0,1.3))+
+   (p>.55?BIG('LEVEL 80',1080,'#4fd0ff',150,-4):'')+`<rect width="1080" height="1920" fill="#dff6ff" opacity="${Math.max(0,1-k/0.3)*.8}"/>`:'')+VIG;
+}
+function s14(t,d,G){
+  const dusk=ez(t/d);
+  const inner=crossing(G)+`<rect width="1080" height="1920" fill="#1a0a3a" opacity="${.15+.35*dusk}"/>`+R_(330,1940,1.3,{expr:'sad',mouthT:'flat',look:8})+B_(770,1940,1.3,{glass:1,phone:.3*(1-dusk)});
+  const fo=seg(t,d-0.5,d);
+  return cam(inner,1.4-0.35*ez(t/d),550,1050)+`<rect width="1080" height="1920" fill="#000" opacity="${fo}"/>`+VIG;
+}
+function endcard(t,d,G){
+  const a=eo(seg(t,0,.4));
+  return `<rect width="1080" height="1920" fill="#05060f"/><g opacity="${a}"><g transform="translate(540 820)"><text text-anchor="middle" font-size="150" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>
+<g transform="translate(540 960)"><rect x="-230" y="-10" width="460" height="110" rx="20" fill="#e8283c"/><text y="74" text-anchor="middle" font-size="76" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 4 KAL</text></g>
+<text x="540" y="1160" text-anchor="middle" font-size="44" font-family="Arial" fill="#9fb0d0">Follow karo, taaki agla part miss na ho</text></g>`;
+}
+function setT(G){
+  let sh=SH.find(s=>G>=s.s&&G<s.e)||SH[SH.length-1];
+  document.getElementById('sv').innerHTML=DEFS+sh.draw(G-sh.s,sh.e-sh.s,G);
+  const k=Object.keys(L).find(k=>act(k,G));const c=document.getElementById('cap');
+  if(k){c.innerHTML=(SPK[k]?`<b>${SPK[k]}:</b> `:'')+TXT[k];c.style.visibility='visible'}else c.style.visibility='hidden';
+}
+setT(0);
+</script></body></html>
