@@ -119,3 +119,21 @@ function crossing(t,{traffic=1,crowd=0}={}){
   s+=`<polygon points="540,760 640,760 1080,1500 860,1920" fill="url(#shaft)" opacity=".22"/>`;
   return s;
 }
+
+/* CLASSROOM (Part 4+): blackboard, windows with light shafts on the left, fan. Floor from y 1250.
+   Benches: bench(x,yTop,sc) draws a desk whose top edge is at yTop; draw a character first, then the bench to hide legs. */
+function classroom(t,{fan=1}={}){
+  const a=t*fan*400;
+  return `<rect width="1080" height="1920" fill="#d8c79a"/><rect y="0" width="1080" height="120" fill="#c4b282"/>
+<rect x="250" y="250" width="700" height="380" rx="10" fill="#2e4a3a" stroke="#6a3a22" stroke-width="14"/>
+<g stroke="#e8f0e0" stroke-width="5" fill="none" opacity=".7"><path d="M320 340 h160 M320 400 h240 M320 460 h120"/><path d="M640 330 q40 60 80 0 q40 -60 80 0"/><text x="620" y="520" fill="#e8f0e0" stroke="none" font-size="50" font-family="Arial">5 + 7 = 12</text></g>
+<rect x="250" y="630" width="700" height="18" fill="#6a3a22"/>
+<g fill="#fff6d8" stroke="#8a4a2a" stroke-width="10"><rect x="20" y="180" width="180" height="520"/></g>
+<g stroke="#8a4a2a" stroke-width="7"><line x1="110" y1="180" x2="110" y2="700"/><line x1="20" y1="440" x2="200" y2="440"/></g>
+<rect y="1060" width="1080" height="20" fill="#9a8458"/>
+<rect y="1250" width="1080" height="670" fill="#8a6a4a"/><rect y="1240" width="1080" height="14" fill="#6a4a30"/>
+<g stroke="#7a5a3a" stroke-width="4">${[0,1,2,3,4].map(i=>`<line x1="0" y1="${1250+i*i*22+i*40}" x2="1080" y2="${1250+i*i*22+i*40}"/>`).join('')}</g>
+<polygon points="20,180 200,180 1080,1500 700,1700" fill="url(#shaft)" opacity=".45"/>
+<g transform="translate(700 70)"><line x1="0" y1="-70" x2="0" y2="0" stroke="${O}" stroke-width="8"/><g transform="scale(1 .25) rotate(${a})"><g fill="#7a6a5a" stroke="${O}" stroke-width="5">${[0,120,240].map(r=>`<rect x="-20" y="0" width="40" height="300" rx="14" transform="rotate(${r})"/>`).join('')}</g></g><circle r="26" fill="#5a4a3a" stroke="${O}" stroke-width="5"/></g>`;
+}
+function bench(x,y,sc=1,col='#8a5a32'){return `<g transform="translate(${x} ${y}) scale(${sc})" stroke="${O}" stroke-width="7" stroke-linejoin="round"><rect x="-230" y="0" width="460" height="40" rx="6" fill="#a8743e"/><rect x="-215" y="40" width="430" height="260" fill="${col}"/><rect x="60" y="40" width="155" height="260" fill="#6e4424" stroke="none"/><rect x="-215" y="40" width="430" height="260" fill="none"/><line x1="-215" y1="120" x2="215" y2="120" stroke-width="5"/></g>`}

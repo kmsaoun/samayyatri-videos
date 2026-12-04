@@ -1,0 +1,180 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Arial,Helvetica,sans-serif}
+#cap{position:absolute;left:70px;right:70px;bottom:330px;text-align:center;color:#fff;font-size:52px;font-weight:bold;line-height:1.25;background:rgba(10,8,20,.72);border-radius:24px;padding:20px 26px;visibility:hidden}
+#cap b{color:#ffd84a}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg>
+<div id="cap"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .08 0"/></filter></svg>
+<div style="position:absolute;inset:0;filter:url(#grain);background:#888;mix-blend-mode:overlay;opacity:.4;pointer-events:none"></div>
+<script src="../../lib/cast.js"></script><script src="../../lib/scenes.js"></script>
+<script>
+const DUR=window.DUR||{"n1": 5.7, "n2": 2.4, "r1": 4.3, "n3": 4.8, "v1": 4.8, "n4": 4.8, "n5": 3.4, "v2": 1.9, "n6": 3.8, "r2": 3.4, "n7": 2.9, "a1": 3.8, "a2": 2.4, "n8": 5.7, "r3": 4.3, "n9": 3.8, "r4": 2.9, "n10": 4.3, "v3": 2.4, "n11": 5.7, "n12": 4.3, "a3": 2.9, "n13": 3.4, "n14": 4.3, "n15": 3.8, "m1": 1.5, "n16": 2.9};
+const SPK={"n1": "", "n2": "", "r1": "Rohan (mann mein)", "n3": "", "v1": "Vicky", "n4": "", "n5": "", "v2": "Vicky", "n6": "", "r2": "Rohan (mann mein)", "n7": "", "a1": "UTTHAN", "a2": "UTTHAN", "n8": "", "r3": "Rohan (mann mein)", "n9": "", "r4": "Rohan", "n10": "", "v3": "Vicky", "n11": "", "n12": "", "a3": "UTTHAN", "n13": "", "n14": "", "n15": "", "m1": "Meera", "n16": ""};
+const TXT={"n1": "Level 5. Aur pehli baar, Rohan sir utha ke school aaya.", "n2": "Kandhe seedhe. Kadam pakke.", "r1": "Kal tak main zameen dekh ke chalta tha.", "n3": "Corridor mein wahi bheed. Wahi hansi. Aur wahi Vicky.", "v1": "Oye Zero! Aaj bada akad ke chal raha hai?", "n4": "Vicky ne poori taakat se Rohan ko dhakka diya.", "n5": "Dhap! Par Rohan hila tak nahi.", "v2": "Aah! Mera haath!", "n6": "Vicky ka haath jhanjhana gaya. Bheed chup.", "r2": "Maine toh kuch kiya hi nahi...", "n7": "Tabhi jeb mein phone kaanpa.", "a1": "Naya quest: Vicky ke saamne sach bolo.", "a2": "Fail kiya, toh saza.", "n8": "Rohan ka gala sookh gaya. Paanch saal ka darr laut aaya.", "r3": "Papa ne kaha tha... tum zero nahi ho.", "n9": "Usne Vicky ki aankhon mein seedha dekha.", "r4": "Main zero nahi hoon, Vicky.", "n10": "Corridor mein sannata. Kisi ki saans tak nahi.", "v3": "Chhutti ke baad milna.", "n11": "Vicky chala gaya. Par uska haath ab bhi kaanp raha tha.", "n12": "Class mein baithte hi, Rohan ka phone chamka.", "a3": "Quest poora hua. Level badha.", "n13": "Par yeh TING akeli nahi thi.", "n14": "Peeche ki bench pe, class ki topper, Meera.", "n15": "Uske phone pe bhi wahi neeli TING.", "m1": "Hmm... interesting.", "n16": "Rohan akela player nahi tha."};
+const L={};const SH=[];let T=0;
+function line(k,at){L[k]={s:at,e:at+DUR[k]};return L[k]}
+function shot(name,len,draw){SH.push({name,s:T,e:T+len,draw});T+=len}
+{ let s;
+ shot('thumb',1.0,thumb);
+ s=T;line('n1',s+0.2);shot('s1',0.2+DUR.n1+0.6,s1);
+ s=T;line('r1',s+0.15);shot('s2',0.15+DUR.r1+0.25,s2);
+ s=T;line('n3',s+0.15);line('v1',L.n3.e+0.25);shot('s3',0.15+DUR.n3+0.25+DUR.v1+0.2,s3);
+ s=T;line('n4',s+0.1);line('n5',L.n4.e+0.15);shot('s4',0.1+DUR.n4+0.15+DUR.n5+0.2,s4);
+ s=T;line('v2',s+0.1);line('n6',L.v2.e+0.2);shot('s5',0.1+DUR.v2+0.2+DUR.n6+0.2,s5);
+ s=T;line('r2',s+0.15);shot('s6',0.15+DUR.r2+0.25,s6);
+ s=T;line('n7',s+0.15);line('a1',L.n7.e+0.2);line('a2',L.a1.e+0.25);shot('s7',0.15+DUR.n7+0.2+DUR.a1+0.25+DUR.a2+0.25,s7);
+ s=T;line('n8',s+0.15);line('r3',L.n8.e+0.2);shot('s8',0.15+DUR.n8+0.2+DUR.r3+0.25,s8);
+ s=T;line('n9',s+0.15);line('r4',L.n9.e+0.2);shot('s9',0.15+DUR.n9+0.2+DUR.r4+0.3,s9);
+ s=T;line('n10',s+0.2);line('v3',L.n10.e+0.25);shot('s10',0.2+DUR.n10+0.25+DUR.v3+0.2,s10);
+ s=T;line('n11',s+0.15);shot('s11',0.15+DUR.n11+0.25,s11);
+ s=T;line('n12',s+0.2);window.S12T=L.n12.e+0.1;line('a3',L.n12.e+0.6);shot('s12',0.2+DUR.n12+0.6+DUR.a3+0.3,s12);
+ s=T;line('n13',s+0.15);line('n14',L.n13.e+0.2);shot('s13',0.15+DUR.n13+0.2+DUR.n14+0.2,s13);
+ s=T;line('n15',s+0.15);window.S14T=L.n15.e-0.6;line('m1',L.n15.e+0.6);shot('s14',0.15+DUR.n15+0.6+DUR.m1+0.9,s14);
+ s=T;line('n16',s+0.2);shot('s15',0.2+DUR.n16+1.0,s15);
+ shot('end',2.2,endcard);
+}
+window.TOTAL=T;window.LINES=L;
+const act=(k,t)=>L[k]&&t>=L[k].s&&t<L[k].e;
+const lp=(k,t)=>L[k]?cl((t-L[k].s)/(L[k].e-L[k].s)):0;
+const shS=n=>SH.find(x=>x.name==n).s;
+const VIG=`<rect width="1080" height="1920" fill="url(#vig)"/>`;
+const BIG=(txt,y,col,fs=150,r=0)=>`<g transform="translate(540 ${y}) rotate(${r})"><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="${fs/7}">${txt}</text><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="${col}">${txt}</text></g>`;
+const at=(x,y,sc,body)=>`<g transform="translate(${x} ${y}) scale(${sc})">${body}</g>`;
+// characters with feet at (x,y)
+const R_=(x,y,sc,o={})=>at(x,y-1000*sc,sc,rohan({bag:true,...o}));
+const V_=(x,y,sc,o={})=>at(x,y-1000*sc,sc,vicky({bag:false,...o}));
+const M_=(x,y,sc,o={})=>at(x,y-1000*sc,sc,meera(o));
+const dim=(a)=>`<rect width="1080" height="1920" fill="#140a24" opacity="${a}"/>`;
+const ring=(G,cx=540,cy=900)=>`<ellipse cx="${cx}" cy="${cy}" rx="${420+30*Math.sin(G*6)}" ry="520" fill="none" stroke="#5fd0ff" stroke-width="6" opacity=".35"/>`;
+const blurC=(G,px=4,o={})=>`<g style="filter:blur(${px}px)">${corridor(G,o)}</g>`;
+const blurK=(G,px=4)=>`<g style="filter:blur(${px}px)">${classroom(G)}</g>`;
+function lvTag(x,y,txt,a=1){return `<g transform="translate(${x} ${y})" opacity="${a}"><rect x="-110" y="-44" width="220" height="80" rx="18" fill="#0e2a4a" stroke="#5fd0ff" stroke-width="6"/><text y="16" text-anchor="middle" font-size="46" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#4fd0ff">${txt}</text></g>`}
+// classroom layout: front bench (Rohan) and back bench (Meera)
+function classScene(G,{rL=0,rE='flat',rM='flat',mPh=0,mM='flat',mB='flat',others=true}={}){
+  let o='';
+  if(others){[[200,1460,.62,0],[930,1460,.62,1]].forEach(([x,y,sc,v],i)=>{o+=`<g style="filter:brightness(.55) saturate(.6)">${at(x,y-1000*sc*0.94,sc*0.94,gang({v,laugh:false}))}</g>`+bench(x,y-300*sc,sc*0.95)});}
+  return classroom(G)+M_(640,1330,.5,{phone:mPh,mouthT:mM,brow:mB})+bench(640,1330-300*.5,.5)+o+R_(360,1980,.95,{expr:rE,mouthT:rM,look:rL})+bench(360,1980-300*.95,1.0);
+}
+function thumb(t,d,G){
+  const inner=`<g style="filter:blur(3px)">${classroom(1.1)}</g>`+dim(.35)+M_(540,2650,2.2,{phone:1,mouthT:'smirk',brow:'smug'});
+  return cam(inner,1,540,960)+`<rect width="1080" height="1920" fill="#0a0a20" opacity=".12"/>`+
+  `<g transform="translate(540 300) rotate(-4)"><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="26">LEVEL ZERO</text><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>`+
+  `<g transform="translate(540 420)"><rect x="-150" y="-10" width="300" height="100" rx="18" fill="#e8283c" stroke="#000" stroke-width="8"/><text y="70" text-anchor="middle" font-size="72" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 4</text></g>`+
+  BIG('EK AUR PLAYER?',1560,'#ffd84a',120,-3)+VIG;
+}
+function s1(t,d,G){
+  const w=ez(t/d);const bob=Math.abs(Math.sin(G*5))*10;
+  const inner=corridor(G)+R_(540,1500+260*w-bob,0.75+0.45*w,{expr:'flat',mouthT:G>L.n1.e-0.8?'smile':'flat',look:0});
+  const tag=lvTag(820,560,'LEVEL 5',eo(seg(G,L.n1.s,L.n1.s+0.8)));
+  return cam(inner,1.08+0.12*w,540,1050)+tag+VIG;
+}
+function s2(t,d,G){
+  const fb=eo(seg(t,0.2,1.0));
+  const inner=blurC(G,5)+dim(.3)+R_(560,2520,1.9,{expr:'flat',mouthT:'smile',look:-6});
+  const flash=`<g opacity="${fb*.85}" transform="translate(300 560) rotate(-5) scale(.8)"><rect x="-200" y="-230" width="400" height="460" rx="14" fill="#3a3448" stroke="#fff" stroke-width="10"/><clipPath id="fbc"><rect x="-195" y="-225" width="390" height="450" rx="10"/></clipPath><g clip-path="url(#fbc)"><g style="filter:grayscale(1) brightness(.85)"><g transform="translate(-200 -560) scale(.37)">${corridor(0,{kids:false})}</g>${at(0,-250,.4,rohanFloor())}</g></g><text y="200" text-anchor="middle" font-size="44" font-weight="900" font-family="Arial" fill="#fff">KAL</text></g>`;
+  return cam(inner,1.05+0.12*ez(t/d),560,1150)+ring(G,560,1150)+flash+VIG;
+}
+function s3(t,d,G){
+  const ent=ez(seg(G,L.n3.s+DUR.n3*0.45,L.n3.e));const v=act('v1',G);
+  const vx=1300-560*ent;const bob=ent>0&&ent<1?Math.abs(Math.sin(G*7))*10:0;
+  const inner=corridor(G)+R_(330,1700,1.0,{expr:G>L.n3.s+DUR.n3*.5?'sad':'flat',mouthT:'flat',look:8})+V_(vx,1700-bob,1.0,{mouthT:v?flap(G):'smirk'});
+  const z=ez(seg(G,L.v1.s-0.3,L.v1.s+0.5));
+  return cam(inner,1.05+0.35*z,540+180*z,1100-80*z)+VIG;
+}
+function s4(t,d,G){
+  const imp=L.n5.s+0.05;const lun=ez(seg(G,L.n4.s+DUR.n4*0.4,imp));const back=ez(seg(G,imp,imp+0.6));
+  const vx=760-170*lun+60*back;const armL=75*lun-40*back;
+  const hit=G>=imp&&G<imp+0.5;
+  const inner=corridor(G)+R_(330,1700,1.0,{expr:G>imp?'up':'sad',mouthT:'flat',look:8})+V_(vx,1700,1.0,{armL,brow:'angry',mouthT:G>=imp&&G<imp+0.6?'o':'flat'});
+  const sh=hit?Math.sin(G*70)*12:0;
+  const imp_fx=hit?`<g transform="translate(430 1050)"><circle r="${120+200*seg(G,imp,imp+0.4)}" fill="none" stroke="#fff6c0" stroke-width="14" opacity="${1-seg(G,imp,imp+0.5)}"/></g>`:'';
+  return cam(inner+imp_fx,1.15+0.2*ez(seg(G,L.n5.s,L.n5.e)),470,1150,sh)+(G>=imp&&G<imp+1.2?BIG('DHAP!',560,'#fff6c0',150,-8):'')+VIG;
+}
+function s5(t,d,G){
+  const v=act('v2',G);const z=ez(seg(G,L.n6.s,L.n6.s+1.5));
+  const shake=Math.sin(G*30)*6;
+  const inner=corridor(0)+R_(330,1700,1.0,{expr:'up',mouthT:'flat',look:8})+V_(650,1700,1.0,{armL:25+shake,brow:'angry',eyesT:G<L.v2.e+0.5?'closed':'open',mouthT:v?flap(G):'flat'});
+  return cam(inner,1.7-0.6*z,650-110*z,1000+80*z)+VIG;
+}
+function s6(t,d,G){
+  const inner=blurC(0,5)+dim(.3)+R_(540,2250,1.9,{expr:'up',mouthT:'flat',look:0,armR:-35});
+  return cam(inner,1.05+0.18*ez(t/d),540,1000)+ring(G,540,960)+VIG;
+}
+function s7(t,d,G){
+  const p=lp('a1',G),q=lp('a2',G);const k=G-L.a1.s;
+  const buzz=G>L.n7.s+DUR.n7*0.4&&G<L.a1.s?Math.sin(G*90)*5:0;
+  const inner=blurC(0,5)+dim(.3)+`<ellipse cx="540" cy="1650" rx="620" ry="560" fill="url(#pglow)" opacity="${G>L.n7.s+DUR.n7*0.4?.8:.2}"/>`+at(540,720,2.05,rohanBust({expr:G>L.a1.s?'up':'flat',mouthT:'flat',tint:.3,screen:'#aef0ff'}));
+  return cam(inner,1.15+0.1*ez(t/d),540,1250,buzz)+
+   (k>-0.2?panel(['NAYA QUEST',typed('Vicky ke saamne',seg(p,.1,.5)),typed('sach bolo.',seg(p,.5,.8)),typed('FAIL = SAZA',seg(q,0,.7))],{w:800,h:440,y:560,p:seg(k,-0.2,.25),red:3,t:G}):'')+ting(seg(k,-0.1,1.1))+VIG;
+}
+function s8(t,d,G){
+  const dk=ez(seg(G,L.n8.s,L.n8.e));const pp=eo(seg(G,L.r3.s-0.2,L.r3.s+0.8));
+  const hb=1+0.012*Math.max(0,Math.sin(G*7));
+  const sweat=`<g fill="#bfe8ff" stroke="${O}" stroke-width="3">${[0,1].map(i=>{const y=700+((G*120+i*160)%260);return `<path d="M${700+i*30} ${y} q-14 22 0 30 q14 -8 0 -30z"/>`}).join('')}</g>`;
+  const ph=pp>0?`<g opacity="${pp*.9}" transform="translate(540 330) scale(${1.6+.2*pp})"><circle r="260" fill="#ffe7a0" opacity=".25" filter="url(#b30)"/>${papaPhoto()}</g>`:'';
+  const inner=blurC(0,6)+dim(.35+.25*dk)+ph+R_(540,2350,2.1,{expr:pp>0?'angry':'sad',mouthT:'flat',look:0,tint:.1*pp})+(pp>0?'':sweat);
+  return cam(inner,(1.05+0.12*dk)*hb,540,1000)+(pp>0?ring(G,540,1000):'')+VIG;
+}
+function s9(t,d,G){
+  const r=act('r4',G);const z=ez(seg(G,L.r4.s-0.4,L.r4.s+0.3));
+  const inner=corridor(0)+dim(.12)+R_(330,1700,1.0,{expr:'angry',mouthT:r?flap(G):'flat',look:8,tint:.12*z})+V_(720,1700,1.0,{brow:'angry',mouthT:'flat'});
+  return cam(inner,1.1+0.7*z,540-180*z,1150-120*z)+(z>0?`<ellipse cx="540" cy="950" rx="560" ry="760" fill="none" stroke="#5fd0ff" stroke-width="10" opacity="${.3*z}"/>`:'')+VIG;
+}
+function s10(t,d,G){
+  const v=act('v3',G);const z=ez(seg(G,L.v3.s-0.6,L.v3.s+0.2));
+  const inner=corridor(0)+dim(.15)+R_(330,1700,1.0,{expr:'angry',mouthT:'flat',look:8})+V_(720,1700,1.0,{brow:'angry',mouthT:v?flap(G):'flat'});
+  return `<g style="filter:saturate(.8)">`+cam(inner,1.2+0.55*z,540+180*z,1100-120*z)+`</g>`+VIG;
+}
+function s11(t,d,G){
+  const go=ez(seg(G,L.n11.s+0.3,L.n11.s+DUR.n11*0.45));const z=ez(seg(G,L.n11.s+DUR.n11*0.5,L.n11.e));
+  const bob=go>0&&go<1?Math.abs(Math.sin(G*7))*10:0;const shake=Math.sin(G*38)*7;
+  const inner=corridor(G)+R_(330,1700,1.0,{expr:'flat',mouthT:'flat',look:8})+V_(720+120*go,1700-bob,1.0,{brow:'angry',mouthT:'flat',armL:12+shake});
+  // second half: close-up on Vicky's trembling hand
+  const hx=720+120*go-112;return cam(inner,1.05+0.9*z,(540+90*go)*(1-z)+hx*z,1100*(1-z)+1330*z)+VIG;
+}
+function s12(t,d,G){
+  const k=G-S12T;const p=lp('a3',G);
+  if(k<0){const inner=classScene(G,{rE:'flat',rM:'flat'})+`<ellipse cx="420" cy="1610" rx="${120+80*seg(G,L.n12.s+DUR.n12*.5,L.n12.e)}" ry="110" fill="url(#pglow)" opacity="${seg(G,L.n12.s+DUR.n12*.5,L.n12.e)}"/>`;
+   return cam(inner,1.15+0.2*ez(seg(G,L.n12.s,L.n12.e)),420,1450)+VIG;}
+  const inner=blurK(G,5)+dim(.3)+`<ellipse cx="540" cy="1650" rx="640" ry="620" fill="url(#pglow)" opacity=".9"/>`+at(540,720,2.05,rohanBust({expr:'up',mouthT:'smile',tint:.38,screen:'#aef0ff'}));
+  const flashA=Math.max(0,1-k/0.35);
+  return cam(inner,1.25+0.08*ez(t/d),540,1300,k<.4?Math.sin(k*90)*10:0)+
+   panel(['QUEST COMPLETE',typed('Sach bola: OK',seg(p,0,.45)),typed('LEVEL BADHA',seg(p,.5,.85))],{w:820,h:360,y:600,p:seg(k,0.2,0.6)})+ting(seg(k,0,1.4))+
+   `<rect width="1080" height="1920" fill="#dff6ff" opacity="${flashA}"/>`+VIG;
+}
+function s13(t,d,G){
+  const t2=L.n13.e-0.5;const k=G-t2;
+  const pan=ez(seg(G,L.n13.s+DUR.n13*0.4,L.n14.s+DUR.n14*0.6));
+  const glow=k>0?eo(seg(k,0,.4)):0;
+  const inner=classScene(G,{rL:G>t2?-6:0,rE:G>t2?'up':'flat',mPh:glow})+(k>0&&k<1?`<circle cx="680" cy="1120" r="${60+200*seg(k,0,.6)}" fill="none" stroke="#5fd0ff" stroke-width="8" opacity="${1-seg(k,0,1)}"/>`:'');
+  const sc=1.1+1.1*pan;
+  return cam(inner,sc,420+260*pan,1450-450*pan)+(k>0&&k<1?`<g transform="translate(${216+200*(1-pan)} 300) scale(.6)">${ting(seg(k,0,1))}</g>`:'')+VIG;
+}
+function s14(t,d,G){
+  const k=G-S14T;const m=act('m1',G);
+  const inner=`<g style="filter:blur(4px)">${classroom(G)}</g>`+dim(.3)+M_(540,2650,2.2,{phone:.6+.4*eo(seg(k,0,.3)),mouthT:m?flap(G):(G>L.m1.e?'smirk':'flat'),brow:G>L.m1.s-0.2?'smug':'flat',look:G>L.m1.s?6:0});
+  const flashA=k>0?Math.max(0,1-k/0.3)*.8:0;
+  return cam(inner,1.0+0.12*ez(t/d)+0.1*ez(seg(G,L.m1.s,L.m1.e)),540,G>L.m1.s-0.3?820:900)+(k>0?ting(seg(k,0,1.3)):'')+
+   `<rect width="1080" height="1920" fill="#dff6ff" opacity="${flashA}"/>`+VIG;
+}
+function s15(t,d,G){
+  const dusk=ez(t/d);
+  const inner=classScene(G,{rL:-8,rE:'up',mPh:.5*(1-dusk),mM:'smirk',mB:'smug'})+`<rect width="1080" height="1920" fill="#1a0a3a" opacity="${.1+.35*dusk}"/>`;
+  const fo=seg(t,d-0.5,d);
+  return cam(inner,1.5-0.4*ez(t/d),560,1300)+`<rect width="1080" height="1920" fill="#000" opacity="${fo}"/>`+VIG;
+}
+function endcard(t,d,G){
+  const a=eo(seg(t,0,.4));
+  return `<rect width="1080" height="1920" fill="#05060f"/><g opacity="${a}"><g transform="translate(540 820)"><text text-anchor="middle" font-size="150" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>
+<g transform="translate(540 960)"><rect x="-230" y="-10" width="460" height="110" rx="20" fill="#e8283c"/><text y="74" text-anchor="middle" font-size="76" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 5 KAL</text></g>
+<text x="540" y="1160" text-anchor="middle" font-size="44" font-family="Arial" fill="#9fb0d0">Follow karo, taaki agla part miss na ho</text></g>`;
+}
+function setT(G){
+  let sh=SH.find(s=>G>=s.s&&G<s.e)||SH[SH.length-1];
+  document.getElementById('sv').innerHTML=DEFS+sh.draw(G-sh.s,sh.e-sh.s,G);
+  const k=Object.keys(L).find(k=>act(k,G));const c=document.getElementById('cap');
+  if(k){c.innerHTML=(SPK[k]?`<b>${SPK[k]}:</b> `:'')+TXT[k];c.style.visibility='visible'}else c.style.visibility='hidden';
+}
+setT(0);
+</script></body></html>
