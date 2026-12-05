@@ -76,16 +76,10 @@
  ],
  "sunday_series": {
   "name": "Bina iske kaise jeete?",
-  "next": 3,
+  "next": 4,
   "badge_prefix": "BINA ISKE KAISE JEETE? #",
   "example": "pipeline/episodes/bik01",
   "queue": [
-   {
-    "n": 3,
-    "topic": "AC: how Mughal/old Indian homes stayed cool (khus ki tatti wetted screens, thick walls, jaali)",
-    "role": "Shahi mahal ke kaarigar, Delhi garmi",
-    "verify": "Bernier described wetted khus pavilions; evaporative cooling"
-   },
    {
     "n": 4,
     "topic": "Soap: how people washed before soap (reetha/soapnut, shikakai)",
