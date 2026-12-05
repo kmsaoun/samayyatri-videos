@@ -1,0 +1,248 @@
+[
+ [
+  "m1_1",
+  "M",
+  "लेवल छह? क्यूट।",
+  "Level 6? Cute. Main 27 pe hoon."
+ ],
+ [
+  "m1_2",
+  "M",
+  "मैं सत्ताईस पे हूँ।",
+  "Level 6? Cute. Main 27 pe hoon."
+ ],
+ [
+  "n1_1",
+  "N",
+  "लाइब्रेरी का सन्नाटा टूटा।",
+  "Library ka sannata toota. Rohan ke haath se kitaab gir gayi. Dhap."
+ ],
+ [
+  "n1_2",
+  "N",
+  "रोहन के हाथ से,",
+  "Library ka sannata toota. Rohan ke haath se kitaab gir gayi. Dhap."
+ ],
+ [
+  "n1_3",
+  "N",
+  "किताब गिर गई। धप।",
+  "Library ka sannata toota. Rohan ke haath se kitaab gir gayi. Dhap."
+ ],
+ [
+  "r1_1",
+  "R",
+  "इसे कैसे पता?",
+  "Isse kaise pata? Maine toh kisi ko nahi bataya."
+ ],
+ [
+  "r1_2",
+  "R",
+  "मैंने तो किसी को नहीं बताया।",
+  "Isse kaise pata? Maine toh kisi ko nahi bataya."
+ ],
+ [
+  "n2_1",
+  "N",
+  "मीरा मुस्कुराई।",
+  "Meera muskurayi. Uske phone pe wahi neeli chamak."
+ ],
+ [
+  "n2_2",
+  "N",
+  "उसके फ़ोन पे, वही नीली चमक।",
+  "Meera muskurayi. Uske phone pe wahi neeli chamak."
+ ],
+ [
+  "m2_1",
+  "M",
+  "घबराओ मत।",
+  "Ghabrao mat. Tum akele player nahi ho."
+ ],
+ [
+  "m2_2",
+  "M",
+  "तुम अकेले प्लेयर नहीं हो।",
+  "Ghabrao mat. Tum akele player nahi ho."
+ ],
+ [
+  "m3_1",
+  "M",
+  "पूरे इंडिया में, दस हज़ार लोग,",
+  "Poore India mein, das hazaar log yeh game khel rahe hain."
+ ],
+ [
+  "m3_2",
+  "M",
+  "ये गेम खेल रहे हैं।",
+  "Poore India mein, das hazaar log yeh game khel rahe hain."
+ ],
+ [
+  "n4_1",
+  "N",
+  "मीरा ने अपना फ़ोन घुमाया।",
+  "Meera ne apna phone ghumaya. Screen pe ek lambi list."
+ ],
+ [
+  "n4_2",
+  "N",
+  "स्क्रीन पे एक लंबी लिस्ट।",
+  "Meera ne apna phone ghumaya. Screen pe ek lambi list."
+ ],
+ [
+  "a1",
+  "A",
+  "मंथली रैंकिंग। दस हज़ार प्लेयर्स।",
+  "Monthly ranking. Das hazaar players."
+ ],
+ [
+  "m4_1",
+  "M",
+  "हर महीने रैंक बदलती है।",
+  "Har mahine rank badalti hai. Aur jo sabse upar pahunchta hai..."
+ ],
+ [
+  "m4_2",
+  "M",
+  "और जो सबसे ऊपर पहुँचता है...",
+  "Har mahine rank badalti hai. Aur jo sabse upar pahunchta hai..."
+ ],
+ [
+  "a2_1",
+  "A",
+  "रैंक वन इनाम: एक वरदान।",
+  "Rank 1 inaam: ek Vardaan. Koi bhi ek wish."
+ ],
+ [
+  "a2_2",
+  "A",
+  "कोई भी एक विश।",
+  "Rank 1 inaam: ek Vardaan. Koi bhi ek wish."
+ ],
+ [
+  "r2",
+  "R",
+  "कोई भी विश? सच में?",
+  "Koi bhi wish? Sach mein?"
+ ],
+ [
+  "m5",
+  "M",
+  "कोई भी। और मुझे वो विश चाहिए।",
+  "Koi bhi. Aur mujhe woh wish chahiye."
+ ],
+ [
+  "n5_1",
+  "N",
+  "मीरा उठी।",
+  "Meera uthi. Uski aankhon mein ajeeb si zid thi."
+ ],
+ [
+  "n5_2",
+  "N",
+  "उसकी आँखों में,",
+  "Meera uthi. Uski aankhon mein ajeeb si zid thi."
+ ],
+ [
+  "n5_3",
+  "N",
+  "अजीब सी ज़िद थी।",
+  "Meera uthi. Uski aankhon mein ajeeb si zid thi."
+ ],
+ [
+  "m6",
+  "M",
+  "मेरे रास्ते में मत आना, रोहन।",
+  "Mere raaste mein mat aana, Rohan."
+ ],
+ [
+  "n6_1",
+  "N",
+  "रोहन अकेला रह गया।",
+  "Rohan akela reh gaya. Kaanpte haathon se usne app khola."
+ ],
+ [
+  "n6_2",
+  "N",
+  "काँपते हाथों से, उसने ऐप खोला।",
+  "Rohan akela reh gaya. Kaanpte haathon se usne app khola."
+ ],
+ [
+  "n7_1",
+  "N",
+  "रैंकिंग के नीचे,",
+  "Ranking ke neeche, ek aur list thi. Pichhle winners."
+ ],
+ [
+  "n7_2",
+  "N",
+  "एक और लिस्ट थी।",
+  "Ranking ke neeche, ek aur list thi. Pichhle winners."
+ ],
+ [
+  "n7_3",
+  "N",
+  "पिछले विनर्स।",
+  "Ranking ke neeche, ek aur list thi. Pichhle winners."
+ ],
+ [
+  "n8_1",
+  "N",
+  "एक साल पहले।",
+  "Ek saal pehle. Do saal. Teen saal."
+ ],
+ [
+  "n8_2",
+  "N",
+  "दो साल। तीन साल।",
+  "Ek saal pehle. Do saal. Teen saal."
+ ],
+ [
+  "n9_1",
+  "N",
+  "फिर एक नाम पे,",
+  "Phir ek naam pe, uski ungli ruk gayi."
+ ],
+ [
+  "n9_2",
+  "N",
+  "उसकी उंगली रुक गई।",
+  "Phir ek naam pe, uski ungli ruk gayi."
+ ],
+ [
+  "a3_1",
+  "A",
+  "पाँच साल पहले।",
+  "Paanch saal pehle. Rank 1: Vikram Verma."
+ ],
+ [
+  "a3_2",
+  "A",
+  "रैंक वन: विक्रम वर्मा।",
+  "Paanch saal pehle. Rank 1: Vikram Verma."
+ ],
+ [
+  "n10",
+  "N",
+  "विक्रम वर्मा। रोहन के पापा।",
+  "Vikram Verma. Rohan ke papa."
+ ],
+ [
+  "r3_1",
+  "R",
+  "वही साल...",
+  "Wahi saal... jab Papa gayab hue the."
+ ],
+ [
+  "r3_2",
+  "R",
+  "जब पापा गायब हुए थे।",
+  "Wahi saal... jab Papa gayab hue the."
+ ],
+ [
+  "r4",
+  "R",
+  "पापा, ये गेम खेल चुके थे?",
+  "Papa... yeh game khel chuke the?"
+ ]
+]

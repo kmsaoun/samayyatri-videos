@@ -137,3 +137,26 @@ function classroom(t,{fan=1}={}){
 <g transform="translate(700 70)"><line x1="0" y1="-70" x2="0" y2="0" stroke="${O}" stroke-width="8"/><g transform="scale(1 .25) rotate(${a})"><g fill="#7a6a5a" stroke="${O}" stroke-width="5">${[0,120,240].map(r=>`<rect x="-20" y="0" width="40" height="300" rx="14" transform="rotate(${r})"/>`).join('')}</g></g><circle r="26" fill="#5a4a3a" stroke="${O}" stroke-width="5"/></g>`;
 }
 function bench(x,y,sc=1,col='#8a5a32'){return `<g transform="translate(${x} ${y}) scale(${sc})" stroke="${O}" stroke-width="7" stroke-linejoin="round"><rect x="-230" y="0" width="460" height="40" rx="6" fill="#a8743e"/><rect x="-215" y="40" width="430" height="260" fill="${col}"/><rect x="60" y="40" width="155" height="260" fill="#6e4424" stroke="none"/><rect x="-215" y="40" width="430" height="260" fill="none"/><line x1="-215" y1="120" x2="215" y2="120" stroke-width="5"/></g>`}
+/* LIBRARY (Part 5+): school library, tall shelves left/right, big window centre with light shaft, reading table.
+   floor line y=1250. readTable(x,topY,w) draws a table whose top is at topY (put it AFTER seated characters). */
+function library(t){
+  const pal=['#b84a3a','#3a6ab0','#d8a030','#4a8a5a','#7a4a8a','#c86a3a','#2a7a8a','#e0c890'];
+  const shelf=(x0,w)=>{let s=`<rect x="${x0}" y="150" width="${w}" height="1100" fill="#5a3420" stroke="${O}" stroke-width="10"/>`;
+    for(let r=0;r<6;r++){const y=170+r*175;let x=x0+16;let i=0;
+      while(x<x0+w-30){const bw=24+((i*37+r*13+x0)%22),bh=100+((i*29+r*7)%46);const tilt=(i*7+r)%11==0;
+        s+=`<rect x="${x}" y="${y+150-bh}" width="${bw}" height="${bh}" fill="${pal[(i*3+r*5+x0)%pal.length]}" stroke="${O}" stroke-width="4"${tilt?` transform="rotate(-8 ${x} ${y+150})"`:''}/>`;x+=bw+(tilt?14:3);i++}
+      s+=`<rect x="${x0}" y="${y+150}" width="${w}" height="16" fill="#3e2214" stroke="${O}" stroke-width="5"/>`}
+    return s};
+  const motes=[0,1,2,3,4,5,6,7,8].map(i=>{const x=420+((i*97+t*14)%330),y=400+((i*173+t*22)%800);return `<circle cx="${x+(y-400)*0.3}" cy="${y}" r="${3+i%3}" fill="#fff6d0" opacity=".55"/>`}).join('');
+  return `<rect width="1080" height="1920" fill="#b98a5a"/><rect width="1080" height="130" fill="#9a6a44"/>
+<rect x="390" y="230" width="300" height="520" fill="#fff3d6" stroke="#6a3a22" stroke-width="12"/>
+<rect x="400" y="240" width="280" height="250" fill="#bfe4ff"/><path d="M400 430 Q470 380 540 420 Q610 370 680 410 L680 490 L400 490Z" fill="#8ac07a"/>
+<g stroke="#6a3a22" stroke-width="8"><line x1="540" y1="230" x2="540" y2="750"/><line x1="390" y1="490" x2="690" y2="490"/></g>
+<g transform="translate(540 175)"><rect x="-175" y="-38" width="350" height="70" rx="10" fill="#2e4a3a" stroke="#6a3a22" stroke-width="7"/><text y="14" text-anchor="middle" font-size="38" font-weight="bold" font-family="Arial" fill="#f0e8c8">LIBRARY · CHUP RAHEIN</text></g>
+${shelf(-20,370)}${shelf(730,370)}
+<rect y="1250" width="1080" height="670" fill="#7a4a2e"/><rect y="1240" width="1080" height="14" fill="#5a321e"/>
+<g stroke="#643c24" stroke-width="4">${[0,1,2,3,4].map(i=>`<line x1="0" y1="${1250+i*i*22+i*40}" x2="1080" y2="${1250+i*i*22+i*40}"/>`).join('')}</g>
+<polygon points="390,230 690,230 1080,1600 260,1700" fill="url(#shaft)" opacity=".5"/>${motes}`;
+}
+function readTable(x,topY,w=620){return `<g stroke="${O}" stroke-width="8" stroke-linejoin="round"><rect x="${x-w/2}" y="${topY}" width="${w}" height="44" rx="8" fill="#a8743e"/><rect x="${x-w/2+20}" y="${topY+44}" width="${w-40}" height="300" fill="#7a4a26"/><rect x="${x+w/2-140}" y="${topY+44}" width="120" height="300" fill="#5e381c" stroke="none"/><rect x="${x-w/2+20}" y="${topY+44}" width="${w-40}" height="300" fill="none"/>
+<g transform="translate(${x-w/2+90} ${topY+4}) rotate(-6)"><rect x="-60" y="-26" width="120" height="26" rx="4" fill="#3a6ab0"/><rect x="-54" y="-48" width="110" height="22" rx="4" fill="#d8a030"/></g></g>`}

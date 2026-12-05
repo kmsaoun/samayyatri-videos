@@ -1,0 +1,7 @@
+{"music": [{"from": "s1", "to": "s3", "mood": "tense"}, {"from": "s4", "to": "s6", "mood": "hope"}, {"from": "s7", "to": "s8", "mood": "tense"}, {"from": "s9", "to": "s9", "mood": "sad"}, {"from": "s10", "to": "s10", "mood": "tense"}, {"from": "s11", "to": "s11", "mood": "sad"}],
+ "heartbeat": ["s3", "s11"],
+ "typing": [{"line": "a1", "frac": 0.6, "pitch": 1400}, {"line": "a2", "frac": 0.9, "pitch": 1400}, {"line": "n8", "frac": 1, "pitch": 1200}, {"line": "a3", "frac": 0.95, "pitch": 1400}],
+ "sfx": [{"kind": "whoosh", "line": "n1", "frac": 0.5}, {"kind": "thud", "line": "n1", "frac": 0.72}, {"kind": "hum", "line": "n2", "frac": 0.4},
+  {"kind": "ting", "line": "a1", "off": -0.1}, {"kind": "ting", "line": "a2", "off": -0.1}, {"kind": "door", "line": "n6", "frac": 0.05},
+  {"kind": "hum", "line": "n6", "frac": 0.7}, {"kind": "ting", "line": "a3", "off": -0.6}, {"kind": "boom", "line": "n10", "off": -0.1}],
+ "end_hit": true}

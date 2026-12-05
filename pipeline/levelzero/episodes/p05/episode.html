@@ -1,0 +1,150 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Arial,Helvetica,sans-serif}
+#cap{position:absolute;left:70px;right:70px;bottom:330px;text-align:center;color:#fff;font-size:52px;font-weight:bold;line-height:1.25;background:rgba(10,8,20,.72);border-radius:24px;padding:20px 26px;visibility:hidden}
+#cap b{color:#ffd84a}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg>
+<div id="cap"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .08 0"/></filter></svg>
+<div style="position:absolute;inset:0;filter:url(#grain);background:#888;mix-blend-mode:overlay;opacity:.4;pointer-events:none"></div>
+<script src="../../lib/cast.js"></script><script src="../../lib/scenes.js"></script>
+<script>
+const DUR=window.DUR||{"m1": 3.7, "n1": 6.1, "r1": 4.7, "n2": 4.2, "m2": 4.2, "m3": 5.6, "n4": 5.2, "a1": 2.8, "m4": 5.6, "a2": 4.7, "r2": 2.8, "m5": 3.7, "n5": 4.7, "m6": 3.3, "n6": 5.2, "n7": 4.7, "n8": 3.7, "n9": 4.2, "a3": 3.7, "n10": 2.8, "r3": 3.7, "r4": 3.3};
+const SPK={"m1": "Meera", "n1": "", "r1": "Rohan (mann mein)", "n2": "", "m2": "Meera", "m3": "Meera", "n4": "", "a1": "UTTHAN", "m4": "Meera", "a2": "UTTHAN", "r2": "Rohan", "m5": "Meera", "n5": "", "m6": "Meera", "n6": "", "n7": "", "n8": "", "n9": "", "a3": "UTTHAN", "n10": "", "r3": "Rohan (mann mein)", "r4": "Rohan (mann mein)"};
+const TXT={"m1": "Level 6? Cute. Main 27 pe hoon.", "n1": "Library ka sannata toota. Rohan ke haath se kitaab gir gayi. Dhap.", "r1": "Isse kaise pata? Maine toh kisi ko nahi bataya.", "n2": "Meera muskurayi. Uske phone pe wahi neeli chamak.", "m2": "Ghabrao mat. Tum akele player nahi ho.", "m3": "Poore India mein, das hazaar log yeh game khel rahe hain.", "n4": "Meera ne apna phone ghumaya. Screen pe ek lambi list.", "a1": "Monthly ranking. Das hazaar players.", "m4": "Har mahine rank badalti hai. Aur jo sabse upar pahunchta hai...", "a2": "Rank 1 inaam: ek Vardaan. Koi bhi ek wish.", "r2": "Koi bhi wish? Sach mein?", "m5": "Koi bhi. Aur mujhe woh wish chahiye.", "n5": "Meera uthi. Uski aankhon mein ajeeb si zid thi.", "m6": "Mere raaste mein mat aana, Rohan.", "n6": "Rohan akela reh gaya. Kaanpte haathon se usne app khola.", "n7": "Ranking ke neeche, ek aur list thi. Pichhle winners.", "n8": "Ek saal pehle. Do saal. Teen saal.", "n9": "Phir ek naam pe, uski ungli ruk gayi.", "a3": "Paanch saal pehle. Rank 1: Vikram Verma.", "n10": "Vikram Verma. Rohan ke papa.", "r3": "Wahi saal... jab Papa gayab hue the.", "r4": "Papa... yeh game khel chuke the?"};
+const L={};const SH=[];let T=0;
+function line(k,at){L[k]={s:at,e:at+DUR[k]};return L[k]}
+function shot(name,len,draw){SH.push({name,s:T,e:T+len,draw});T+=len}
+{ let s;
+ shot('thumb',1.0,thumb);
+ s=T;line('m1',s+0.15);shot('s1',0.15+DUR.m1+0.4,s1);
+ s=T;line('n1',s+0.1);shot('s2',0.1+DUR.n1+0.3,s2);
+ s=T;line('r1',s+0.1);shot('s3',0.1+DUR.r1+0.25,s3);
+ s=T;line('n2',s+0.1);line('m2',L.n2.e+0.2);line('m3',L.m2.e+0.2);shot('s4',0.1+DUR.n2+0.2+DUR.m2+0.2+DUR.m3+0.2,s4);
+ s=T;line('n4',s+0.1);line('a1',L.n4.e+0.3);shot('s5',0.1+DUR.n4+0.3+DUR.a1+0.3,s5);
+ s=T;line('m4',s+0.1);line('a2',L.m4.e+0.3);shot('s6',0.1+DUR.m4+0.3+DUR.a2+0.3,s6);
+ s=T;line('r2',s+0.1);shot('s7',0.1+DUR.r2+0.2,s7);
+ s=T;line('m5',s+0.1);line('n5',L.m5.e+0.2);line('m6',L.n5.e+0.2);shot('s8',0.1+DUR.m5+0.2+DUR.n5+0.2+DUR.m6+0.4,s8);
+ s=T;line('n6',s+0.15);line('n7',L.n6.e+0.2);line('n8',L.n7.e+0.2);shot('s9',0.15+DUR.n6+0.2+DUR.n7+0.2+DUR.n8+0.2,s9);
+ s=T;line('n9',s+0.1);window.S10T=L.n9.e+0.1;line('a3',L.n9.e+0.7);shot('s10',0.1+DUR.n9+0.7+DUR.a3+0.5,s10);
+ s=T;line('n10',s+0.2);line('r3',L.n10.e+0.3);line('r4',L.r3.e+0.35);shot('s11',0.2+DUR.n10+0.3+DUR.r3+0.35+DUR.r4+1.0,s11);
+ shot('end',2.2,endcard);
+}
+window.TOTAL=T;window.LINES=L;
+const act=(k,t)=>L[k]&&t>=L[k].s&&t<L[k].e;
+const lp=(k,t)=>L[k]?cl((t-L[k].s)/(L[k].e-L[k].s)):0;
+const VIG=`<rect width="1080" height="1920" fill="url(#vig)"/>`;
+const BIG=(txt,y,col,fs=150,r=0)=>`<g transform="translate(540 ${y}) rotate(${r})"><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="${fs/7}">${txt}</text><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="${col}">${txt}</text></g>`;
+const at=(x,y,sc,body)=>`<g transform="translate(${x} ${y}) scale(${sc})">${body}</g>`;
+const R_=(x,y,sc,o={})=>at(x,y-1000*sc,sc,rohan({bag:true,...o}));
+const M_=(x,y,sc,o={})=>at(x,y-1000*sc,sc,meera(o));
+const dim=(a)=>`<rect width="1080" height="1920" fill="#140a24" opacity="${a}"/>`;
+const ring=(G,cx=540,cy=900)=>`<ellipse cx="${cx}" cy="${cy}" rx="${420+30*Math.sin(G*6)}" ry="520" fill="none" stroke="#5fd0ff" stroke-width="6" opacity=".35"/>`;
+const blurL=(G,px=5)=>`<g style="filter:blur(${px}px)">${library(G)}</g>`;
+function lvTag(x,y,txt,a=1){return `<g transform="translate(${x} ${y})" opacity="${a}"><rect x="-130" y="-44" width="260" height="80" rx="18" fill="#0e2a4a" stroke="#5fd0ff" stroke-width="6"/><text y="16" text-anchor="middle" font-size="46" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#4fd0ff">${txt}</text></g>`}
+const BOOK=`<g stroke="${O}" stroke-width="5"><rect x="-38" y="-26" width="76" height="52" rx="4" fill="#3a6ab0"/><line x1="-30" y1="-14" x2="30" y2="-14" stroke="#fff" stroke-width="3"/></g>`;
+// wide library: Rohan standing left, Meera seated right behind the table
+function wide(G,{rE='flat',rM='flat',rLook=6,book=null,mM='smirk',mB='smug',mPh=0,mLook=-6,meera=true}={}){
+  let o=library(G);
+  if(meera)o+=M_(720,1560,.8,{mouthT:mM,brow:mB,phone:mPh,look:mLook,books:false});
+  o+=readTable(720,1330,560)+R_(290,1760,1.0,{expr:rE,mouthT:rM,look:rLook});
+  if(book)o+=`<g transform="translate(${book.x} ${book.y}) rotate(${book.r})">${BOOK}</g>`;
+  return o;
+}
+function thumb(t,d,G){
+  const inner=blurL(1.2,4)+dim(.35)+`<ellipse cx="540" cy="1650" rx="640" ry="620" fill="url(#pglow)" opacity=".9"/>`+at(540,600,2.05,rohanBust({expr:'up',mouthT:'o',tint:.38,screen:'#aef0ff'}));
+  return cam(inner,1,540,960)+`<rect width="1080" height="1920" fill="#0a0a20" opacity=".12"/>`+
+  `<g transform="translate(540 300) rotate(-4)"><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="26">LEVEL ZERO</text><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>`+
+  `<g transform="translate(540 420)"><rect x="-150" y="-10" width="300" height="100" rx="18" fill="#e8283c" stroke="#000" stroke-width="8"/><text y="70" text-anchor="middle" font-size="72" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 5</text></g>`+
+  panel(['RANK 1','VIKRAM VERMA'],{w:700,h:240,y:700})+
+  BIG('PAPA BHI PLAYER?',1700,'#ffd84a',110,-3)+VIG;
+}
+function s1(t,d,G){
+  const m=act('m1',G);const tg=eo(seg(G,L.m1.s+DUR.m1*0.45,L.m1.s+DUR.m1*0.45+0.5));
+  const inner=blurL(G,4)+dim(.25)+M_(540,2650,2.2,{phone:.5,mouthT:m?flap(G):'smirk',brow:'smug',look:-6,books:false});
+  return cam(inner,1.0+0.12*ez(t/d),540,880)+lvTag(270,560,'LEVEL 6',eo(seg(G,L.m1.s,L.m1.s+0.5))*(1-0.5*tg))+lvTag(810,560,'LEVEL 27',tg)+VIG;
+}
+function s2(t,d,G){
+  const f0=L.n1.s+DUR.n1*0.5,f1=L.n1.s+DUR.n1*0.72;const f=seg(G,f0,f1);
+  const book={x:395+20*f,y:1488+250*f*f,r:200*f};
+  const land=G>=f1&&G<f1+1.0;const z=ez(seg(G,L.n1.s,L.n1.e));
+  const inner=wide(G,{rE:G>f0?'up':'flat',rM:G>f0?'o':'flat',book,mLook:-8});
+  return cam(inner,1.1+0.25*z,480,1250,land&&G<f1+0.25?Math.sin(G*70)*8:0)+(land?BIG('DHAP!',600,'#fff6c0',140,-8):'')+VIG;
+}
+function s3(t,d,G){
+  const inner=blurL(G,5)+dim(.3)+R_(540,2250,1.9,{expr:'up',mouthT:'flat',look:6});
+  return cam(inner,1.05+0.18*ez(t/d),540,1000)+ring(G,540,960)+VIG;
+}
+function s4(t,d,G){
+  const ph=eo(seg(G,L.n2.s+DUR.n2*0.4,L.n2.e));const talk=act('m2',G)||act('m3',G);
+  const z=ez(seg(G,L.n2.s,L.n2.e));const big=eo(seg(G,L.m3.s+DUR.m3*0.35,L.m3.s+DUR.m3*0.35+0.5));
+  const inner=wide(G,{rE:'up',mM:talk?flap(G):'smile',mB:'smug',mPh:ph,mLook:-8});
+  return cam(inner,1.1+0.5*z,520+360*z,1200-120*z)+(big>0?`<g opacity="${big}">${BIG('10,000 PLAYERS',560,'#4fd0ff',120,-4)}</g>`:'')+VIG;
+}
+function s5(t,d,G){
+  const p=lp('a1',G);const k=G-L.a1.s;const turn=ez(seg(G,L.n4.s,L.n4.s+DUR.n4*0.5));
+  const inner=blurL(G,5)+dim(.3)+M_(540,2650,2.2,{phone:.4+.6*turn,mouthT:'smirk',brow:'smug',look:-4,books:false});
+  const list=k>-0.4?panel(['MONTHLY RANKING',typed('10,000 PLAYERS',seg(p,0,.6)),typed('#1  ? ? ? ? ?',seg(G,L.n4.s+DUR.n4*.6,L.n4.e)),typed('#2  ? ? ? ? ?',seg(G,L.n4.s+DUR.n4*.75,L.n4.e))],{w:800,h:420,y:620,p:seg(k,-0.4,0)}):
+    panel(['MONTHLY RANKING','',typed('#1  ? ? ? ? ?',seg(G,L.n4.s+DUR.n4*.6,L.n4.e)),typed('#2  ? ? ? ? ?',seg(G,L.n4.s+DUR.n4*.75,L.n4.e))],{w:800,h:420,y:620,p:seg(G,L.n4.s+DUR.n4*.5,L.n4.s+DUR.n4*.7)});
+  return cam(inner,1.05+0.1*ez(t/d),540,1000)+list+ting(seg(k,-0.1,1.1))+VIG;
+}
+function s6(t,d,G){
+  const m=act('m4',G);const p=lp('a2',G);const k=G-L.a2.s;const z=ez(seg(G,L.m4.s,L.m4.e));
+  const inner=blurL(G,4)+dim(.25+.15*(k>0?1:0))+M_(540,2650,2.2,{phone:.5,mouthT:m?flap(G):'smirk',brow:'smug',look:-4,books:false});
+  return cam(inner,1.05+0.2*z,540,860)+(k>-0.2?panel(['RANK 1 INAAM',typed('EK VARDAAN',seg(p,0,.5)),typed('Koi bhi ek wish',seg(p,.5,.9))],{w:780,h:340,y:620,p:seg(k,-0.2,.2)}):'')+ting(seg(k,-0.1,1.1))+VIG;
+}
+function s7(t,d,G){
+  const r=act('r2',G);
+  const inner=blurL(G,5)+dim(.25)+R_(540,2250,1.9,{expr:'up',mouthT:r?flap(G):'o',look:6});
+  return cam(inner,1.15+0.15*ez(t/d),540,980)+VIG;
+}
+function s8(t,d,G){
+  const talk=act('m5',G)||act('m6',G);const up=ez(seg(G,L.n5.s,L.n5.s+0.9));const z=ez(seg(G,L.m6.s-0.3,L.m6.s+0.4));
+  const angry=G>L.n5.s+0.4;
+  const inner=blurL(G,4)+dim(.25+.1*up)+M_(540,2650-180*up,2.2,{phone:.3,mouthT:talk?flap(G):(angry?'flat':'smirk'),brow:angry?'angry':'smug',look:-6,books:false});
+  return cam(inner,1.05+0.35*z,540,880-150*up-40*z)+VIG;
+}
+function winners(G){
+  const n8=L.n8,ps=[0,.42,.72];
+  const rows=['1 SAAL PEHLE:  A. Khanna','2 SAAL:  S. Rizvi','3 SAAL:  P. Nair'].map((s,i)=>typed(s,seg(G,n8.s+DUR.n8*ps[i],n8.s+DUR.n8*ps[i]+0.4)));
+  const r4=typed('4 SAAL:  R. Bhatt',seg(G,L.n9.s,L.n9.s+0.5));
+  return ['PICHHLE WINNERS',...rows,r4];
+}
+function bust(G,o={}){return blurL(G,5)+dim(.35)+`<ellipse cx="540" cy="1650" rx="620" ry="560" fill="url(#pglow)" opacity=".8"/>`+at(540,720,2.05,rohanBust({expr:'sad',mouthT:'flat',tint:.3,screen:'#aef0ff',...o}))}
+function s9(t,d,G){
+  if(G<L.n7.s){const z=ez(seg(G,L.n6.s,L.n6.e));const ph=eo(seg(G,L.n6.s+DUR.n6*0.6,L.n6.e));
+    const inner=wide(G,{meera:false,rE:'sad',rLook:2})+`<ellipse cx="395" cy="1488" rx="${90+60*ph}" ry="${90+60*ph}" fill="url(#pglow)" opacity="${ph}"/>`;
+    return `<g style="filter:saturate(.75)">`+cam(inner,1.05+0.3*z,420,1300)+`</g>`+VIG;}
+  const p=seg(G,L.n7.s,L.n7.s+0.5);
+  return cam(bust(G),1.15+0.1*ez(t/d),540,1250)+panel(winners(G),{w:860,h:480,y:620,p})+VIG;
+}
+function s10(t,d,G){
+  const k=G-S10T;const p=lp('a3',G);
+  if(k<0){const sc=1.25+0.1*ez(seg(G,L.n9.s,L.n9.e));
+    return cam(bust(G,{expr:'up'}),sc,540,1250)+panel(winners(G),{w:860,h:480,y:620})+VIG;}
+  const flashA=Math.max(0,1-k/0.35);
+  return cam(bust(G,{expr:'up',mouthT:'o',tint:.45}),1.35+0.1*ez(t/d),540,1300,k<.4?Math.sin(k*90)*10:0)+
+   panel(['5 SAAL PEHLE',typed('RANK 1:',seg(p,.45,.6)),typed('VIKRAM VERMA',seg(p,.6,.95))],{w:820,h:340,y:620,p:seg(k,0,.3),red:2,t:G})+ting(seg(k,0,1.4))+
+   `<rect width="1080" height="1920" fill="#dff6ff" opacity="${flashA}"/>`+VIG;
+}
+function s11(t,d,G){
+  const dk=ez(t/d);const pp=eo(seg(G,L.n10.s,L.n10.s+0.8));
+  const ph=`<g opacity="${pp*.9}" transform="translate(540 330) scale(${1.4+.15*pp})"><circle r="260" fill="#ffe7a0" opacity=".25" filter="url(#b30)"/>${papaPhoto()}</g>`;
+  const inner=blurL(0,6)+dim(.35+.3*dk)+ph+R_(540,2500,2.1,{expr:G>L.r3.s?'sad':'up',mouthT:'flat',look:0,tint:.12});
+  const fo=seg(t,d-0.5,d);
+  return cam(inner,1.0+0.12*dk,540,1000)+ring(G,540,1000)+`<rect width="1080" height="1920" fill="#000" opacity="${fo}"/>`+VIG;
+}
+function endcard(t,d,G){
+  const a=eo(seg(t,0,.4));
+  return `<rect width="1080" height="1920" fill="#05060f"/><g opacity="${a}"><g transform="translate(540 820)"><text text-anchor="middle" font-size="150" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>
+<g transform="translate(540 960)"><rect x="-230" y="-10" width="460" height="110" rx="20" fill="#e8283c"/><text y="74" text-anchor="middle" font-size="76" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 6 KAL</text></g>
+<text x="540" y="1160" text-anchor="middle" font-size="44" font-family="Arial" fill="#9fb0d0">Follow karo, taaki agla part miss na ho</text></g>`;
+}
+function setT(G){
+  let sh=SH.find(s=>G>=s.s&&G<s.e)||SH[SH.length-1];
+  document.getElementById('sv').innerHTML=DEFS+sh.draw(G-sh.s,sh.e-sh.s,G);
+  const k=Object.keys(L).find(k=>act(k,G));const c=document.getElementById('cap');
+  if(k){c.innerHTML=(SPK[k]?`<b>${SPK[k]}:</b> `:'')+TXT[k];c.style.visibility='visible'}else c.style.visibility='hidden';
+}
+setT(0);
+</script></body></html>
