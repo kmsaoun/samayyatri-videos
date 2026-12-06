@@ -76,16 +76,10 @@
  ],
  "sunday_series": {
   "name": "Bina iske kaise jeete?",
-  "next": 4,
+  "next": 5,
   "badge_prefix": "BINA ISKE KAISE JEETE? #",
   "example": "pipeline/episodes/bik01",
   "queue": [
-   {
-    "n": 4,
-    "topic": "Soap: how people washed before soap (reetha/soapnut, shikakai)",
-    "role": "Purane gaon ke dhobi",
-    "verify": "reetha contains saponins"
-   },
    {
     "n": 5,
     "topic": "Toothbrush: datun (neem/babool twig)",
@@ -109,6 +103,18 @@
     "topic": "Mobile phone / message: how messages travelled (pigeon post, harkara runners, dak chowki relays)",
     "role": "Mughal dak ke harkara",
     "verify": "dak chowki relay system speed figures"
+   },
+   {
+    "n": 9,
+    "topic": "Mirror: polished metal mirrors before glass (Aranmula kannadi, bronze mirrors)",
+    "role": "Raja ke darpan banaane waale kaarigar",
+    "verify": "Aranmula kannadi metal alloy mirror, GI tag"
+   },
+   {
+    "n": 10,
+    "topic": "Lock & key: old Indian padlocks / wooden pin-tumbler locks",
+    "role": "Khazaane ke pehredaar",
+    "verify": "ancient pin-tumbler lock history (Egypt), Indian puzzle padlocks"
    }
   ]
  }
