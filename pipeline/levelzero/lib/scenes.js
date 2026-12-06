@@ -160,3 +160,29 @@ ${shelf(-20,370)}${shelf(730,370)}
 }
 function readTable(x,topY,w=620){return `<g stroke="${O}" stroke-width="8" stroke-linejoin="round"><rect x="${x-w/2}" y="${topY}" width="${w}" height="44" rx="8" fill="#a8743e"/><rect x="${x-w/2+20}" y="${topY+44}" width="${w-40}" height="300" fill="#7a4a26"/><rect x="${x+w/2-140}" y="${topY+44}" width="120" height="300" fill="#5e381c" stroke="none"/><rect x="${x-w/2+20}" y="${topY+44}" width="${w-40}" height="300" fill="none"/>
 <g transform="translate(${x-w/2+90} ${topY+4}) rotate(-6)"><rect x="-60" y="-26" width="120" height="26" rx="4" fill="#3a6ab0"/><rect x="-54" y="-48" width="110" height="22" rx="4" fill="#d8a030"/></g></g>`}
+/* STEEL TRUNK (Part 6+): ground y=0, ~440 wide. open 0..1 lifts the lid, showing saris + a white cloth bundle (bundle 0..1 visible) */
+function trunk({open=0,bundle=1,lock=1}={}){
+  const lh=230*open;
+  let o=`<g stroke="${O}" stroke-width="7" stroke-linejoin="round">`;
+  if(open>0)o+=`<path d="M-190 -250 L190 -250 L205 ${-250-lh} L-205 ${-250-lh}Z" fill="#5a6474"/><path d="M-170 -258 L170 -258 L182 ${-250-lh+16} L-182 ${-250-lh+16}Z" fill="#46505e" stroke-width="4"/>`;
+  o+=`<path d="M-220 -200 L220 -200 L190 -250 L-190 -250Z" fill="${open>0?'#1a1420':'#9aa6b8'}"/>`;
+  if(open>0){o+=`<g opacity="${cl(open*2)}"><path d="M-196 -212 Q-100 -236 0 -214 Q100 -236 196 -212 L186 -230 L-186 -230Z" fill="#8a2a3a" stroke-width="4"/><path d="M-170 -226 Q-60 -246 60 -228 L40 -240 L-150 -240Z" fill="#e0b040" stroke-width="4"/>`+
+    (bundle>0?`<g opacity="${bundle}"><ellipse cx="70" cy="-232" rx="78" ry="20" fill="#f2efe6" stroke-width="5"/><path d="M30 -238 Q70 -226 110 -238" fill="none" stroke-width="3"/></g>`:'')+`</g>`;}
+  o+=`<rect x="-220" y="-200" width="440" height="200" rx="10" fill="#8a96a8"/><rect x="60" y="-200" width="160" height="200" fill="#76829a" stroke="none"/><rect x="-220" y="-200" width="440" height="200" rx="10" fill="none"/>
+<path d="M-220 -150 L220 -150 M-220 -50 L220 -50" stroke-width="5"/>${[-190,-60,60,190].map(x=>`<circle cx="${x}" cy="-175" r="6" fill="#c8d0dc" stroke-width="3"/><circle cx="${x}" cy="-25" r="6" fill="#c8d0dc" stroke-width="3"/>`).join('')}
+<rect x="-30" y="-215" width="60" height="70" rx="6" fill="#c8a040"/>${lock?`<path d="M-18 -215 Q-18 -250 0 -250 Q18 -250 18 -215" fill="none" stroke-width="7"/><path d="M-18 -215 Q-18 -250 0 -250 Q18 -250 18 -215" fill="none" stroke="#c8a040" stroke-width="3"/>`:''}<circle cx="0" cy="-185" r="7" fill="${O}"/></g>`;
+  return o;
+}
+/* KITCHEN COUNTER with gas stove + tawa (for home()): local origin = counter top-left, ~520 wide. burn 0..1 darkens roti + smoke */
+function stove(t,{burn=0,smoke=0}={}){
+  let sm='';if(smoke>0)for(let i=0;i<4;i++){const ph=(t*0.6+i*0.25)%1;sm+=`<path d="M${330+i*18} ${-40-ph*260} q-20 -30 0 -60 q20 -30 0 -60" fill="none" stroke="#bfb8c8" stroke-width="${14-ph*8}" opacity="${smoke*(1-ph)*.7}" stroke-linecap="round"/>`}
+  return `<g stroke="${O}" stroke-width="7" stroke-linejoin="round"><rect x="0" y="0" width="560" height="40" fill="#b8b0a0"/><rect x="10" y="40" width="540" height="360" fill="#7a5a3e"/><rect x="380" y="40" width="170" height="360" fill="#634830" stroke="none"/><rect x="10" y="40" width="540" height="360" fill="none"/>
+<rect x="190" y="70" width="150" height="150" rx="8" fill="#5e432c" stroke-width="5"/><rect x="40" y="70" width="120" height="150" rx="8" fill="#5e432c" stroke-width="5"/>
+<rect x="230" y="-34" width="230" height="34" rx="6" fill="#2a2a2e"/><circle cx="290" cy="-8" r="8" fill="#555"/><circle cx="410" cy="-8" r="8" fill="#555"/>
+<ellipse cx="345" cy="-44" rx="110" ry="20" fill="#26262a"/><ellipse cx="345" cy="-50" rx="70" ry="12" fill="${burn>0.5?'#3a2414':'#e8c890'}"/>
+<ellipse cx="345" cy="-50" rx="70" ry="12" fill="#1a0e08" opacity="${cl(burn)*.8}" stroke="none"/>
+<path d="M455 -44 L540 -60" stroke-width="12"/><path d="M455 -44 L540 -60" stroke="#6a4228" stroke-width="6"/></g>${sm}`;
+}
+/* WALL CLOCK: hours h (0..12), minutes m */
+function wallClock(h,m){const ha=(h%12+m/60)*30,ma=m*6;return `<g stroke="${O}" stroke-width="6"><circle r="62" fill="#f4ecd8"/><circle r="62" fill="none" stroke="#8a5a3a" stroke-width="10"/>
+<line x1="0" y1="0" x2="${30*Math.sin(ha*Math.PI/180)}" y2="${-30*Math.cos(ha*Math.PI/180)}" stroke-width="7" stroke-linecap="round"/><line x1="0" y1="0" x2="${46*Math.sin(ma*Math.PI/180)}" y2="${-46*Math.cos(ma*Math.PI/180)}" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="${O}"/></g>`}

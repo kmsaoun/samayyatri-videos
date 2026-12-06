@@ -145,7 +145,7 @@ function principal({leg=0,look=0,headTurn=0,steam=0}={}){
 <g fill="none" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"><path d="M45 ${490-steam} q-12 -20 0 -40 q12 -20 0 -40"/><path d="M68 ${495-((steam+20)%60)} q-10 -16 0 -32"/></g>`;
 }
 /* MAA sleeping in chair: seat y~700, feet 1000 */
-function maa({breath=0}={}){
+function maa({breath=0,key=0}={}){
   const b=1+breath*0.015;
   return `<g stroke="${O}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <rect x="-150" y="620" width="300" height="40" rx="8" fill="#8a5a3a"/><rect x="-140" y="660" width="20" height="340" fill="#6a4228"/><rect x="120" y="660" width="20" height="340" fill="#6a4228"/>
@@ -159,7 +159,8 @@ function maa({breath=0}={}){
 <path d="M-20 360 L-10 470" stroke="#2a2a2a" stroke-width="4"/><rect x="-28" y="470" width="36" height="46" rx="4" fill="#fff"/><rect x="-20" y="478" width="20" height="12" fill="#4a7ab8" stroke="none"/>
 <path d="M-110 370 Q-150 470 -40 560" fill="none" stroke-width="40"/><path d="M-110 370 Q-150 470 -40 560" fill="none" stroke-width="28" stroke="#4a7ab8"/>
 <path d="M110 370 Q150 470 40 560" fill="none" stroke-width="40"/><path d="M110 370 Q150 470 40 560" fill="none" stroke-width="28" stroke="#3a66a0"/>
-<circle cx="-30" cy="565" r="20" fill="${SK}"/><circle cx="30" cy="565" r="20" fill="${SKD}"/></g>
+<circle cx="-30" cy="565" r="20" fill="${SK}"/><circle cx="30" cy="565" r="20" fill="${SKD}"/>
+${key>0?`<path d="M-44 356 Q-30 420 -6 440 Q14 410 24 352" fill="none" stroke="#c8b070" stroke-width="3"/><g transform="translate(-6 452)"><circle r="40" fill="#ffe9a0" opacity="${.35*key}" stroke="none" filter="url(#b12)"/><circle r="11" fill="#e0c050" stroke-width="4"/><rect x="-4" y="8" width="8" height="26" fill="#e0c050" stroke-width="3"/><rect x="2" y="24" width="8" height="5" fill="#e0c050" stroke-width="2"/></g>`:''}</g>
 <g transform="rotate(-22 0 340)"><rect x="-20" y="290" width="40" height="55" fill="#b87a52"/>
 <ellipse cx="0" cy="230" rx="76" ry="86" fill="${SK}"/><path d="M26 160 Q80 195 74 255 Q62 300 22 312 Q60 250 26 160Z" fill="${SKD}" stroke="none"/><ellipse cx="0" cy="230" rx="76" ry="86" fill="none"/>
 <path d="M-80 230 Q-90 140 0 140 Q90 140 80 230 Q70 180 0 178 Q-70 180 -80 230Z" fill="#1a1214"/><circle cx="70" cy="170" r="34" fill="#1a1214"/>
@@ -310,4 +311,32 @@ ${ph}<path d="M84 478 Q120 560 100 620" fill="none" stroke-width="40"/><path d="
 <path d="M-44 312 l-8 -6 M-40 310 l-6 -9 M44 312 l8 -6 M40 310 l6 -9" stroke="${O}" stroke-width="4" stroke-linecap="round"/>
 <path d="M2 346 Q-2 360 8 362" stroke="#8a5434" stroke-width="3" fill="none"/>${mouth(0,384,mouthT)}
 <ellipse cx="-48" cy="366" rx="12" ry="7" fill="#e07a7a" opacity=".35"/><ellipse cx="48" cy="366" rx="12" ry="7" fill="#e07a7a" opacity=".35"/>`;
+}
+/* MAA standing (Part 6+): blue work uniform + maroon saree drape, hair bun, bindi. feet y=1000, head center y=300.
+   armUp 0..1 = right hand raised (holding a belan / gesturing), look = pupils x, turn = head turned away (0..1) */
+function maaStand({mouthT='flat',brow='sad',look=0,eyesT='open',armUp=0,turn=0,key=false,pale=0}={}){
+  const ht=-14*turn;
+  return `<g stroke="${O}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-118 640 L118 640 L150 985 L-150 985Z" fill="#8a2a3a"/><path d="M40 640 L118 640 L150 985 L64 985Z" fill="#6e1e2c" stroke="none"/><path d="M-118 640 L118 640 L150 985 L-150 985Z" fill="none"/>
+<g stroke="#5a1420" stroke-width="4"><path d="M-60 660 L-80 980 M0 660 L0 980 M60 660 L84 980" fill="none"/></g>
+<path d="M-150 960 L150 960" stroke="#e0b040" stroke-width="10"/>
+<path d="M-132 976 h70 v22 h-76z M62 976 h70 l6 22 h-76z" fill="${SK}"/>
+<path d="M-108 420 Q0 392 108 420 L122 650 L-122 650Z" fill="#4a7ab8"/>
+<path d="M40 404 Q86 412 108 420 L122 650 L40 650Z" fill="#3a66a0" stroke="none"/><path d="M-108 420 Q0 392 108 420 L122 650 L-122 650Z" fill="none"/>
+<path d="M-104 424 Q-20 520 118 640" fill="none" stroke="#c84a5a" stroke-width="38"/><path d="M-104 424 Q-20 520 118 640" fill="none" stroke="#a83444" stroke-width="10" opacity=".6"/>
+<path d="M-24 420 L-12 520" stroke="#2a2a2a" stroke-width="4"/><rect x="-32" y="520" width="38" height="48" rx="4" fill="#fff"/><rect x="-24" y="528" width="22" height="12" fill="#4a7ab8" stroke="none"/>
+${key?`<path d="M-22 404 Q0 470 22 404" fill="none" stroke="#c8b070" stroke-width="3"/><g transform="translate(0 470)"><circle r="11" fill="#e0c050" stroke-width="4"/><rect x="-4" y="8" width="8" height="26" fill="#e0c050" stroke-width="3"/></g>`:''}
+<path d="M-108 430 Q-132 540 -116 650" fill="none" stroke-width="40"/><path d="M-108 430 Q-132 540 -116 650" fill="none" stroke-width="28" stroke="#4a7ab8"/><circle cx="-116" cy="664" r="20" fill="${SK}"/>
+<g transform="rotate(${-70*armUp} 108 430)"><path d="M108 430 Q136 540 118 650" fill="none" stroke-width="40"/><path d="M108 430 Q136 540 118 650" fill="none" stroke-width="28" stroke="#3a66a0"/><circle cx="118" cy="664" r="20" fill="${SKD}"/></g>
+<rect x="-20" y="350" width="40" height="56" fill="#b87a52"/>
+<g transform="rotate(${ht} 0 380)">
+<circle cx="${50-110*turn}" cy="215" r="44" fill="#1a1214"/>
+<ellipse cx="-78" cy="305" rx="13" ry="20" fill="${SK}"/><ellipse cx="78" cy="305" rx="13" ry="20" fill="${SKD}"/>
+<ellipse cx="0" cy="300" rx="78" ry="88" fill="${SK}"/><path d="M26 228 Q82 264 76 326 Q64 372 22 384 Q60 320 26 228Z" fill="${SKD}" stroke="none"/><ellipse cx="0" cy="300" rx="78" ry="88" fill="none"/>
+<path d="M-82 300 Q-92 206 0 206 Q92 206 82 300 Q72 248 0 246 Q-72 248 -82 300Z" fill="#1a1214"/>
+<path d="M0 206 L0 246" stroke="#c8202a" stroke-width="5"/>
+<circle cx="0" cy="268" r="6" fill="#c8202a" stroke="none"/>
+<ellipse cx="-46" cy="346" rx="11" ry="6" fill="#7a5a8a" opacity=".4" stroke="none"/><ellipse cx="46" cy="346" rx="11" ry="6" fill="#7a5a8a" opacity=".4" stroke="none"/>
+<ellipse cx="0" cy="318" rx="70" ry="66" fill="#eef2f6" opacity="${.55*pale}" stroke="none"/>
+</g></g><g transform="rotate(${ht} 0 380)">${eyes(-28,28,308,{brow,look,type:eyesT,r:9})}<path d="M2 324 Q-2 338 8 340" stroke="#8a5434" stroke-width="3" fill="none"/>${mouth(0,360,mouthT)}</g>`;
 }
