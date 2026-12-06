@@ -38,17 +38,19 @@ using the look described in story_bible.md, and keep it for all later parts.
      Part 20 → "SEASON 2 JALD"). Aim for 8–11 shots, camera moves on every shot (`cam()` push-ins, zooms on reactions),
      lip-flap (`flap(G)`) while a character speaks, `ting()` + flash on app moments, panels typed with `typed()`.
    - Write `lines.json` rows `[key, speaker, devanagari, hinglish]` (speakers: N narrator, R Rohan, V Vicky, P Pihu, A app,
-     M Meera, K Kabir, B Baba, S Maa, D Deshpande, X anyone else). Write `gen_lines.json` the same, but split every line
-     into chunks of at most ~6 words at sentence/pause boundaries: `key_1`, `key_2`, `key_3` rows (prep_vo joins them;
-     longer chunks get OOM-killed). No hyphenated words (पुशअप, not पुश-अप). Numbers in Devanagari words (पाँच, सौ).
+     M Meera, K Kabir, B Baba, S Maa, D Deshpande). ONLY these 10 voices exist (voices/*.wav) — no other speakers; a minor
+     character's line goes to the narrator ("Doctor ne kaha: ..."). Whole sentences per row (≤ ~14 words); NO splitting into
+     pieces any more. No hyphenated words (पुशअप, not पुश-अप). Numbers in Devanagari words (पाँच, सौ). gen_lines.json is no longer used.
    - Write `audio.json` (see the header of scripts/audio.py; p01 is the example): music moods per shot range
      (sad / hope / tense / action), rain/murmur ambience, ting, typing on panels, thud/punch/door etc. on actions, end_hit.
-5. Voices: `bash scripts/gen_all.sh episodes/pNN` (one fresh process per line — a second line in one process OOMs).
-   Then `python3 scripts/check.py episodes/pNN/vo/*.wav` and compare each transcript with the intended Hindi.
-   The model sometimes adds garbled extra words at the end or skips half a line → redo that line:
-   `cd episodes/pNN && rm vo/KEY.wav && ONLY=KEY SEED=101 python3 ../../scripts/tts.py` (try seeds 101, 202, 303...).
-   Whisper spelling is loose (गय ते = गए थे) — judge meaning, not spelling. Then `python3 scripts/prep_vo.py episodes/pNN`, then speed every final line 15% (the voices are slow; pitch stays):
-   `for k in $(python3 -c "import json;print(' '.join(r[0] for r in json.load(open('episodes/pNN/lines.json'))))"); do ffmpeg -y -loglevel error -i episodes/pNN/vo/$k.wav -af atempo=1.15 /tmp/a.wav && mv /tmp/a.wav episodes/pNN/vo/$k.wav; done`
+5. **Voices (Khaled, 6 Dec — hard rule):** each character must sound like ONE person in every line and every part.
+   `python3 scripts/clone.py episodes/pNN` copies every line from that character's fixed reference voice
+   (`voices/<speaker>.wav`, approved by Khaled; never replace or regenerate them) via the free VoxCPM Space, and keeps a take
+   only if voice similarity ≥ 0.80 AND the words match. It writes `voice_report.txt` and must end with `ALL VOICES OK`.
+   If a line FAILs: reword it slightly in lines.json (simpler words), delete vo/KEY.wav and run clone.py again.
+   If the Space stays busy/down for ~30 min, STOP and report — never fall back to tts.py (described voices = different person
+   every line; that is exactly the bug Khaled caught in Parts 1–5). Then speed every line 15% (pitch stays):
+   `for k in $(python3 -c "import json;print(' '.join(r[0] for r in json.load(open('episodes/pNN/lines.json'))))"); do ffmpeg -y -loglevel error -i episodes/pNN/vo/$k.wav -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.15" /tmp/a.wav && mv /tmp/a.wav episodes/pNN/vo/$k.wav; done`
 6. Check stills: `python3 scripts/render.py episodes/pNN snap 0.5 3 6 ...` (18–24 times spread over the TOTAL it prints) and
    **open contact.jpg with Read and look at it**. Fix: characters cut off or overlapping wrongly, text clipped, black gaps
    (cam() clamps, but check), JS errors, captions covering faces in close-ups. Repeat until clean.
@@ -80,16 +82,13 @@ using the look described in story_bible.md, and keep it for all later parts.
    * Instagram `6b0c21c88541f09ecbe3cc37`: same time, same asset, metadata.instagram `{type:"reel", shouldShareToFeed:true}`,
      caption like the YouTube text with lowercase hashtags `#levelzero #hindistory #animation #storytime`. No firstComment.
 10. Finish with a short summary for Khaled (Hinglish/English): part number + title, when it goes live, the twist in one line,
-    the video link, the sync-check result, and anything you had to fix or skip.
+    the video link, the voice check (lowest similarity per character from voice_report.txt), the sync-check result, and anything you had to fix or skip.
 
 ## Hard-won lessons (this machine: 2 CPUs, ~6 GB RAM, no GPU, allowlisted network)
 * download.pytorch.org is blocked → torch from PyPI. HuggingFace works only with HF_HUB_DISABLE_XET=1 (setup does it).
-* VoxCPM2 (2.3B) only fits because tts.py builds it in bf16 and streams the weights; max_length is cut to 1024.
-  Voice cloning (reference_wav_path) and multiple lines per process both OOM — keep one line per process.
-* Voices are "described voice + fixed seed per speaker" (tts.py D/SEEDS). Don't change descriptions or seeds: that would
-  change how characters sound between parts.
-* Part 2 lesson: lines over ~6-8 words (and words with hyphens like पुश-अप) often get OOM-killed mid-generation. Split gen_lines.json
-  into short sentence chunks (key_1, key_2, key_3) from the start; gen_all.sh retries killed lines with other seeds.
+* VOICES: old way (tts.py, "described voice + seed", local model) made every line sound like a different person
+  (measured: same narrator 0.39–0.71 similarity). New way (clone.py, copy from voices/<speaker>.wav via the Space): 0.80–0.93.
+  tts.py / gen_all.sh are kept only for history — do not use them.
 * Voices come out slow, hence the atempo=1.15 step. With it, ~2.1 spoken words per second (Part 2: 110 words = 53 s of voice).
 * audio.py voice level: each line is loudness-normalised + gently compressed, music/ambience ducked 60% under speech.
   Part 2 (old mix) measured only +7 dB voice over background — that's what Khaled found too quiet.

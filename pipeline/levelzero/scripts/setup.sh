@@ -4,6 +4,7 @@ set -e
 python3 -c "import torch" 2>/dev/null || pip install -q --break-system-packages torch torchaudio   # PyPI wheel (download.pytorch.org is blocked)
 python3 -c "import voxcpm" 2>/dev/null || pip install -q --break-system-packages voxcpm
 python3 -c "import faster_whisper" 2>/dev/null || pip install -q --break-system-packages faster-whisper
+python3 -c "import gradio_client, resemblyzer" 2>/dev/null || pip install -q --break-system-packages gradio_client resemblyzer
 python3 -c "import soundfile, scipy, PIL, playwright" 2>/dev/null || pip install -q --break-system-packages soundfile scipy pillow playwright
 M=${MODEL_DIR:-/home/claude/tts/VoxCPM2}; W=${WHISPER_DIR:-/home/claude/tts/fw-small}
 # hf_xet's CAS host is blocked by the proxy -> plain HTTPS downloads
