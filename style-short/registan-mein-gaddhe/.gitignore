@@ -1,0 +1,8 @@
+node_modules/
+out/
+work/
+__pycache__/
+.env
+teardown/
+voice/*.wav
+sound/*.wav
