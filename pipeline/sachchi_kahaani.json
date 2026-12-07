@@ -1,11 +1,40 @@
 {
-  "next_number": 7,
+  "next_number": 8,
   "used": [
-    {"n": 1, "slug": "chawal_deewar", "story": "rice in the wall mortar"},
-    {"n": 2, "slug": "jal_ghadi", "story": "the Indian water clock / sinking bowl"},
-    {"n": 3, "slug": "engine_pe_chaadar", "story": "armour where the returning bombers had no bullet holes (Abraham Wald)"},
-    {"n": null, "slug": "haath_dho", "story": "Semmelweis hand-washing (made, not yet posted)"},
-    {"n": 5, "slug": "rassi_kaat_do", "story": "Otis elevator safety brake, New York 1854"},
-    {"n": 6, "slug": "ek_gilaas_bacteria", "story": "Barry Marshall drinks H. pylori to prove ulcers come from a germ, Perth 1984"}
+    {
+      "n": 1,
+      "slug": "chawal_deewar",
+      "story": "rice in the wall mortar"
+    },
+    {
+      "n": 2,
+      "slug": "jal_ghadi",
+      "story": "the Indian water clock / sinking bowl"
+    },
+    {
+      "n": 3,
+      "slug": "engine_pe_chaadar",
+      "story": "armour where the returning bombers had no bullet holes (Abraham Wald)"
+    },
+    {
+      "n": null,
+      "slug": "haath_dho",
+      "story": "Semmelweis hand-washing (made, not yet posted)"
+    },
+    {
+      "n": 5,
+      "slug": "rassi_kaat_do",
+      "story": "Otis elevator safety brake, New York 1854"
+    },
+    {
+      "n": 6,
+      "slug": "ek_gilaas_bacteria",
+      "story": "Barry Marshall drinks H. pylori to prove ulcers come from a germ, Perth 1984"
+    },
+    {
+      "n": 7,
+      "slug": "registan_mein_gaddhe",
+      "story": "Yacouba Sawadogo's zai pits: dry-season pits filled with dung grow a forest, Burkina Faso c. 1980"
+    }
   ]
 }
