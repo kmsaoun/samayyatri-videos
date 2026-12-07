@@ -186,3 +186,27 @@ function stove(t,{burn=0,smoke=0}={}){
 /* WALL CLOCK: hours h (0..12), minutes m */
 function wallClock(h,m){const ha=(h%12+m/60)*30,ma=m*6;return `<g stroke="${O}" stroke-width="6"><circle r="62" fill="#f4ecd8"/><circle r="62" fill="none" stroke="#8a5a3a" stroke-width="10"/>
 <line x1="0" y1="0" x2="${30*Math.sin(ha*Math.PI/180)}" y2="${-30*Math.cos(ha*Math.PI/180)}" stroke-width="7" stroke-linecap="round"/><line x1="0" y1="0" x2="${46*Math.sin(ma*Math.PI/180)}" y2="${-46*Math.cos(ma*Math.PI/180)}" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="${O}"/></g>`}
+// back lane behind the school (Part 7): two tall brick walls converging, dusk sky strip, the far exit blocked. ground from y~1000
+function alley(t,{lamp=1}={}){
+  const VX=540,VY=960;const ly=(yo,x)=>yo+(VY-yo)*(x/VX);const ry=(yo,x)=>yo+(VY-yo)*((1080-x)/VX);
+  let br='';for(let i=0;i<12;i++){const yo=i*115;br+=`<line x1="0" y1="${yo}" x2="460" y2="${ly(yo,460)}"/>`;}
+  let br2='';for(let i=0;i<12;i++){const yo=i*115;br2+=`<line x1="1080" y1="${yo}" x2="620" y2="${ry(yo,620)}"/>`;}
+  let vt='';for(let i=1;i<6;i++){const x=i*80;vt+=`<line x1="${x}" y1="${ly(0,x)}" x2="${x}" y2="${ly(1250,x)}"/>`;}
+  let vt2='';for(let i=1;i<6;i++){const x=1080-i*80;vt2+=`<line x1="${x}" y1="${ry(0,x)}" x2="${x}" y2="${ry(1250,x)}"/>`;}
+  const sw=Math.sin(t*1.3)*6;
+  return `<linearGradient id="alsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a7a"/><stop offset=".7" stop-color="#e88a5a"/><stop offset="1" stop-color="#ffc27a"/></linearGradient>
+<rect width="1080" height="1920" fill="url(#alsky)"/>
+<rect x="470" y="760" width="140" height="240" fill="#3a2a40"/><rect x="490" y="800" width="40" height="60" fill="#ffd890" opacity=".7"/>
+<polygon points="0,0 380,0 460,1000 0,1250" fill="#a8584a"/><g stroke="#7a3a30" stroke-width="5">${br}${vt}</g>
+<polygon points="1080,0 700,0 620,1000 1080,1250" fill="#5a4668"/><g stroke="#3e3050" stroke-width="5">${br2}${vt2}</g>
+<polygon points="0,0 380,0 460,1000 0,1250" fill="none" stroke="${O}" stroke-width="8"/><polygon points="1080,0 700,0 620,1000 1080,1250" fill="none" stroke="${O}" stroke-width="8"/>
+<g transform="translate(150 520) rotate(4)"><rect x="-90" y="-120" width="180" height="240" fill="#e8dcb0" stroke="${O}" stroke-width="6"/><rect x="-70" y="-100" width="140" height="70" fill="#3a7ae0"/><g stroke="#8a7a5a" stroke-width="6"><line x1="-70" y1="0" x2="70" y2="0"/><line x1="-70" y1="30" x2="50" y2="30"/><line x1="-70" y1="60" x2="60" y2="60"/></g></g>
+<path d="M380 120 Q540 ${200+sw} 700 140" stroke="#1a1414" stroke-width="5" fill="none"/><path d="M380 230 Q540 ${300-sw} 700 260" stroke="#1a1414" stroke-width="4" fill="none"/>
+<polygon points="380,0 700,0 1080,1700 300,1700" fill="url(#shaft)" opacity="${.35*lamp}"/>
+<polygon points="0,1250 460,1000 620,1000 1080,1250 1080,1920 0,1920" fill="#5a5260"/>
+<polygon points="620,1000 1080,1250 1080,1920 760,1920" fill="#4a4252" opacity=".8"/>
+<g stroke="#463e4e" stroke-width="4">${[0,1,2,3,4,5,6].map(i=>{const y=1000+i*i*22+i*20;return `<line x1="0" y1="${y+250-i*20}" x2="1080" y2="${y+250-i*20}" opacity=".5"/>`}).join('')}</g>
+<ellipse cx="760" cy="1560" rx="170" ry="34" fill="#8a9ac8" opacity=".45"/><ellipse cx="300" cy="1820" rx="120" ry="22" fill="#8a9ac8" opacity=".35"/>
+<g transform="translate(70 1250) scale(.7)">${dustbin()}</g>
+<path d="M940 1210 l60 -8 l20 30 l-50 20z M880 1240 l30 -6 l8 18 l-30 6z" fill="#7a6a5a" stroke="${O}" stroke-width="4"/>`;
+}

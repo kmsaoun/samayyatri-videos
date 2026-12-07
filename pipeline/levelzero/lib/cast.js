@@ -105,7 +105,7 @@ function vicky({mouthT='smirk',armA=0,bag=true,eyesT='open',brow='smug',armL=0}=
 </g>${eyes(-32,32,305,{brow,type:eyesT})}<path d="M2 325 Q-2 340 8 342" stroke="#8a5434" stroke-width="3" fill="none"/>${mouth(0,370,mouthT)}`;
 }
 function bag(){return `<g stroke="${O}" stroke-width="6" stroke-linejoin="round"><rect x="-60" y="-70" width="120" height="140" rx="22" fill="#2f6f8a"/><rect x="-44" y="-20" width="88" height="56" rx="10" fill="#26586e"/><path d="M-30 -70 Q0 -110 30 -70" fill="none"/><path d="M-60 -30 L60 -30" stroke="#1e4a5c"/></g>`}
-function gang({v=0,laugh=true}={}){
+function gang({v=0,laugh=true,tired=0}={}){
   const shirt=v?'#4a8a5a':'#e0a040',sh2=v?'#36704a':'#c08830';const w=v?0:20;
   const hair=v?`<path d="M-84 280 Q-90 200 0 198 Q90 200 84 280 Q80 240 0 236 Q-80 240 -84 280Z" fill="#2a2020"/>`:
    `<path d="M-92 270 Q-95 180 0 182 Q95 180 92 270 L120 262 L118 248 L88 246 Q80 222 0 222 Q-80 222 -90 270Z" fill="#c8202a"/>`;
@@ -119,7 +119,7 @@ function gang({v=0,laugh=true}={}){
 <rect x="-22" y="385" width="44" height="60" fill="#b87a52"/>
 <ellipse cx="${-84-w/2}" cy="315" rx="14" ry="22" fill="${SK}"/><ellipse cx="${84+w/2}" cy="315" rx="14" ry="22" fill="${SKD}"/>
 <ellipse cx="0" cy="305" rx="${86+w/2}" ry="${94+w/3}" fill="${v?'#b8805a':'#d49a70'}"/>
-${hair}</g>${eyes(-32,32,310,{type:laugh?'laugh':'open',brow:'up'})}${mouth(0,355,laugh?'laugh':'smirk')}`;
+${hair}</g>${tired?eyes(-32,32,310,{type:'closed',brow:'sad'})+mouth(0,355,'o')+`<path d="M${70+w} 250 q10 22 0 30 q-10 -8 0 -30z" fill="#bfe6ff" stroke="${O}" stroke-width="3"/><path d="M${-80-w} 280 q9 20 0 27 q-9 -7 0 -27z" fill="#bfe6ff" stroke="${O}" stroke-width="3"/>`:eyes(-32,32,310,{type:laugh?'laugh':'open',brow:'up'})+mouth(0,355,laugh?'laugh':'smirk')}`;
 }
 /* PRINCIPAL: feet 1000, head center 270; legPhase -1..1, look (eyes), cup at chest */
 function principal({leg=0,look=0,headTurn=0,steam=0}={}){

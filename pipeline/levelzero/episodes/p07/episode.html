@@ -1,0 +1,201 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Arial,Helvetica,sans-serif}
+#cap{position:absolute;left:70px;right:70px;bottom:330px;text-align:center;color:#fff;font-size:52px;font-weight:bold;line-height:1.25;background:rgba(10,8,20,.72);border-radius:24px;padding:20px 26px;visibility:hidden}
+#cap b{color:#ffd84a}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg>
+<div id="cap"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .08 0"/></filter></svg>
+<div style="position:absolute;inset:0;filter:url(#grain);background:#888;mix-blend-mode:overlay;opacity:.4;pointer-events:none"></div>
+<script src="../../lib/cast.js"></script><script src="../../lib/scenes.js"></script>
+<script>
+const DUR=window.DUR||{"n1":4.2,"n2":3.6,"v1":3.6,"n3":3.6,"a1":2.8,"r1":2.6,"v2":1.2,"n4":3.4,"n4b":3.2,"n5":3.0,"n6":3.2,"n7":4.4,"r2":2.4,"n8":4.0,"n9":3.4,"v3":2.6,"n10":3.6,"n11":4.0,"n12":4.0,"r3":2.6,"n13":3.2,"a2":3.6,"r4":3.2,"n14":3.2};
+const SPK={"n1":"","n2":"","v1":"Vicky","n3":"","a1":"UTTHAN","r1":"Rohan (mann mein)","v2":"Vicky","n4":"","n4b":"","n5":"","n6":"","n7":"","r2":"Rohan (mann mein)","n8":"","n9":"","v3":"Vicky","n10":"","n11":"","n12":"","r3":"Rohan","n13":"","a2":"UTTHAN","r4":"Rohan (mann mein)","n14":""};
+const TXT={"n1":"Chhutti ke baad. Peeche ki gali. Paanch ladke. Ek Rohan.","n2":"Dono taraf oonchi deewar. Bhaagne ka raasta nahi.","v1":"Bada hero ban raha tha na? Aaj dekhte hain, Zero.","n3":"Tabhi Rohan ki jeb mein phone kaanpa. Level das.","a1":"Naya quest: bina haath uthaye jeeto.","r1":"Bina haath uthaye? Paanch ke saamne?","v2":"Maaro isse!","n4":"Pehla ghoonsa aaya. Aur sab kuch dheema ho gaya.","n4b":"Rohan ke kaan mein bas ek awaaz thi. Uski apni dhadkan.","n5":"Rohan ko har haath saaf dikh raha tha.","n6":"Woh bas thoda jhuka. Ghoonsa hawa mein gaya.","n7":"Doosra baayein se. Teesra peeche se. Rohan bas ek kadam hata.","r2":"Maine kisi ko chhua tak nahi.","n8":"Das minute baad, chaaron ladke zameen par the. Haanfte hue.","n9":"Kisi ne unhe maara nahi. Woh khud thak ke gire.","v3":"Tu... tu insaan hai ya bhoot?","n10":"Vicky ne aakhri baar poori taakat se haath ghumaya.","n11":"Rohan hata. Aur Vicky ke ghutne achanak jawab de gaye.","n12":"Uski naak se khoon behne laga. Woh zameen par gir gaya.","r3":"Vicky! Maine tujhe chhua bhi nahi!","n13":"Kisi ne Vicky ko haath tak nahi lagaya tha.","a2":"Quest poora hua. Level gyarah. Taakat plus paanch.","r4":"Plus paanch? Par maine toh kuch kiya hi nahi...","n14":"Vicky gira... aur Rohan ka level badh gaya."};
+const L={};const SH=[];let T=0;
+function line(k,at){L[k]={s:at,e:at+DUR[k]};return L[k]}
+function shot(name,len,draw){SH.push({name,s:T,e:T+len,draw});T+=len}
+{ let s;const g=0.5,e=0.5;
+ shot('thumb',1.0,thumb);
+ s=T;line('n1',s+0.15);line('n2',L.n1.e+0.7);shot('s1',0.15+DUR.n1+0.7+DUR.n2+e,s1);
+ s=T;line('v1',s+0.15);shot('s2',0.15+DUR.v1+e,s2);
+ s=T;line('n3',s+0.15);line('a1',L.n3.e+0.6);line('r1',L.a1.e+0.6);shot('s3',0.15+DUR.n3+0.6+DUR.a1+0.6+DUR.r1+e,s3);
+ s=T;line('v2',s+0.15);shot('s4',0.15+DUR.v2+0.6,s4);
+ s=T;line('n4',s+0.15);line('n4b',L.n4.e+0.7);line('n5',L.n4b.e+0.6);line('n6',L.n5.e+0.5);shot('s5',0.15+DUR.n4+0.7+DUR.n4b+0.6+DUR.n5+0.5+DUR.n6+e,s5);
+ s=T;line('n7',s+0.15);line('r2',L.n7.e+0.7);shot('s6',0.15+DUR.n7+0.7+DUR.r2+0.7,s6);
+ s=T;line('n8',s+0.3);line('n9',L.n8.e+0.6);shot('s7',0.3+DUR.n8+0.6+DUR.n9+e,s7);
+ s=T;line('v3',s+0.15);shot('s8',0.15+DUR.v3+0.6,s8);
+ s=T;line('n10',s+0.15);line('n11',L.n10.e+0.6);shot('s9',0.15+DUR.n10+0.6+DUR.n11+e,s9);
+ s=T;line('n12',s+0.15);shot('s10',0.15+DUR.n12+0.7,s10);
+ s=T;line('r3',s+0.15);line('n13',L.r3.e+0.7);shot('s11',0.15+DUR.r3+0.7+DUR.n13+0.6,s11);
+ s=T;window.TT=s+0.15;line('a2',s+1.0);line('r4',L.a2.e+0.8);shot('s12',1.0+DUR.a2+0.8+DUR.r4+0.8,s12);
+ s=T;line('n14',s+0.3);shot('s13',0.3+DUR.n14+1.8,s13);
+ shot('end',2.2,endcard);
+}
+window.TOTAL=T;window.LINES=L;
+const act=(k,t)=>L[k]&&t>=L[k].s&&t<L[k].e;
+const lp=(k,t)=>L[k]?cl((t-L[k].s)/(L[k].e-L[k].s)):0;
+const VIG=`<rect width="1080" height="1920" fill="url(#vig)"/>`;
+const BIG=(txt,y,col,fs=150,r=0)=>`<g transform="translate(540 ${y}) rotate(${r})"><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="${fs/7}">${txt}</text><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="${col}">${txt}</text></g>`;
+const fade=(svg,o)=>`<g opacity="${o}">${svg}</g>`;
+const at=(x,y,sc,body)=>`<g transform="translate(${x} ${y}) scale(${sc})">${body}</g>`;
+// figure with feet at (x,y), leaning `lean` degrees around the feet
+const fig=(x,y,sc,body,lean=0)=>`<g transform="translate(${x} ${y}) rotate(${lean}) scale(${sc}) translate(0 -1000)">${body}</g>`;
+const R_=(x,y,sc,o={},lean=0)=>fig(x,y,sc,rohan({bag:true,...o}),lean);
+const V_=(x,y,sc,o={},lean=0,extra='')=>fig(x,y,sc,vicky({bag:false,...o})+extra,lean);
+const G_=(x,y,sc,o={},lean=0)=>fig(x,y,sc,gang(o),lean);
+// lying on the ground: feet at (x,y), head to the left (dir=-1) or right (dir=1)
+const lying=(x,y,sc,body,dir=-1)=>`<g transform="translate(${x} ${y}) scale(${sc}) rotate(${dir*86}) translate(0 -1000) translate(${-dir*100} 0)">${body}</g>`;
+const dim=(a,c='#140a24')=>`<rect width="1080" height="1920" fill="${c}" opacity="${a}"/>`;
+const blurA=(G,px=5)=>`<g style="filter:blur(${px}px)">${alley(G)}</g>`;
+const slowmo=(a)=>`<rect width="1080" height="1920" fill="#3a7ad0" opacity="${.22*a}"/>`;
+// punching arm drawn in world coords: shoulder (x1,y1) -> fist (x2,y2)
+function punch(x1,y1,x2,y2,col='#e0a040',sc=1){
+  return `<g stroke-linecap="round"><path d="M${x1} ${y1} L${x2} ${y2}" stroke="${O}" stroke-width="${44*sc}"/><path d="M${x1} ${y1} L${x2} ${y2}" stroke="${col}" stroke-width="${30*sc}"/><circle cx="${x2}" cy="${y2}" r="${28*sc}" fill="${SK}" stroke="${O}" stroke-width="${6*sc}"/></g>`;
+}
+function swish(x,y,r,a0,a1,op=1){const p=(a)=>[x+r*Math.cos(a),y+r*Math.sin(a)];const [sx,sy]=p(a0),[ex,ey]=p(a1);
+  return `<path d="M${sx} ${sy} A${r} ${r} 0 0 1 ${ex} ${ey}" fill="none" stroke="#fff" stroke-width="10" opacity="${.7*op}" stroke-linecap="round"/><path d="M${sx} ${sy+18} A${r} ${r} 0 0 1 ${ex} ${ey+18}" fill="none" stroke="#bfe6ff" stroke-width="6" opacity="${.5*op}" stroke-linecap="round"/>`}
+const nose=(p)=>p<=0?'':`<path d="M-6 348 L-8 ${348+44*p}" stroke="#c8202a" stroke-width="8" stroke-linecap="round"/><path d="M8 348 L9 ${348+30*p}" stroke="#c8202a" stroke-width="6" stroke-linecap="round"/>${p>.8?`<circle cx="-8" cy="${400+40*(p-.8)*5}" r="6" fill="#c8202a"/>`:''}`;
+const sweat=(G)=>`<path d="M78 ${240+((G*120)%40)} q12 24 0 34 q-12 -10 0 -34z" fill="#bfe6ff" stroke="${O}" stroke-width="3"/><path d="M-90 ${270+((G*90)%30)} q10 20 0 28 q-10 -8 0 -28z" fill="#bfe6ff" stroke="${O}" stroke-width="3"/>`;
+const ring=(G,cx=540,cy=900)=>`<ellipse cx="${cx}" cy="${cy}" rx="${420+30*Math.sin(G*6)}" ry="520" fill="none" stroke="#5fd0ff" stroke-width="6" opacity=".35"/>`;
+// the gang (4) + Vicky + Rohan in the lane
+function lane(G,{gangX=0,laugh=true,rohan={},vicky={},rX=330,vX=760}={}){
+  const bob=i=>Math.abs(Math.sin(G*6+i))*8;
+  return alley(G)+G_(160-gangX,1560-bob(0),.62,{v:0,laugh})+G_(430,1520-bob(1),.58,{v:1,laugh})+G_(690,1520-bob(2),.58,{v:0,laugh})+G_(940+gangX,1560-bob(3),.62,{v:1,laugh})+
+    R_(rX,1830,.88,{expr:'sad',mouthT:'flat',look:6,...rohan})+V_(vX,1830,.9,{mouthT:'smirk',...vicky});
+}
+function thumb(t,d,G){
+  const inner=alley(0)+G_(150,1600,.62,{v:0})+G_(930,1600,.62,{v:1})+dim(.35,'#0a0820')+`<ellipse cx="540" cy="1200" rx="420" ry="620" fill="url(#pglow)" opacity=".55"/>`+
+    R_(540,1880,1.05,{expr:'angry',mouthT:'flat',tint:.35})+V_(860,1900,.8,{eyesT:'wide',brow:'up',mouthT:'o'},-8,nose(1))+
+    punch(120,1200,330,1020,'#4a8a5a')+swish(540,900,330,3.6,5.2);
+  return `<rect width="1080" height="1920" fill="#0c1024"/>`+inner+
+  `<g transform="translate(540 260) rotate(-4)"><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="26">LEVEL ZERO</text><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>`+
+  `<g transform="translate(540 380)"><rect x="-150" y="-10" width="300" height="100" rx="18" fill="#e8283c" stroke="#000" stroke-width="8"/><text y="70" text-anchor="middle" font-size="72" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 7</text></g>`+
+  BIG('5 vs 1',640,'#ffd84a',130,-4)+BIG('BINA HAATH UTHAYE',1640,'#4fd0ff',96,-3)+VIG;
+}
+function s1(t,d,G){
+  // n1: wide lane, gang closes in one by one with "Paanch ladke"; n2: tilt up to the high walls
+  const p=lp('n1',G);const inG=eo(seg(p,.45,.75));const up=ez(seg(G,L.n2.s,L.n2.s+DUR.n2*0.5));const back=ez(seg(G,L.n2.s+DUR.n2*0.6,L.n2.e));
+  const inner=lane(G,{gangX:260*(1-inG),vicky:{mouthT:'smirk'}});
+  const s=1.0+0.15*ez(seg(G,L.n1.s,L.n1.e))-0.05*up;
+  return cam(inner,s,540,1300-500*up+500*back)+(p<.4?fade(BIG('CHHUTTI KE BAAD',520,'#fff',110,-3),eo(seg(p,0,.15))):'')+
+    (p>.55&&G<L.n2.s?fade(BIG('5 vs 1',520,'#ffd84a',150,-4),eo(seg(p,.55,.7))):'')+VIG;
+}
+function s2(t,d,G){
+  const talk=act('v1',G);
+  const inner=blurA(G,6)+dim(.2)+G_(150,1700,.7,{v:0})+G_(930,1700,.7,{v:1})+`<g style="filter:blur(3px)"></g>`+V_(540,2500,2.0,{mouthT:talk?flap(G):'smirk',brow:'smug',armA:-20});
+  return cam(inner,1.05+0.12*ez(t/d),540,1000)+(lp('v1',G)>.7?fade(BIG('ZERO',560,'#ff8a5a',130,-4),eo(seg(lp('v1',G),.7,.85))):'')+VIG;
+}
+function s3(t,d,G){
+  // phone buzz in the pocket -> quest panel -> Rohan thinks (mouth closed: inner voice)
+  const buzz=G>L.n3.s+DUR.n3*0.15&&G<L.a1.s?Math.sin(G*90)*5:0;const on=G>L.n3.s+DUR.n3*0.2;
+  const inner=blurA(G,6)+dim(.35)+`<ellipse cx="540" cy="1650" rx="620" ry="560" fill="url(#pglow)" opacity="${on?.8:.15}"/>`+
+    `<g transform="translate(${buzz} 0)">${at(540,720,2.05,rohanBust({expr:G>L.r1.s?'up':(on?'flat':'sad'),mouthT:'flat',tint:on?.3:0,screen:on?'#aef0ff':'#2a4a6a'}))}</g>`;
+  const lv=eo(seg(G,L.n3.s+DUR.n3*0.6,L.n3.s+DUR.n3*0.75));
+  const p=seg(G,L.a1.s-0.2,L.a1.s+0.3);
+  const lines=['NAYA QUEST',typed('Bina haath uthaye',seg(G,L.a1.s+DUR.a1*0.3,L.a1.s+DUR.a1*0.75)),typed('jeeto.',seg(G,L.a1.s+DUR.a1*0.75,L.a1.e))];
+  return cam(inner,1.1+0.12*ez(t/d),540,1250)+(G<L.a1.s-0.2?fade(BIG('LEVEL 10',560,'#4fd0ff',130,-3),lv):panel(lines,{w:820,h:340,y:600,p,red:G>L.r1.s?1:-1,t:G}))+VIG;
+}
+function s4(t,d,G){
+  const talk=act('v2',G);const z=ez(seg(t,0,d));
+  const inner=lane(G,{laugh:false,vicky:{mouthT:talk?flap(G):'flat',brow:'angry',armA:-70},rohan:{expr:'up'}});
+  return cam(inner,1.5+0.3*z,760,1350)+(G>L.v2.s+0.2?fade(BIG('MAARO!',560,'#ff8a5a',150,-6),eo(seg(G,L.v2.s+0.2,L.v2.s+0.5))):'')+VIG;
+}
+function s5(t,d,G){
+  // slow motion: n4 first punch comes from the left (slowly), n5 Rohan sees every hand, n6 he ducks, the punch misses
+  const sm=eo(seg(G,L.n4.s+DUR.n4*0.4,L.n4.s+DUR.n4*0.7));
+  const pr=seg(G,L.n4.s,L.n6.s+DUR.n6*0.5);const fx=150+240*ez(seg(G,L.n4.s,L.n6.s+DUR.n6*0.1))+320*ez(seg(G,L.n6.s+DUR.n6*0.25,L.n6.s+DUR.n6*0.5));const fy=1190;
+  const duck=ez(seg(G,L.n6.s+DUR.n6*0.05,L.n6.s+DUR.n6*0.3))*(1-ez(seg(G,L.n6.s+DUR.n6*0.75,L.n6.e)));
+  const miss=G>L.n6.s+DUR.n6*0.45;
+  const inner=alley(G)+G_(690,1520,.58,{v:0,laugh:false})+G_(940,1560,.62,{v:1,laugh:false})+
+    R_(560,1830+130*duck,.95,{expr:'angry',mouthT:'flat',look:-8,tint:.3*sm},-26*duck)+
+    G_(170+60*ez(pr),1830,.95,{v:0,laugh:false},10)+punch(255+60*ez(pr),1290,fx+(miss?120*ez(seg(G,L.n6.s+DUR.n6*0.45,L.n6.e)):0),fy,'#e0a040')+
+    (miss?swish(560,1000,200,3.4,4.6,1-seg(G,L.n6.s+DUR.n6*0.8,L.n6.e)):'');
+  const eyesGlow=act('n5',G)?`<circle cx="0" cy="0" r="120" fill="url(#pglow)" opacity=".5"/>`:'';
+  return cam(inner,1.25+0.25*sm,470,1300)+slowmo(sm)+(act('n4b',G)?ring(G,560,1150)+fade(BIG('DHAK... DHAK...',520,'#ff8a8a',110,-4),eo(seg(lp('n4b',G),.3,.5))):'')+(act('n5',G)?fade(BIG('SLOW MO',520,'#4fd0ff',120,-4),eo(seg(lp('n5',G),0,.2))):'')+
+    (miss&&G<L.n6.e?fade(BIG('WHOOSH!',560,'#fff',120,6),1-seg(G,L.n6.s+DUR.n6*0.8,L.n6.e)):'')+VIG;
+}
+function s6(t,d,G){
+  // n7: second punch from the left, third from behind; Rohan steps aside each time. r2: close on Rohan (inner voice, mouth closed)
+  const p=lp('n7',G);const a=ez(seg(p,.05,.35)),b=ez(seg(p,.45,.75));
+  const step=-90*ez(seg(p,.2,.35))+180*ez(seg(p,.6,.75));const off=ez(seg(G,L.n7.e-0.3,L.r2.s));
+  const inner=alley(G)+slowmo(.6)+
+    G_(140+120*a-400*off,1830,.9,{v:1,laugh:false},12)+(p<.45?punch(230+120*a,1300,230+120*a+300*a,1200,'#4a8a5a',.9):'')+
+    G_(800-80*b+400*off,1700,.85,{v:0,laugh:false},-12)+(p>.4&&p<.9?punch(720-80*b,1240,720-80*b-260*b,1200,'#e0a040',.85):'')+
+    R_(540+step,1830,.95,{expr:'angry',mouthT:'flat',look:step>0?-8:8,tint:.25},step/12)+
+    (p>.25&&p<.45?swish(470,1050,220,3.5,4.7):'')+(p>.65&&p<.85?swish(620,1050,220,4.6,5.9):'');
+  const z=ez(seg(G,L.r2.s-0.3,L.r2.s+0.4));
+  return cam(inner,1.1+1.0*z,540+step*z,1300-200*z)+(G<L.n7.e?(p<.45?fade(BIG('BAAYEIN SE',520,'#fff',110,-4),eo(seg(p,.05,.15))):fade(BIG('PEECHE SE',520,'#fff',110,4),eo(seg(p,.45,.55)))):'')+
+    (G>L.r2.s?ring(G,540+step,900):'')+VIG;
+}
+function s7(t,d,G){
+  // n8: ten minutes later, four boys on the ground panting; Rohan stands; Vicky stares. n9: close on the gasping boys
+  const z=ez(seg(G,L.n9.s,L.n9.s+DUR.n9*0.5));
+  const inner=alley(G)+lying(40,1640,.55,gang({v:0,laugh:false,tired:1}),1)+lying(1040,1620,.55,gang({v:1,laugh:false,tired:1}),-1)+
+    lying(40,1900,.6,gang({v:1,laugh:false,tired:1}),1)+
+    lying(1060,1900,.6,gang({v:0,laugh:false,tired:1}),-1)+
+    R_(470,1760,.85,{expr:'flat',mouthT:'flat',look:4})+V_(780,1740,.82,{eyesT:'wide',brow:'up',mouthT:'o'},0,sweat(G));
+  return cam(inner,1.0+0.35*z,540-200*z,1450+150*z)+(lp('n8',G)<.5?fade(BIG('10 MINUTE BAAD',520,'#fff',110,-3),eo(seg(lp('n8',G),0,.15))):'')+
+    (G>L.n9.s?fade(BIG('HAANF... HAANF...',600,'#bfe6ff',90,-3),eo(seg(G,L.n9.s,L.n9.s+0.4))):'')+VIG;
+}
+function s8(t,d,G){
+  const talk=act('v3',G);
+  const inner=blurA(G,6)+dim(.3)+V_(540,2500,2.0,{mouthT:talk?flap(G):'o',brow:'up',eyesT:'wide',armA:20},0,sweat(G));
+  return cam(inner,1.08+0.12*ez(t/d),540,1000)+(lp('v3',G)>.6?fade(BIG('BHOOT?',560,'#bfe6ff',140,-4),eo(seg(lp('v3',G),.6,.75))):'')+VIG;
+}
+function s9(t,d,G){
+  // n10: Vicky's last big swing (slow), Rohan steps aside; n11: Vicky's knees give way, he sinks
+  const sw=ez(seg(G,L.n10.s+DUR.n10*0.2,L.n10.s+DUR.n10*0.9));const side=ez(seg(G,L.n10.s+DUR.n10*0.55,L.n10.s+DUR.n10*0.8));
+  const knee=ez(seg(G,L.n11.s+DUR.n11*0.3,L.n11.e));
+  const inner=alley(G)+slowmo(.5*(1-knee))+R_(560+200*side,1830,.95,{expr:'up',mouthT:'flat',look:-8,tint:.25},10*side)+
+    V_(330+90*sw,1830+120*knee,.95,{eyesT:knee>.2?'wide':'open',brow:knee>.2?'up':'angry',mouthT:knee>.2?'o':'flat',armA:-120+150*sw},10*sw+18*knee,sweat(G))+
+    (sw>.4&&sw<.98&&G<L.n11.s?swish(500,1050,260,3.2,4.9):'');
+  return cam(inner,1.2+0.15*ez(t/d)+0.2*knee,480,1350+100*knee)+(act('n10',G)&&lp('n10',G)>.5?fade(BIG('AAKHRI VAAR',520,'#ff8a5a',110,-4),eo(seg(lp('n10',G),.5,.65))):'')+
+    (act('n11',G)&&knee>0?fade(BIG('THAK...',560,'#fff',120,4),knee):'')+VIG;
+}
+function s10(t,d,G){
+  // n12: close on Vicky: nosebleed starts, then he falls flat
+  const p=lp('n12',G);const bl=seg(p,.05,.45);const fall=ez(seg(p,.6,.85));
+  let inner=blurA(G,6)+dim(.25);
+  if(fall<1)inner+=fade(V_(540,2500+500*fall,2.0,{eyesT:'wide',brow:'up',mouthT:'o'},25*fall,nose(bl)+sweat(G)),1-fall*.9);
+  if(fall>0)inner+=fade(lying(900,1720,.95,vicky({bag:false,eyesT:'closed',brow:'sad',mouthT:'o'})+nose(1),-1),fall);
+  return cam(inner,1.05+0.1*ez(t/d),540,1000+300*fall)+(fall>.3?fade(BIG('DHAP!',560,'#fff',150,-6),eo(seg(fall,.3,.6))*(1-seg(t,d-0.4,d))):'')+VIG;
+}
+function s11(t,d,G){
+  // r3: Rohan shouts (mouth moves), Vicky on the ground in front; n13: slow push in, nobody touched him
+  const talk=act('r3',G);const z=ez(seg(G,L.n13.s,L.n13.e));
+  const inner=alley(G)+lying(40,1560,.5,gang({v:0,laugh:false,tired:1}),1)+lying(1040,1560,.5,gang({v:1,laugh:false,tired:1}),-1)+
+    R_(560,1660,.9,{expr:'up',mouthT:talk?flap(G):'flat',look:-6},0)+lying(830,1900,1.0,vicky({bag:false,eyesT:'closed',brow:'sad',mouthT:'o'})+nose(1),-1);
+  return cam(inner,1.15+0.2*z,540,1350+80*z)+(G>L.n13.s?fade(BIG('0 PUNCH',520,'#fff',120,-3),eo(seg(G,L.n13.s+DUR.n13*0.3,L.n13.s+DUR.n13*0.5))):'')+VIG;
+}
+function s12(t,d,G){
+  // twist: TING! freeze flash, panel types Level 11 / STR +5; r4: Rohan (inner voice) stares at the phone
+  const k=G-TT;const fl=Math.max(0,1-k/0.3);
+  const inner=blurA(G,7)+dim(.45)+`<ellipse cx="540" cy="1650" rx="620" ry="560" fill="url(#pglow)" opacity=".85"/>`+at(540,720,2.05,rohanBust({expr:G>L.r4.s?'up':'flat',mouthT:'flat',tint:.35,screen:'#aef0ff'}));
+  const lines=['QUEST POORA HUA',typed('LEVEL 10 → 11',seg(G,L.a2.s+DUR.a2*0.3,L.a2.s+DUR.a2*0.55)),typed('STR +5',seg(G,L.a2.s+DUR.a2*0.7,L.a2.s+DUR.a2*0.85))];
+  return cam(inner,1.15+0.1*ez(t/d),540,1250)+panel(lines,{w:820,h:340,y:620,p:seg(G,L.a2.s-0.5,L.a2.s),red:G>L.r4.s?2:-1,t:G})+ting(seg(k,0,1.4))+
+    `<rect width="1080" height="1920" fill="#fff" opacity="${fl*.85}"/>`+(G>L.r4.s?ring(G,540,900):'')+VIG;
+}
+function s13(t,d,G){
+  // last line: wide lane, Vicky on the ground, Rohan in blue glow, "LEVEL 11" over his head; fade out
+  const z=ez(t/d);const fo=seg(t,d-0.6,d);
+  const inner=alley(G)+dim(.35,'#0a0820')+lying(40,1560,.5,gang({v:0,laugh:false,tired:1}),1)+lying(1040,1560,.5,gang({v:1,laugh:false,tired:1}),-1)+
+    `<ellipse cx="560" cy="1300" rx="260" ry="420" fill="url(#pglow)" opacity=".6"/>`+R_(560,1660,.9,{expr:'sad',mouthT:'flat',look:-6,tint:.3})+
+    `<g style="filter:brightness(.6)">${lying(830,1900,1.0,vicky({bag:false,eyesT:'closed',brow:'sad',mouthT:'o'})+nose(1),-1)}</g>`+
+    `<g transform="translate(560 ${800}) scale(${.8+.2*eo(seg(G,L.n14.s+DUR.n14*0.5,L.n14.s+DUR.n14*0.7))})" opacity="${eo(seg(G,L.n14.s+DUR.n14*0.5,L.n14.s+DUR.n14*0.7))}"><rect x="-180" y="-60" width="360" height="100" rx="20" fill="#0e2a4a" stroke="#5fd0ff" stroke-width="6"/><text y="14" text-anchor="middle" font-size="64" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#4fd0ff">LEVEL 11</text></g>`;
+  return cam(inner,1.3-0.25*z,600,1400)+`<rect width="1080" height="1920" fill="#000" opacity="${fo}"/>`+VIG;
+}
+function endcard(t,d,G){
+  const a=eo(seg(t,0,.4));
+  return `<rect width="1080" height="1920" fill="#05060f"/><g opacity="${a}"><g transform="translate(540 820)"><text text-anchor="middle" font-size="150" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>
+<g transform="translate(540 960)"><rect x="-230" y="-10" width="460" height="110" rx="20" fill="#e8283c"/><text y="74" text-anchor="middle" font-size="76" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 8 KAL</text></g>
+<text x="540" y="1160" text-anchor="middle" font-size="44" font-family="Arial" fill="#9fb0d0">Follow karo, taaki agla part miss na ho</text></g>`;
+}
+function setT(G){
+  let sh=SH.find(s=>G>=s.s&&G<s.e)||SH[SH.length-1];
+  document.getElementById('sv').innerHTML=DEFS+sh.draw(G-sh.s,sh.e-sh.s,G);
+  const k=Object.keys(L).find(k=>act(k,G));const c=document.getElementById('cap');
+  if(k){c.innerHTML=(SPK[k]?`<b>${SPK[k]}:</b> `:'')+TXT[k];c.style.visibility='visible'}else c.style.visibility='hidden';
+}
+setT(0);
+</script></body></html>
