@@ -1,0 +1,21 @@
+{
+  "channel": "English true-story Shorts (new channel, not Samay Yatri)",
+  "videos": [
+    {
+      "id": "en01",
+      "status": "ready",
+      "video_file": "videos/en01_ice_king.mp4",
+      "video_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en01_ice_king.mp4",
+      "cover_file": "videos/en01_cover.jpg",
+      "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en01_cover.jpg",
+      "length_seconds": 57,
+      "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+      "title": "He Shipped Ice to the Tropics… and Got Rich",
+      "description": "In 1806, everyone laughed at a man who tried to sell ice in the Caribbean. He went broke and landed in debtors' prison three times. Then he figured out sawdust, ice houses and free drinks for bartenders, and became the Ice King.\n\nThe true story of Frederic Tudor (1783–1864).\n\n#shorts #history #truestory #business #entrepreneur",
+      "hashtags": ["#shorts", "#history", "#truestory", "#business", "#entrepreneur"],
+      "pinned_comment": "His real diary line: \"Let those laugh who win.\" Would you have bought ice in 1806? 🧊",
+      "platforms": ["youtube_shorts", "tiktok", "instagram_reels"],
+      "facts_note": "Frederic Tudor, Boston. 1806 first shipment to Martinique; debtors' prison 1809–1813 (three times); sawdust insulation; free ice for bartenders; 1833 Calcutta voyage arrived with ~100 of 180 tons; died rich in 1864."
+    }
+  ]
+}

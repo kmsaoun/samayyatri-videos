@@ -1,0 +1,13 @@
+# English true-story Shorts
+
+Finished English Shorts for the **new English channel** (separate from the Hindi Samay Yatri channel; nothing here
+should be posted to Samay Yatri or to the IShowSpeed clip channel).
+
+* `uploads.json`: one entry per video with the file links, title, description, hashtags, pinned comment and target
+  platforms. An upload tool should read this file, post each video with `"status": "ready"`, then set it to `"posted"`.
+* `videos/`: the MP4s (1080x1920, 30 fps, about 60 s) and their cover images.
+* `source/`: what made each video (film code for the style-short kit, voice script, sound mix), so a video can be redone.
+
+| # | Video | Title |
+|---|---|---|
+| en01 | `videos/en01_ice_king.mp4` | He Shipped Ice to the Tropics… and Got Rich |
