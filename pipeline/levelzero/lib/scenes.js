@@ -210,3 +210,39 @@ function alley(t,{lamp=1}={}){
 <g transform="translate(70 1250) scale(.7)">${dustbin()}</g>
 <path d="M940 1210 l60 -8 l20 30 l-50 20z M880 1240 l30 -6 l8 18 l-30 6z" fill="#7a6a5a" stroke="${O}" stroke-width="4"/>`;
 }
+// HOSPITAL (Part 8+): heart monitor screen, ward at night, corridor outside the ward with a glass window
+function monitor(t,period=0.9,hr=52){
+  let pts=[];for(let i=0;i<70;i++){const tau=t-(1-i/69)*2.4;const ph=((tau%period)+period)%period/period;
+    let v=0;if(ph<.03)v=-.25;else if(ph<.06)v=1;else if(ph<.09)v=-.45;else if(ph>.3&&ph<.42)v=.18*Math.sin((ph-.3)/.12*Math.PI);
+    pts.push(`${-110+i*220/69},${10-v*60}`)}
+  return `<g stroke="${O}" stroke-width="7"><rect x="-140" y="-110" width="280" height="210" rx="16" fill="#3a4450"/><rect x="-124" y="-94" width="248" height="160" rx="8" fill="#06140e"/></g>
+<polyline points="${pts.join(' ')}" fill="none" stroke="#4aff8a" stroke-width="5" stroke-linejoin="round"/><polyline points="${pts.join(' ')}" fill="none" stroke="#4aff8a" stroke-width="14" opacity=".25" filter="url(#b3)"/>
+<text x="110" y="-60" text-anchor="end" font-size="34" font-weight="bold" font-family="Arial" fill="#4aff8a">${hr}</text><circle cx="-100" cy="-66" r="7" fill="#ff5a5a" opacity="${(((t%period)+period)%period)/period<.15?1:.25}"/>
+<rect x="-130" y="100" width="20" height="90" fill="#5a6470" stroke="${O}" stroke-width="5"/>`;
+}
+function ward(t,{period=0.9,hr=52}={}){
+  return `<linearGradient id="wardW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e6670"/><stop offset="1" stop-color="#264048"/></linearGradient>
+<rect width="1080" height="1920" fill="url(#wardW)"/><rect y="1040" width="1080" height="320" fill="#2a464e"/><line x1="0" y1="1040" x2="1080" y2="1040" stroke="${O}" stroke-width="8"/>
+<rect x="80" y="300" width="340" height="460" fill="#101a3a"/><circle cx="330" cy="390" r="46" fill="#fff6d0"/><circle cx="330" cy="390" r="110" fill="#fff6d0" opacity=".15" filter="url(#b30)"/>
+${[0,1,2,3,4,5,6].map(i=>`<rect x="${95+i*46}" y="${640-((i*37)%90)}" width="34" height="${130+((i*37)%90)}" fill="#1c2850"/><rect x="${103+i*46}" y="${660-((i*37)%90)}" width="8" height="10" fill="#ffd070" opacity=".8"/>`).join('')}
+<rect x="80" y="300" width="340" height="460" fill="none" stroke="${O}" stroke-width="12"/><line x1="250" y1="300" x2="250" y2="760" stroke="${O}" stroke-width="8"/>
+<polygon points="250,300 420,300 1000,1500 520,1500" fill="url(#shaft)" opacity=".18"/>
+<line x1="640" y1="200" x2="1080" y2="200" stroke="#8a96a0" stroke-width="10"/><path d="M960 200 Q990 600 950 1340 L1080 1340 L1080 200Z" fill="#4a8a7a" stroke="${O}" stroke-width="7"/><path d="M1010 210 Q1030 700 1000 1330" stroke="#2e6a5a" stroke-width="8" fill="none"/>
+<g transform="translate(780 640)">${monitor(t,period,hr)}</g>
+<g stroke="${O}" stroke-width="6"><line x1="190" y1="820" x2="190" y2="1360" stroke="#9aa4ae" stroke-width="10"/><line x1="140" y1="820" x2="240" y2="820" stroke="#9aa4ae" stroke-width="8"/><path d="M200 830 h50 v110 q-25 22 -50 0z" fill="#d8f0ff" opacity=".85"/><path d="M225 950 Q260 1120 330 1180" fill="none" stroke="#d8f0ff" stroke-width="4"/><path d="M150 1360 h80" stroke="#9aa4ae" stroke-width="10"/></g>
+<rect y="1360" width="1080" height="560" fill="#24343a"/><line x1="0" y1="1360" x2="1080" y2="1360" stroke="${O}" stroke-width="8"/>
+${[0,1,2,3].map(i=>`<line x1="0" y1="${1440+i*i*40+i*60}" x2="1080" y2="${1440+i*i*40+i*60}" stroke="#1c2a30" stroke-width="4"/>`).join('')}<ellipse cx="540" cy="1600" rx="380" ry="50" fill="#6a9aa8" opacity=".2"/>`;
+}
+// corridor outside the ward: glass window shows `inside` (svg drawn in ward coords, scaled into the window), steel bench, tube light
+function hospHall(t,inside='',{flick=1}={}){
+  const fl=flick&&(Math.floor(t*7)%23==0)?.4:1;
+  return `<clipPath id="hhC"><rect x="110" y="360" width="860" height="640" rx="6"/></clipPath>
+<rect width="1080" height="1920" fill="#405e62"/><rect y="1080" width="1080" height="380" fill="#2c4a4e"/><line x1="0" y1="1080" x2="1080" y2="1080" stroke="${O}" stroke-width="8"/>
+<g clip-path="url(#hhC)"><g transform="translate(110 210) scale(.8)">${inside}</g><rect x="110" y="360" width="860" height="640" fill="#0a1a2a" opacity=".35"/><path d="M180 360 L330 360 L180 700Z M420 360 L470 360 L240 1000 L190 1000Z" fill="#fff" opacity=".08"/></g>
+<rect x="110" y="360" width="860" height="640" rx="6" fill="none" stroke="#b8c4cc" stroke-width="18"/><rect x="110" y="360" width="860" height="640" rx="6" fill="none" stroke="${O}" stroke-width="6"/>
+<g transform="translate(540 290)"><rect x="-120" y="-36" width="240" height="64" rx="10" fill="#e8eef0" stroke="${O}" stroke-width="6"/><text y="14" text-anchor="middle" font-size="36" font-weight="bold" font-family="Arial" fill="#2a5a8a">WARD 3</text></g>
+<rect x="300" y="110" width="480" height="30" rx="14" fill="#f0fff8" stroke="${O}" stroke-width="6" opacity="${fl}"/><ellipse cx="540" cy="140" rx="520" ry="160" fill="#e8fff4" opacity="${.18*fl}" filter="url(#b30)"/>
+<rect y="1460" width="1080" height="460" fill="#323c42"/><line x1="0" y1="1460" x2="1080" y2="1460" stroke="${O}" stroke-width="8"/>
+${[0,1,2,3].map(i=>`<line x1="0" y1="${1530+i*i*36+i*50}" x2="1080" y2="${1530+i*i*36+i*50}" stroke="#262e34" stroke-width="4"/>`).join('')}
+<g stroke="${O}" stroke-width="7"><rect x="200" y="1500" width="680" height="34" rx="8" fill="#9aa8b4"/><rect x="200" y="1500" width="680" height="12" rx="6" fill="#c8d4dc" stroke="none"/><path d="M240 1534 L230 1700 M840 1534 L850 1700" stroke-width="12"/><path d="M240 1534 L230 1700 M840 1534 L850 1700" stroke="#7a8894" stroke-width="5"/></g>`;
+}

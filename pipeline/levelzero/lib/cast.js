@@ -340,3 +340,24 @@ ${key?`<path d="M-22 404 Q0 470 22 404" fill="none" stroke="#c8b070" stroke-widt
 <ellipse cx="0" cy="318" rx="70" ry="66" fill="#eef2f6" opacity="${.55*pale}" stroke="none"/>
 </g></g><g transform="rotate(${ht} 0 380)">${eyes(-28,28,308,{brow,look,type:eyesT,r:9})}<path d="M2 324 Q-2 338 8 340" stroke="#8a5434" stroke-width="3" fill="none"/>${mouth(0,360,mouthT)}</g>`;
 }
+/* VICKY lying in a hospital bed (Part 8+). bed local: mattress top y=0, bed spans x -460..460, legs to y=300. pale 0..1 */
+function vickyBed({eyesT='closed',pale=1,mouthT='flat'}={}){
+  const face=`<ellipse cx="0" cy="300" rx="84" ry="108" fill="#a8c0c4" opacity="${.38*pale}"/><path d="M-50 322 Q-32 334 -14 322 M14 322 Q32 334 50 322" stroke="#6a5a7a" stroke-width="5" fill="none" opacity="${.7*pale}"/>`;
+  return `<g stroke="${O}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-470 -240 Q-470 -270 -440 -270 L-430 -270 Q-405 -270 -405 -240 L-405 300 L-470 300Z" fill="#b8c4cc"/>
+<path d="M-440 40 L-440 300 M430 40 L430 300" stroke="#8a96a0" stroke-width="14"/><circle cx="-440" cy="300" r="16" fill="#3a3a44"/><circle cx="430" cy="300" r="16" fill="#3a3a44"/>
+<rect x="-450" y="20" width="900" height="36" rx="8" fill="#9aa8b4"/>
+<rect x="-410" y="-40" width="860" height="70" rx="16" fill="#eef4f6"/>
+<path d="M-400 -40 Q-390 -120 -300 -110 L-210 -100 Q-190 -60 -200 -30Z" fill="#fff"/></g>
+<g transform="translate(-480 -70) scale(.6) rotate(-90)">${vicky({bag:false,eyesT,brow:'sad',mouthT})}${face}</g>
+<g stroke="${O}" stroke-width="7" stroke-linejoin="round"><path d="M-215 -110 Q-160 -150 0 -140 Q250 -150 440 -100 Q470 -60 450 40 L-220 40 Q-240 -40 -215 -110Z" fill="#9fc8e0"/>
+<path d="M-200 -100 Q-150 -128 0 -120 L-10 30 L-210 30Z" fill="#c4e0f0" stroke="none"/><path d="M-215 -110 Q-160 -150 0 -140 Q250 -150 440 -100 Q470 -60 450 40 L-220 40 Q-240 -40 -215 -110Z" fill="none"/>
+<path d="M-205 -96 Q-120 -118 20 -112" fill="none" stroke="#fff" stroke-width="10"/></g>`;
+}
+/* ROHAN sitting (bench), holding phone: rohanBust + legs. seat at local y~640, feet at y~960 */
+function rohanSit(o={}){
+  return `<g stroke="${O}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-150 560 L150 560 L160 690 L-160 690Z" fill="#2c3454"/><path d="M30 560 L150 560 L160 690 L40 690Z" fill="#232a46" stroke="none"/><path d="M-150 560 L150 560 L160 690 L-160 690Z" fill="none"/>
+<path d="M-150 680 L-140 935 L-70 935 L-60 680Z" fill="#2c3454"/><path d="M60 680 L70 935 L140 935 L150 680Z" fill="#232a46"/>
+<path d="M-160 930 h96 v26 h-104z M64 930 h96 l8 26 h-104z" fill="#3a2a22"/></g>${rohanBust(o)}`;
+}

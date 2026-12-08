@@ -2,6 +2,7 @@
 # audio.json: {"music":[{"from":"s1","to":"s5","mood":"sad"|"tense"|"hope"|"action"}],
 #   "sfx":[{"kind":K,"shot":"s2","at":1.2} | {"kind":K,"line":"v1","frac":0.72,"off":0.4}],
 #   "rain":["s4a",...],"murmur":["s1",...],"pulse":["s7"],"heartbeat":["s8"],"typing":[{"line":"a1","frac":1,"pitch":1400}],
+#   "beeps":[{"shot":"s1","every":0.9,"g":0.07}],
 #   "footsteps":[{"shot":"s3","skip":[a,b]}],"laughs":[{"shot":"s2","n":8}],"end_hit":true}
 # kinds: ting (flash chime+boom), horn (truck, 1.3 s), peep (small car horn), thud, clang, whoosh, boom, hum (1.1 s phone buzz), alarm, punch, swoosh, glass, door, crowd_gasp
 import sys,os,json,numpy as np,soundfile as sf
@@ -54,6 +55,9 @@ for f in A.get('laughs',[]):
     for k in range(f['n']):
         t0=s0+.2+k*(s1-s0-.4)/f['n']+rng.random()*.15;Lh=int(.18*sr);tt=np.arange(Lh)/sr;fr=300+rng.random()*200
         put(sfx,t0,lp(np.sin(2*np.pi*fr*tt+3*np.sin(2*np.pi*7*tt))*env(Lh,.01,.06)+.3*rng.standard_normal(Lh)*env(Lh,.01,.05),2500),.10)
+for f in A.get('beeps',[]):   # hospital monitor beep (Part 8+): {"shot":"s1","every":0.9}
+    s0,s1=SH[f['shot']]['s'],SH[f['shot']]['e'];t=s0+f.get('at',.1)
+    while t<s1-.1:put(sfx,t,tone(1046,.14,a=.002,r=.06,h=(1,.2)),f.get('g',.07));t+=f.get('every',.9)
 for f in A.get('footsteps',[]):
     s0,s1=SH[f['shot']]['s'],SH[f['shot']]['e'];sk=f.get('skip',[-1,-1]);t=s0+.1
     while t<s1:

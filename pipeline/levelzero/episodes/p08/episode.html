@@ -1,0 +1,180 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Arial,Helvetica,sans-serif}
+#cap{position:absolute;left:70px;right:70px;bottom:330px;text-align:center;color:#fff;font-size:52px;font-weight:bold;line-height:1.25;background:rgba(10,8,20,.72);border-radius:24px;padding:20px 26px;visibility:hidden}
+#cap b{color:#ffd84a}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg>
+<div id="cap"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .08 0"/></filter></svg>
+<div style="position:absolute;inset:0;filter:url(#grain);background:#888;mix-blend-mode:overlay;opacity:.4;pointer-events:none"></div>
+<script src="../../lib/cast.js"></script><script src="../../lib/scenes.js"></script>
+<script>
+const DUR=window.DUR||{"n1": 3.0, "n2": 3.0, "n3": 3.0, "r1": 3.0, "n4": 3.0, "n5": 3.0, "a1": 3.0, "r2": 3.0, "n6": 3.0, "a2": 3.0, "n7": 3.0, "a3": 3.0, "n8": 3.0, "a4": 3.0, "n9": 3.0, "r3": 3.0, "n10": 3.0, "a5": 3.0, "n11": 3.0, "r4": 3.0, "n12": 3.0, "n13": 3.0};
+const SPK={"n1": "", "n2": "", "n3": "", "r1": "Rohan (mann mein)", "n4": "", "n5": "", "a1": "UTTHAN", "r2": "Rohan (mann mein)", "n6": "", "a2": "UTTHAN", "n7": "", "a3": "UTTHAN", "n8": "", "a4": "UTTHAN", "n9": "", "r3": "Rohan (mann mein)", "n10": "", "a5": "UTTHAN", "n11": "", "r4": "Rohan", "n12": "", "n13": ""};
+const TXT={"n1": "Hospital. Doctor bole: Vicky ka sharir andar se khaali ho raha hai.", "n2": "Machine ki beep. Bistar par Vicky, jo kal tak sabko darata tha.", "n3": "Koi chot nahi thi. Jaise kisi ne taakat nichod li ho.", "r1": "Maine use chhua tak nahi. Phir kaise?", "n4": "Rohan bahar bench par baitha. Haath kaanp rahe the.", "n5": "Usne pehli baar apne stats khole.", "a1": "Taakat plus paanch. Source: Vicky Malhotra.", "r2": "Source? Matlab yeh taakat... Vicky ki thi?", "n6": "Neeche scroll kiya. Har stat ke aage ek naam tha.", "a2": "Speed plus teen. Source: Sharma uncle, padosi.", "n7": "Sharma uncle. Pichle hafte gire. Ab chhadi se chalte hain.", "a3": "Stamina plus do. Source: Bunty, gym wala.", "n8": "Bunty. Mohalle ka pehelwan. Teen din se bistar par.", "a4": "Dimaag plus do. Source: Ankit, class baarah.", "n9": "Ankit. Kal assembly mein behosh ho gaya tha.", "r3": "Nahi... yeh mere level the. Maine kamaye the!", "n10": "Sabse neeche, chhote akshar mein, ek line chamki.", "a5": "Level badha. Keemat chukayi gayi.", "n11": "Har level, har push up... kisi aur se chheena gaya tha.", "r4": "Main hero nahi hoon. Main chor hoon.", "n12": "Andar, Vicky ki machine ki beep aur dheemi ho gayi.", "n13": "Rohan strong nahi ho raha tha. Woh logon ko kamzor kar raha tha."};
+const L={};const SH=[];let T=0;
+function line(k,at){L[k]={s:at,e:at+DUR[k]};return L[k]}
+function shot(name,len,draw){SH.push({name,s:T,e:T+len,draw});T+=len}
+{ let s;const e=0.5;
+ shot('thumb',1.0,thumb);
+ s=T;line('n1',s+0.3);shot('s1',0.3+DUR.n1+0.6,s1);
+ s=T;line('n2',s+0.15);line('n3',L.n2.e+0.6);shot('s2',0.15+DUR.n2+0.6+DUR.n3+e,s2);
+ s=T;line('r1',s+0.2);shot('s3',0.2+DUR.r1+0.6,s3);
+ s=T;line('n4',s+0.3);line('n5',L.n4.e+0.5);shot('s4',0.3+DUR.n4+0.5+DUR.n5+0.4,s4);
+ s=T;line('a1',s+0.4);line('r2',L.a1.e+0.5);shot('s5',0.4+DUR.a1+0.5+DUR.r2+e,s5);
+ s=T;line('n6',s+0.15);line('a2',L.n6.e+0.4);line('n7',L.a2.e+0.5);shot('s6',0.15+DUR.n6+0.4+DUR.a2+0.5+DUR.n7+e,s6);
+ s=T;line('a3',s+0.2);line('n8',L.a3.e+0.5);shot('s7',0.2+DUR.a3+0.5+DUR.n8+e,s7);
+ s=T;line('a4',s+0.2);line('n9',L.a4.e+0.5);shot('s8',0.2+DUR.a4+0.5+DUR.n9+e,s8);
+ s=T;line('r3',s+0.2);shot('s9',0.2+DUR.r3+0.6,s9);
+ s=T;line('n10',s+0.2);window.TT=L.n10.e+0.3;line('a5',TT+0.8);shot('s10',0.2+DUR.n10+0.3+0.8+DUR.a5+0.8,s10);
+ s=T;line('n11',s+0.2);line('r4',L.n11.e+0.6);shot('s11',0.2+DUR.n11+0.6+DUR.r4+0.6,s11);
+ s=T;line('n12',s+0.3);line('n13',L.n12.e+0.6);shot('s12',0.3+DUR.n12+0.6+DUR.n13+1.8,s12);
+ shot('end',2.2,endcard);
+}
+window.TOTAL=T;window.LINES=L;
+const act=(k,t)=>L[k]&&t>=L[k].s&&t<L[k].e;
+const lp=(k,t)=>L[k]?cl((t-L[k].s)/(L[k].e-L[k].s)):0;
+const VIG=`<rect width="1080" height="1920" fill="url(#vig)"/>`;
+const BIG=(txt,y,col,fs=150,r=0)=>`<g transform="translate(540 ${y}) rotate(${r})"><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="${fs/7}">${txt}</text><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="${col}">${txt}</text></g>`;
+const fade=(svg,o)=>`<g opacity="${o}">${svg}</g>`;
+const at=(x,y,sc,body)=>`<g transform="translate(${x} ${y}) scale(${sc})">${body}</g>`;
+const fig=(x,y,sc,body,lean=0)=>`<g transform="translate(${x} ${y}) rotate(${lean}) scale(${sc}) translate(0 -1000)">${body}</g>`;
+const R_=(x,y,sc,o={},lean=0)=>fig(x,y,sc,rohan({bag:true,...o}),lean);
+const dim=(a,c='#0c1424')=>`<rect width="1080" height="1920" fill="${c}" opacity="${a}"/>`;
+const ring=(G,cx=540,cy=900)=>`<ellipse cx="${cx}" cy="${cy}" rx="${420+30*Math.sin(G*6)}" ry="520" fill="none" stroke="#5fd0ff" stroke-width="6" opacity=".35"/>`;
+// the ward with Vicky in bed (bed at 540,1330); period = heartbeat interval
+const wardBed=(G,per=1.0,hr=52)=>ward(G,{period:per,hr})+at(560,1330,1,vickyBed({pale:1}));
+const hall=(G,per=1.0,hr=52)=>hospHall(G,wardBed(G,per,hr));
+const blurHall=(G,px=6)=>`<g style="filter:blur(${px}px)">${hall(G)}</g>`;
+const shake=(G,a=2)=>`translate(${Math.sin(G*61)*a} ${Math.cos(G*47)*a})`;
+// small round portraits of the people the stats came from (flat style, same outline/shading)
+function face(kind,G=0){
+  const head=(skin=SK)=>`<ellipse cx="-80" cy="5" rx="13" ry="20" fill="${skin}"/><ellipse cx="80" cy="5" rx="13" ry="20" fill="${SKD}"/><ellipse cx="0" cy="0" rx="80" ry="90" fill="${skin}"/><path d="M28 -70 Q84 -34 76 30 Q64 78 22 88 Q64 24 28 -70Z" fill="${SKD}" stroke="none"/><ellipse cx="0" cy="0" rx="80" ry="90" fill="none"/>`;
+  const g=`<g stroke="${O}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">`;
+  if(kind=='vicky')return `<g transform="translate(0 -300)">${vicky({bag:false,eyesT:'closed',brow:'sad',mouthT:'flat'})}</g>`;
+  if(kind=='sharma')return g+`<path d="M-120 200 Q-120 110 -40 95 L40 95 Q120 110 120 200Z" fill="#e8e0c8"/><path d="M-20 95 L0 140 L20 95" fill="#c8b890"/>`+head()+`<path d="M-82 -10 Q-90 -70 -50 -78 M82 -10 Q90 -70 50 -78" stroke="#ddd" stroke-width="16" fill="none"/><path d="M-40 38 Q0 22 40 38 Q30 52 0 46 Q-30 52 -40 38Z" fill="#e8e8e8"/></g>`+eyes(-30,30,-5,{brow:'sad',r:8})+`<path d="M-14 58 Q0 50 14 58" stroke="#5a2a1a" stroke-width="5" fill="none"/>`;
+  if(kind=='bunty')return g+`<path d="M-150 200 Q-150 100 -60 88 L60 88 Q150 100 150 200Z" fill="#e8782a"/><path d="M-60 88 Q0 120 60 88" fill="${SK}"/><rect x="-40" y="60" width="80" height="50" fill="#b87a52"/>`+head()+`<path d="M-82 -20 Q-84 -92 0 -94 Q84 -92 82 -20 Q70 -60 0 -62 Q-70 -60 -82 -20Z" fill="#1a1412"/></g>`+eyes(-30,30,-2,{type:'closed',brow:'sad'})+`<path d="M-12 50 L12 50" stroke="#5a2a1a" stroke-width="5"/>`;
+  if(kind=='ankit')return g+`<path d="M-120 200 Q-120 110 -40 95 L40 95 Q120 110 120 200Z" fill="#efece4"/><path d="M-9 100 L0 190 L9 100Z" fill="#8a1c2a"/>`+head()+`${[-60,-30,0,30,60].map((x,i)=>`<circle cx="${x}" cy="${-82+Math.abs(x)*.25}" r="26" fill="#1a1412"/>`).join('')}</g>`+eyes(-30,30,0,{type:'closed',brow:'sad'})+`<ellipse cx="0" cy="52" rx="9" ry="11" fill="#4a1414" stroke="${O}" stroke-width="3"/>`;
+  return '';
+}
+function avatar(kind,x,y,r,col='#5fd0ff',G=0){
+  const id='av'+kind+Math.round(x)+Math.round(y);
+  return `<clipPath id="${id}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><circle cx="${x}" cy="${y}" r="${r}" fill="#20385a"/><g clip-path="url(#${id})">${at(x,y+r*0.15,r/120,face(kind,G))}</g><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width="6"/>`;
+}
+// UTTHAN stats screen: rows [kind,stat,source]; n = rows shown (fractional = typing), red = rows drawn in red
+const ROWS=[['vicky','STR +5','Vicky Malhotra'],['sharma','SPD +3','Sharma uncle (padosi)'],['bunty','STAMINA +2','Bunty (gym wala)'],['ankit','DIMAAG +2','Ankit (class 12)']];
+function stats(n,{y=620,p=1,red=0,G=0,scroll=0,fine=0,slots=4}={}){
+  const w=920,h=180+slots*150+(fine>0?120:0);const s=0.7+0.3*eo(p);let rows='';
+  for(let i=0;i<slots;i++){const q=cl(n-i);if(q<=0)continue;const ry=-h/2+150+i*150;const rc=red>i?((Math.floor(G*4)%2)?'#ff5a5a':'#ffb0b0'):'#ffd84a';
+    rows+=`<g opacity="${eo(q*3)}">${avatar(ROWS[i][0],-w/2+100,ry+30,56,red>i?'#ff6a6a':'#5fd0ff',G)}<text x="${-w/2+190}" y="${ry+18}" font-size="52" font-weight="bold" font-family="Arial" fill="#fff">${typed(ROWS[i][1],q*2)}</text>
+<text x="${-w/2+190}" y="${ry+78}" font-size="40" font-family="Arial" fill="${rc}">${typed('Source: '+ROWS[i][2],q*1.6-.3)}</text><line x1="${-w/2+40}" y1="${ry+112}" x2="${w/2-40}" y2="${ry+112}" stroke="#5fd0ff" stroke-width="2" opacity=".35"/></g>`}
+  if(fine>0){const fy=h/2-70;rows+=`<g opacity="${eo(fine)}"><rect x="${-w/2+30}" y="${fy-50}" width="${w-60}" height="80" rx="12" fill="#ff3a4a" opacity="${.15+.15*Math.sin(G*8)}"/><text x="0" y="${fy+4}" text-anchor="middle" font-size="34" font-style="italic" font-family="Arial" fill="#ffb0b0">* Level badha. Keemat chukayi gayi.</text></g>`}
+  return `<g transform="translate(540 ${y-scroll}) scale(${s})" opacity="${eo(p)}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="28" fill="#0e2a4a" stroke="${O}" stroke-width="10"/><rect x="${-w/2+12}" y="${-h/2+12}" width="${w-24}" height="${h-24}" rx="20" fill="none" stroke="#5fd0ff" stroke-width="6"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="28" fill="none" stroke="#5fd0ff" stroke-width="30" opacity=".25" filter="url(#b12)"/>
+<text x="${-w/2+46}" y="${-h/2+84}" fill="#5fd0ff" font-size="58" font-weight="bold" font-family="Arial">UTTHAN · STATS</text><text x="${w/2-46}" y="${-h/2+84}" text-anchor="end" fill="#9fb0d0" font-size="40" font-family="Arial">Level 11</text>${rows}</g>`;
+}
+// memory card: a larger picture of the person while the narrator talks about them
+function memory(kind,G,o){
+  const a=eo(o);let extra='';
+  if(kind=='sharma')extra=`<g stroke="${O}" stroke-width="7"><path d="M150 -40 L120 260" stroke="#8a5a32" stroke-width="18"/><path d="M150 -40 Q170 -70 200 -50" fill="none" stroke="#8a5a32" stroke-width="18"/></g>`;
+  if(kind=='bunty')extra=`<rect x="-260" y="150" width="520" height="140" fill="#9fc8e0" stroke="${O}" stroke-width="7"/>`;
+  if(kind=='ankit')extra=[0,1,2].map(i=>{const an=G*3+i*2.1;return `<text x="${150*Math.cos(an)}" y="${-120+30*Math.sin(an)}" text-anchor="middle" font-size="44" fill="#ffd84a" stroke="${O}" stroke-width="3">★</text>`}).join('');
+  const bg=kind=='bunty'?`<rect x="-230" y="-60" width="460" height="120" rx="20" fill="#f0f0f0" stroke="${O}" stroke-width="6"/>`:'';
+  return `<g transform="translate(540 1190) scale(${.85+.15*a})" opacity="${a}"><rect x="-300" y="-230" width="600" height="420" rx="30" fill="#e8dcc0" stroke="${O}" stroke-width="10"/><rect x="-276" y="-206" width="552" height="372" rx="18" fill="#6a7a8a"/>
+<clipPath id="mem${kind}"><rect x="-276" y="-206" width="552" height="372" rx="18"/></clipPath><g clip-path="url(#mem${kind})"><g style="filter:saturate(.5)">${bg}${at(0,0,1.2,face(kind,G))}${extra}</g></g><rect x="-276" y="-206" width="552" height="372" rx="18" fill="#3a4a6a" opacity=".2"/></g>`;
+}
+function thumb(t,d,G){
+  const inner=blurHall(0,5)+dim(.45)+`<ellipse cx="540" cy="1500" rx="620" ry="560" fill="url(#pglow)" opacity=".8"/>`+at(540,820,1.9,rohanBust({expr:'up',mouthT:'o',tint:.35,screen:'#aef0ff'}));
+  return `<rect width="1080" height="1920" fill="#0c1024"/>`+inner+
+  `<g transform="translate(540 260) rotate(-4)"><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="26">LEVEL ZERO</text><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>`+
+  `<g transform="translate(540 380)"><rect x="-150" y="-10" width="300" height="100" rx="18" fill="#e8283c" stroke="#000" stroke-width="8"/><text y="70" text-anchor="middle" font-size="72" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 8</text></g>`+
+  `<g transform="translate(540 640) rotate(-3)"><rect x="-430" y="-80" width="860" height="160" rx="24" fill="#0e2a4a" stroke="#5fd0ff" stroke-width="8"/><text y="-12" text-anchor="middle" font-size="60" font-weight="bold" font-family="Arial" fill="#fff">STR +5</text><text y="56" text-anchor="middle" font-size="52" font-weight="bold" font-family="Arial" fill="#ff5a5a">Source: Vicky Malhotra</text></g>`+
+  BIG('KEEMAT',1700,'#ffd84a',150,-3)+VIG;
+}
+function s1(t,d,G){
+  // n1: hospital ward at night, Vicky in bed, monitor beeping; slow push in
+  const z=ez(t/d);
+  return cam(wardBed(G),1.0+0.18*z,540,1150)+(lp('n1',G)<.45?fade(BIG('HOSPITAL',520,'#fff',130,-3),eo(seg(lp('n1',G),0,.12))):'')+
+    (lp('n1',G)>.5?fade(BIG('ANDAR SE KHAALI',520,'#bfe6ff',100,-3),eo(seg(lp('n1',G),.5,.62))):'')+VIG;
+}
+function s2(t,d,G){
+  // n2: close on Vicky's pale face + monitor; n3: push in on the face (no wound)
+  const z=ez(seg(G,L.n3.s,L.n3.e));
+  const inner=wardBed(G);
+  return cam(inner,1.7+0.5*z,330+40*z,1180+40*z)+(act('n2',G)&&lp('n2',G)<.45?fade(BIG('BEEP... BEEP...',520,'#4aff8a',110,-3),eo(seg(lp('n2',G),0,.12))):'')+
+    (act('n3',G)?fade(BIG('0 CHOT',520,'#fff',130,-3),eo(seg(lp('n3',G),0,.15))):'')+VIG;
+}
+function s3(t,d,G){
+  // r1: Rohan stands at the foot of the bed (inner voice: mouth closed), Vicky in front of him
+  const z=ez(t/d);
+  const inner=ward(G,{period:1.0,hr:52})+R_(820,1420,.82,{expr:'sad',mouthT:'flat',look:-8,bag:false})+at(460,1520,1.0,vickyBed({pale:1}));
+  return cam(inner,1.25+0.3*z,780,1000)+(G>L.r1.s?ring(G,800,900):'')+VIG;
+}
+function s4(t,d,G){
+  // n4: corridor, Rohan sits on the bench under the tube light, Vicky visible through the glass; hands shaking. n5: phone lights up
+  const on=G>L.n5.s+0.2;const z=ez(seg(G,L.n5.s,L.n5.e+0.4));
+  const sh=act('n4',G)&&lp('n4',G)>.5||on?shake(G,2.5):'';
+  const inner=hall(G)+(on?`<ellipse cx="540" cy="1430" rx="260" ry="200" fill="url(#pglow)" opacity="${.8*eo(seg(G,L.n5.s+0.2,L.n5.s+0.6))}"/>`:'')+
+    `<g transform="${sh}">${at(540,1517-640*.8,.8,rohanSit({expr:on?'up':'sad',mouthT:'flat',tint:on?.3:0,screen:on?'#aef0ff':'#2a4a6a'}))}</g>`;
+  return cam(inner,1.0+0.6*z,540,1300+100*z)+(act('n4',G)&&lp('n4',G)>.55?fade(BIG('THAR THAR',520,'#fff',110,-3),eo(seg(lp('n4',G),.55,.7))):'')+VIG;
+}
+function s5(t,d,G){
+  // a1: first stat row types in with Vicky's face; r2: Rohan below, inner voice, the source turns red
+  const inner=blurHall(G,7)+dim(.5)+`<ellipse cx="540" cy="1650" rx="620" ry="460" fill="url(#pglow)" opacity=".7"/>`+at(540,780,1.3,rohanBust({expr:G>L.r2.s?'up':'flat',mouthT:'flat',tint:.35,screen:'#aef0ff'}));
+  const n=seg(G,L.a1.s,L.a1.s+DUR.a1*0.9);
+  return cam(inner,1.0+0.08*ez(t/d),540,960)+stats(n,{y:430,p:seg(G,L.a1.s-0.4,L.a1.s),red:G>L.r2.s?1:0,G,slots:1})+(G>L.r2.s?ring(G,540,1150):'')+VIG;
+}
+function listShot(G,t,d,n,red,mem,memO){
+  const inner=blurHall(G,8)+dim(.6);
+  return cam(inner+stats(n,{y:560,p:1,red,G})+(mem?memory(mem,G,memO):''),1.0+0.06*ez(t/d),540,960)+VIG;
+}
+function s6(t,d,G){
+  // n6: scroll (rows slide up), a2: Sharma uncle row; n7: memory card of Sharma uncle with a stick
+  const n=1+seg(G,L.a2.s,L.a2.s+DUR.a2*0.9);
+  const inner=listShot(G,t,d,n,1,G>=L.n7.s?'sharma':'',seg(G,L.n7.s,L.n7.s+0.4));
+  return inner+(act('n6',G)?fade(BIG('SCROLL ↓',1250,'#5fd0ff',90,0),eo(seg(lp('n6',G),0,.2))):'');
+}
+function s7(t,d,G){const n=2+seg(G,L.a3.s,L.a3.s+DUR.a3*0.9);return listShot(G,t,d,n,2,G>=L.n8.s?'bunty':'',seg(G,L.n8.s,L.n8.s+0.4))}
+function s8(t,d,G){const n=3+seg(G,L.a4.s,L.a4.s+DUR.a4*0.9);return listShot(G,t,d,n,3,G>=L.n9.s?'ankit':'',seg(G,L.n9.s,L.n9.s+0.4))}
+function s9(t,d,G){
+  // r3: Rohan's face close, denial (inner voice, mouth closed), all four names red behind him
+  const z=ez(t/d);
+  const inner=blurHall(G,8)+dim(.55)+stats(4,{y:560,p:1,red:4,G})+dim(.35)+`<ellipse cx="540" cy="1650" rx="620" ry="460" fill="url(#pglow)" opacity=".6"/>`+at(540,800,1.5,rohanBust({expr:'angry',mouthT:'flat',tint:.3,screen:'#aef0ff'}));
+  return cam(inner,1.05+0.2*z,540,1150)+fade(BIG('NAHI!',1820,'#ff8a8a',120,-4),eo(seg(lp('r3',G),0,.15)))+VIG;
+}
+function s10(t,d,G){
+  // n10: list scrolls to the very bottom, a small red line glows; TWIST: TING! flash, then a5 reads it
+  const k=G-TT;const fl=k<0?0:Math.max(0,1-k/0.3);const sc=ez(seg(G,L.n10.s,L.n10.s+DUR.n10*0.6));
+  const big=G>TT;
+  const inner=blurHall(G,8)+dim(.6)+(big?'':stats(4,{y:560,p:1,red:4,G,scroll:200*sc,fine:seg(G,L.n10.s+DUR.n10*0.5,L.n10.e)}));
+  const lines=['UTTHAN',typed('Level badha.',seg(G,L.a5.s,L.a5.s+DUR.a5*0.45)),typed('Keemat chukayi gayi.',seg(G,L.a5.s+DUR.a5*0.45,L.a5.e))];
+  return cam(inner,1.0+0.12*sc,540,960-100*sc)+(big?panel(lines,{w:880,h:340,y:760,p:seg(k,0,.4),red:2,t:G})+ting(seg(k,0,1.4))+(G>L.a5.s+DUR.a5*0.5?fade(BIG('KEEMAT',1180,'#ff5a5a',170,-4),eo(seg(G,L.a5.s+DUR.a5*0.5,L.a5.s+DUR.a5*0.7))):''):'')+
+    `<rect width="1080" height="1920" fill="#fff" opacity="${fl*.85}"/>`+VIG;
+}
+function s11(t,d,G){
+  // n11: Rohan bust, blue level glow drains from him; r4: he says it out loud (mouth moves), "CHOR"
+  const talk=act('r4',G);const z=ez(t/d);const drain=seg(G,L.n11.s,L.n11.e);
+  let lv='';for(let i=0;i<11;i++){const a=i*0.57+G*0.4;const r=260+120*drain+40*Math.sin(G*2+i);lv+=`<g opacity="${(1-drain)*.9+.1}"><rect x="${540+r*Math.cos(a)-46}" y="${980+r*Math.sin(a)*1.2-26}" width="92" height="52" rx="12" fill="#0e2a4a" stroke="#ff6a6a" stroke-width="4"/><text x="${540+r*Math.cos(a)}" y="${980+r*Math.sin(a)*1.2+12}" text-anchor="middle" font-size="30" font-weight="bold" font-family="Arial" fill="#ffb0b0">LV${i+1}</text></g>`}
+  const inner=blurHall(G,7)+dim(.55)+lv+at(540,600,1.5,rohanBust({expr:talk||G>L.r4.s?'sad':'up',mouthT:talk?flap(G):'flat',tint:.3*(1-drain),screen:'#aef0ff'}));
+  return cam(inner,1.05+0.2*z,540,980)+(act('n11',G)&&lp('n11',G)>.4?fade(BIG('CHHEENA GAYA',1330,'#ff8a8a',110,-3),eo(seg(lp('n11',G),.4,.55))):'')+
+    (G>L.r4.s+DUR.r4*0.55?fade(BIG('CHOR',1340,'#ff5a5a',170,-5),eo(seg(G,L.r4.s+DUR.r4*0.55,L.r4.s+DUR.r4*0.7))):'')+VIG;
+}
+function s12(t,d,G){
+  // n12: wide corridor, Rohan small on the bench, through the glass the monitor slows (beeps further apart); n13 last line; fade
+  const per=1.0+0.9*seg(G,L.n12.s,L.n12.e);const hr=Math.round(52-14*seg(G,L.n12.s,L.n12.e));const z=ez(t/d);const fo=seg(t,d-0.6,d);
+  const inner=hospHall(G,wardBed(G,per,hr))+dim(.25,'#0a0820')+at(540,1517-640*.8,.8,rohanSit({expr:'sad',mouthT:'flat',tint:0,screen:'#2a4a6a'}));
+  return cam(inner,1.35-0.35*z,540,1150+150*z)+`<rect width="1080" height="1920" fill="#000" opacity="${fo}"/>`+VIG;
+}
+function endcard(t,d,G){
+  const a=eo(seg(t,0,.4));
+  return `<rect width="1080" height="1920" fill="#05060f"/><g opacity="${a}"><g transform="translate(540 820)"><text text-anchor="middle" font-size="150" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>
+<g transform="translate(540 960)"><rect x="-230" y="-10" width="460" height="110" rx="20" fill="#e8283c"/><text y="74" text-anchor="middle" font-size="76" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 9 KAL</text></g>
+<text x="540" y="1160" text-anchor="middle" font-size="44" font-family="Arial" fill="#9fb0d0">Follow karo, taaki agla part miss na ho</text></g>`;
+}
+function setT(G){
+  let sh=SH.find(s=>G>=s.s&&G<s.e)||SH[SH.length-1];
+  document.getElementById('sv').innerHTML=DEFS+sh.draw(G-sh.s,sh.e-sh.s,G);
+  const k=Object.keys(L).find(k=>act(k,G));const c=document.getElementById('cap');
+  if(k){c.innerHTML=(SPK[k]?`<b>${SPK[k]}:</b> `:'')+TXT[k];c.style.visibility='visible'}else c.style.visibility='hidden';
+}
+setT(0);
+</script></body></html>
