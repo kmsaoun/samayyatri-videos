@@ -2,32 +2,44 @@
  [
   "n1",
   "N",
-  "हॉस्पिटल। डॉक्टर बोले: विकी का शरीर अंदर से ख़ाली हो रहा है।",
-  "Hospital. Doctor bole: Vicky ka sharir andar se khaali ho raha hai."
+  "हॉस्पिटल में डॉक्टर बोले कि विकी का शरीर अंदर से ख़ाली हो रहा है।",
+  "Hospital mein doctor bole ki Vicky ka sharir andar se khaali ho raha hai."
  ],
  [
   "n2",
   "N",
-  "मशीन की बीप। बिस्तर पर विकी, जो कल तक सबको डराता था।",
-  "Machine ki beep. Bistar par Vicky, jo kal tak sabko darata tha."
+  "बिस्तर पर वो विकी पड़ा था जो कल तक सबको डराता था।",
+  "Bistar par woh Vicky pada tha jo kal tak sabko darata tha."
+ ],
+ [
+  "n2b",
+  "N",
+  "आज वो पानी का गिलास तक नहीं उठा पा रहा था।",
+  "Aaj woh paani ka glass tak nahi utha paa raha tha."
  ],
  [
   "n3",
   "N",
-  "कोई चोट नहीं थी। जैसे किसी ने ताक़त निचोड़ ली हो।",
-  "Koi chot nahi thi. Jaise kisi ne taakat nichod li ho."
+  "कोई चोट नहीं थी, जैसे किसी ने अंदर से सारी ताक़त निचोड़ ली हो।",
+  "Koi chot nahi thi, jaise kisi ne andar se saari taakat nichod li ho."
  ],
  [
   "r1",
   "R",
-  "मैंने उसे छुआ तक नहीं। फिर कैसे?",
-  "Maine use chhua tak nahi. Phir kaise?"
+  "मैंने तो उसे छुआ तक नहीं, फिर ये कैसे हो गया?",
+  "Maine toh use chhua tak nahi, phir yeh kaise ho gaya?"
  ],
  [
   "n4",
   "N",
-  "रोहन बाहर बेंच पर बैठा। हाथ काँप रहे थे।",
-  "Rohan bahar bench par baitha. Haath kaanp rahe the."
+  "रोहन बाहर बेंच पर बैठा तो उसके हाथ काँप रहे थे।",
+  "Rohan bahar bench par baitha toh uske haath kaanp rahe the."
+ ],
+ [
+  "n4b",
+  "N",
+  "ट्यूबलाइट भिनभिना रही थी और कॉरिडोर बिल्कुल ख़ाली था।",
+  "Tubelight bhinbhina rahi thi aur corridor bilkul khaali tha."
  ],
  [
   "n5",
@@ -38,97 +50,109 @@
  [
   "a1",
   "A",
-  "ताक़त प्लस पाँच। सोर्स: विकी मल्होत्रा।",
-  "Taakat plus paanch. Source: Vicky Malhotra."
+  "ताक़त प्लस पाँच, सोर्स विकी मल्होत्रा।",
+  "Taakat plus paanch, source Vicky Malhotra."
  ],
  [
   "r2",
   "R",
-  "सोर्स? मतलब ये ताक़त... विकी की थी?",
-  "Source? Matlab yeh taakat... Vicky ki thi?"
+  "मतलब ये ताक़त विकी से आई थी?",
+  "Matlab yeh taakat Vicky se aayi thi?"
  ],
  [
   "n6",
   "N",
-  "नीचे स्क्रॉल किया। हर स्टैट के आगे एक नाम था।",
-  "Neeche scroll kiya. Har stat ke aage ek naam tha."
+  "उसने नीचे स्क्रॉल किया तो हर स्टैट के आगे एक नाम था।",
+  "Usne neeche scroll kiya toh har stat ke aage ek naam tha."
  ],
  [
   "a2",
   "A",
-  "स्पीड प्लस तीन। सोर्स: शर्मा अंकल, पड़ोसी।",
-  "Speed plus teen. Source: Sharma uncle, padosi."
+  "स्पीड प्लस तीन, सोर्स शर्मा अंकल।",
+  "Speed plus teen, source Sharma uncle."
  ],
  [
   "n7",
   "N",
-  "शर्मा अंकल। पिछले हफ़्ते गिरे। अब छड़ी से चलते हैं।",
-  "Sharma uncle. Pichle hafte gire. Ab chhadi se chalte hain."
+  "पड़ोस वाले शर्मा अंकल पिछले हफ़्ते गिरे थे और अब छड़ी से चलते हैं।",
+  "Pados wale Sharma uncle pichle hafte gire the aur ab chhadi se chalte hain."
  ],
  [
   "a3",
   "A",
-  "स्टैमिना प्लस दो। सोर्स: बंटी, जिम वाला।",
-  "Stamina plus do. Source: Bunty, gym wala."
+  "स्टैमिना प्लस दो, सोर्स बंटी।",
+  "Stamina plus do, source Bunty."
  ],
  [
   "n8",
   "N",
-  "बंटी। मोहल्ले का पहलवान। तीन दिन से बिस्तर पर।",
-  "Bunty. Mohalle ka pehelwan. Teen din se bistar par."
+  "मोहल्ले का पहलवान बंटी तीन दिन से बिस्तर पर पड़ा है।",
+  "Mohalle ka pehelwan Bunty teen din se bistar par pada hai."
  ],
  [
   "a4",
   "A",
-  "दिमाग़ प्लस दो। सोर्स: अंकित, क्लास बारह।",
-  "Dimaag plus do. Source: Ankit, class baarah."
+  "दिमाग़ प्लस दो, सोर्स अंकित।",
+  "Dimaag plus do, source Ankit."
  ],
  [
   "n9",
   "N",
-  "अंकित। कल असेंबली में बेहोश हो गया था।",
-  "Ankit. Kal assembly mein behosh ho gaya tha."
+  "क्लास का अंकित कल असेंबली में बेहोश हो गया था।",
+  "Class ka Ankit kal assembly mein behosh ho gaya tha."
  ],
  [
   "r3",
   "R",
-  "नहीं... ये मेरे लेवल थे। मैंने कमाए थे!",
-  "Nahi... yeh mere level the. Maine kamaye the!"
+  "नहीं, ये लेवल तो मैंने मेहनत से कमाए थे!",
+  "Nahi, yeh level toh maine mehnat se kamaye the!"
+ ],
+ [
+  "n9b",
+  "N",
+  "पर स्क्रीन पर लिखे नाम बदल नहीं रहे थे।",
+  "Par screen par likhe naam badal nahi rahe the."
  ],
  [
   "n10",
   "N",
-  "सबसे नीचे, छोटे अक्षरों में, एक लाइन चमकी।",
-  "Sabse neeche, chhote akshar mein, ek line chamki."
+  "सबसे नीचे छोटे अक्षरों में एक लाइन चमक रही थी।",
+  "Sabse neeche chhote akshar mein ek line chamak rahi thi."
  ],
  [
   "a5",
   "A",
-  "लेवल बढ़ा। कीमत चुकाई गई।",
-  "Level badha. Keemat chukayi gayi."
+  "लेवल बढ़ा, कीमत चुकाई गई।",
+  "Level badha, keemat chukayi gayi."
  ],
  [
   "n11",
   "N",
-  "हर लेवल, हर पुशअप... किसी और से छीना गया था।",
-  "Har level, har push up... kisi aur se chheena gaya tha."
+  "हर लेवल और हर पुशअप किसी और से छीना गया था।",
+  "Har level aur har push up kisi aur se chheena gaya tha."
  ],
  [
   "r4",
   "R",
-  "मैं हीरो नहीं हूँ। मैं चोर हूँ।",
-  "Main hero nahi hoon. Main chor hoon."
+  "मैं हीरो नहीं, मैं तो चोर हूँ।",
+  "Main hero nahi, main toh chor hoon."
  ],
  [
   "n12",
   "N",
-  "अंदर, विकी की मशीन की बीप और धीमी हो गई।",
-  "Andar, Vicky ki machine ki beep aur dheemi ho gayi."
+  "अंदर विकी की मशीन की बीप और धीमी हो गई।",
+  "Andar Vicky ki machine ki beep aur dheemi ho gayi."
+ ],
+ [
+  "n12b",
+  "N",
+  "रोहन को अपने ही हाथ अब पराए लग रहे थे।",
+  "Rohan ko apne hi haath ab paraaye lag rahe the."
  ],
  [
   "n13",
   "N",
-  "रोहन स्ट्रॉन्ग नहीं हो रहा था। वो लोगों को कमज़ोर कर रहा था।",
-  "Rohan strong nahi ho raha tha. Woh logon ko kamzor kar raha tha."
+  "रोहन स्ट्रॉन्ग नहीं हो रहा था, वो लोगों को कमज़ोर कर रहा था।",
+  "Rohan strong nahi ho raha tha, woh logon ko kamzor kar raha tha."
  ]
 ]

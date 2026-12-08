@@ -9,26 +9,26 @@ body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-fa
 <div style="position:absolute;inset:0;filter:url(#grain);background:#888;mix-blend-mode:overlay;opacity:.4;pointer-events:none"></div>
 <script src="../../lib/cast.js"></script><script src="../../lib/scenes.js"></script>
 <script>
-const DUR=window.DUR||{"n1": 3.0, "n2": 3.0, "n3": 3.0, "r1": 3.0, "n4": 3.0, "n5": 3.0, "a1": 3.0, "r2": 3.0, "n6": 3.0, "a2": 3.0, "n7": 3.0, "a3": 3.0, "n8": 3.0, "a4": 3.0, "n9": 3.0, "r3": 3.0, "n10": 3.0, "a5": 3.0, "n11": 3.0, "r4": 3.0, "n12": 3.0, "n13": 3.0};
-const SPK={"n1": "", "n2": "", "n3": "", "r1": "Rohan (mann mein)", "n4": "", "n5": "", "a1": "UTTHAN", "r2": "Rohan (mann mein)", "n6": "", "a2": "UTTHAN", "n7": "", "a3": "UTTHAN", "n8": "", "a4": "UTTHAN", "n9": "", "r3": "Rohan (mann mein)", "n10": "", "a5": "UTTHAN", "n11": "", "r4": "Rohan", "n12": "", "n13": ""};
-const TXT={"n1": "Hospital. Doctor bole: Vicky ka sharir andar se khaali ho raha hai.", "n2": "Machine ki beep. Bistar par Vicky, jo kal tak sabko darata tha.", "n3": "Koi chot nahi thi. Jaise kisi ne taakat nichod li ho.", "r1": "Maine use chhua tak nahi. Phir kaise?", "n4": "Rohan bahar bench par baitha. Haath kaanp rahe the.", "n5": "Usne pehli baar apne stats khole.", "a1": "Taakat plus paanch. Source: Vicky Malhotra.", "r2": "Source? Matlab yeh taakat... Vicky ki thi?", "n6": "Neeche scroll kiya. Har stat ke aage ek naam tha.", "a2": "Speed plus teen. Source: Sharma uncle, padosi.", "n7": "Sharma uncle. Pichle hafte gire. Ab chhadi se chalte hain.", "a3": "Stamina plus do. Source: Bunty, gym wala.", "n8": "Bunty. Mohalle ka pehelwan. Teen din se bistar par.", "a4": "Dimaag plus do. Source: Ankit, class baarah.", "n9": "Ankit. Kal assembly mein behosh ho gaya tha.", "r3": "Nahi... yeh mere level the. Maine kamaye the!", "n10": "Sabse neeche, chhote akshar mein, ek line chamki.", "a5": "Level badha. Keemat chukayi gayi.", "n11": "Har level, har push up... kisi aur se chheena gaya tha.", "r4": "Main hero nahi hoon. Main chor hoon.", "n12": "Andar, Vicky ki machine ki beep aur dheemi ho gayi.", "n13": "Rohan strong nahi ho raha tha. Woh logon ko kamzor kar raha tha."};
+const DUR=window.DUR||{"n2b":3,"n4b":3,"n9b":3,"n12b":3,"n1": 3.0, "n2": 3.0, "n3": 3.0, "r1": 3.0, "n4": 3.0, "n5": 3.0, "a1": 3.0, "r2": 3.0, "n6": 3.0, "a2": 3.0, "n7": 3.0, "a3": 3.0, "n8": 3.0, "a4": 3.0, "n9": 3.0, "r3": 3.0, "n10": 3.0, "a5": 3.0, "n11": 3.0, "r4": 3.0, "n12": 3.0, "n13": 3.0};
+const SPK={"n2b":"","n4b":"","n9b":"","n12b":"","n1": "", "n2": "", "n3": "", "r1": "Rohan (mann mein)", "n4": "", "n5": "", "a1": "UTTHAN", "r2": "Rohan (mann mein)", "n6": "", "a2": "UTTHAN", "n7": "", "a3": "UTTHAN", "n8": "", "a4": "UTTHAN", "n9": "", "r3": "Rohan (mann mein)", "n10": "", "a5": "UTTHAN", "n11": "", "r4": "Rohan", "n12": "", "n13": ""};
+const TXT={"n1": "Hospital mein doctor bole ki Vicky ka sharir andar se khaali ho raha hai.", "n2": "Bistar par woh Vicky pada tha jo kal tak sabko darata tha.", "n2b": "Aaj woh paani ka glass tak nahi utha paa raha tha.", "n3": "Koi chot nahi thi, jaise kisi ne andar se saari taakat nichod li ho.", "r1": "Maine toh use chhua tak nahi, phir yeh kaise ho gaya?", "n4": "Rohan bahar bench par baitha toh uske haath kaanp rahe the.", "n4b": "Tubelight bhinbhina rahi thi aur corridor bilkul khaali tha.", "n5": "Usne pehli baar apne stats khole.", "a1": "Taakat plus paanch, source Vicky Malhotra.", "r2": "Matlab yeh taakat Vicky se aayi thi?", "n6": "Usne neeche scroll kiya toh har stat ke aage ek naam tha.", "a2": "Speed plus teen, source Sharma uncle.", "n7": "Pados wale Sharma uncle pichle hafte gire the aur ab chhadi se chalte hain.", "a3": "Stamina plus do, source Bunty.", "n8": "Mohalle ka pehelwan Bunty teen din se bistar par pada hai.", "a4": "Dimaag plus do, source Ankit.", "n9": "Class ka Ankit kal assembly mein behosh ho gaya tha.", "r3": "Nahi, yeh level toh maine mehnat se kamaye the!", "n9b": "Par screen par likhe naam badal nahi rahe the.", "n10": "Sabse neeche chhote akshar mein ek line chamak rahi thi.", "a5": "Level badha, keemat chukayi gayi.", "n11": "Har level aur har push up kisi aur se chheena gaya tha.", "r4": "Main hero nahi, main toh chor hoon.", "n12": "Andar Vicky ki machine ki beep aur dheemi ho gayi.", "n12b": "Rohan ko apne hi haath ab paraaye lag rahe the.", "n13": "Rohan strong nahi ho raha tha, woh logon ko kamzor kar raha tha."};
 const L={};const SH=[];let T=0;
 function line(k,at){L[k]={s:at,e:at+DUR[k]};return L[k]}
 function shot(name,len,draw){SH.push({name,s:T,e:T+len,draw});T+=len}
 { let s;const e=0.5;
  shot('thumb',1.0,thumb);
  s=T;line('n1',s+0.3);shot('s1',0.3+DUR.n1+0.6,s1);
- s=T;line('n2',s+0.15);line('n3',L.n2.e+0.6);shot('s2',0.15+DUR.n2+0.6+DUR.n3+e,s2);
+ s=T;line('n2',s+0.15);line('n2b',L.n2.e+0.5);line('n3',L.n2b.e+0.6);shot('s2',0.15+DUR.n2+0.5+DUR.n2b+0.6+DUR.n3+e,s2);
  s=T;line('r1',s+0.2);shot('s3',0.2+DUR.r1+0.6,s3);
- s=T;line('n4',s+0.3);line('n5',L.n4.e+0.5);shot('s4',0.3+DUR.n4+0.5+DUR.n5+0.4,s4);
+ s=T;line('n4',s+0.3);line('n4b',L.n4.e+0.5);line('n5',L.n4b.e+0.5);shot('s4',0.3+DUR.n4+0.5+DUR.n4b+0.5+DUR.n5+0.4,s4);
  s=T;line('a1',s+0.4);line('r2',L.a1.e+0.5);shot('s5',0.4+DUR.a1+0.5+DUR.r2+e,s5);
  s=T;line('n6',s+0.15);line('a2',L.n6.e+0.4);line('n7',L.a2.e+0.5);shot('s6',0.15+DUR.n6+0.4+DUR.a2+0.5+DUR.n7+e,s6);
  s=T;line('a3',s+0.2);line('n8',L.a3.e+0.5);shot('s7',0.2+DUR.a3+0.5+DUR.n8+e,s7);
  s=T;line('a4',s+0.2);line('n9',L.a4.e+0.5);shot('s8',0.2+DUR.a4+0.5+DUR.n9+e,s8);
- s=T;line('r3',s+0.2);shot('s9',0.2+DUR.r3+0.6,s9);
+ s=T;line('r3',s+0.2);line('n9b',L.r3.e+0.6);shot('s9',0.2+DUR.r3+0.6+DUR.n9b+0.6,s9);
  s=T;line('n10',s+0.2);window.TT=L.n10.e+0.3;line('a5',TT+0.8);shot('s10',0.2+DUR.n10+0.3+0.8+DUR.a5+0.8,s10);
  s=T;line('n11',s+0.2);line('r4',L.n11.e+0.6);shot('s11',0.2+DUR.n11+0.6+DUR.r4+0.6,s11);
- s=T;line('n12',s+0.3);line('n13',L.n12.e+0.6);shot('s12',0.3+DUR.n12+0.6+DUR.n13+1.8,s12);
+ s=T;line('n12',s+0.3);line('n12b',L.n12.e+0.6);line('n13',L.n12b.e+0.6);shot('s12',0.3+DUR.n12+0.6+DUR.n12b+0.6+DUR.n13+1.8,s12);
  shot('end',2.2,endcard);
 }
 window.TOTAL=T;window.LINES=L;
@@ -100,8 +100,8 @@ function s2(t,d,G){
   // n2: close on Vicky's pale face + monitor; n3: push in on the face (no wound)
   const z=ez(seg(G,L.n3.s,L.n3.e));
   const inner=wardBed(G);
-  return cam(inner,1.7+0.5*z,330+40*z,1180+40*z)+(act('n2',G)&&lp('n2',G)<.45?fade(BIG('BEEP... BEEP...',520,'#4aff8a',110,-3),eo(seg(lp('n2',G),0,.12))):'')+
-    (act('n3',G)?fade(BIG('0 CHOT',520,'#fff',130,-3),eo(seg(lp('n3',G),0,.15))):'')+VIG;
+  return cam(inner,1.7+0.5*z,330+40*z,1180+40*z)+(act('n2',G)&&lp('n2',G)<.45?fade(BIG('KAL TAK DON',520,'#ffd84a',110,-3),eo(seg(lp('n2',G),0,.12))):'')+
+    (act('n2b',G)?fade(BIG('EK GLASS BHI NAHI',520,'#bfe6ff',96,-3),eo(seg(lp('n2b',G),0,.15))):'')+(act('n3',G)?fade(BIG('0 CHOT',520,'#fff',130,-3),eo(seg(lp('n3',G),0,.15))):'')+VIG;
 }
 function s3(t,d,G){
   // r1: Rohan stands at the foot of the bed (inner voice: mouth closed), Vicky in front of him
@@ -112,10 +112,10 @@ function s3(t,d,G){
 function s4(t,d,G){
   // n4: corridor, Rohan sits on the bench under the tube light, Vicky visible through the glass; hands shaking. n5: phone lights up
   const on=G>L.n5.s+0.2;const z=ez(seg(G,L.n5.s,L.n5.e+0.4));
-  const sh=act('n4',G)&&lp('n4',G)>.5||on?shake(G,2.5):'';
+  const sh=(act('n4',G)&&lp('n4',G)>.5)||act('n4b',G)||on?shake(G,2.5):'';
   const inner=hall(G)+(on?`<ellipse cx="540" cy="1430" rx="260" ry="200" fill="url(#pglow)" opacity="${.8*eo(seg(G,L.n5.s+0.2,L.n5.s+0.6))}"/>`:'')+
     `<g transform="${sh}">${at(540,1517-640*.8,.8,rohanSit({expr:on?'up':'sad',mouthT:'flat',tint:on?.3:0,screen:on?'#aef0ff':'#2a4a6a'}))}</g>`;
-  return cam(inner,1.0+0.6*z,540,1300+100*z)+(act('n4',G)&&lp('n4',G)>.55?fade(BIG('THAR THAR',520,'#fff',110,-3),eo(seg(lp('n4',G),.55,.7))):'')+VIG;
+  return cam(inner,1.0+0.6*z,540,1300+100*z)+(act('n4',G)&&lp('n4',G)>.55?fade(BIG('THAR THAR',520,'#fff',110,-3),eo(seg(lp('n4',G),.55,.7))):'')+(act('n4b',G)?fade(BIG('BZZZ...',300,'#e8fff4',90,-3),eo(seg(lp('n4b',G),0,.2))):'')+VIG;
 }
 function s5(t,d,G){
   // a1: first stat row types in with Vicky's face; r2: Rohan below, inner voice, the source turns red
@@ -138,8 +138,8 @@ function s8(t,d,G){const n=3+seg(G,L.a4.s,L.a4.s+DUR.a4*0.9);return listShot(G,t
 function s9(t,d,G){
   // r3: Rohan's face close, denial (inner voice, mouth closed), all four names red behind him
   const z=ez(t/d);
-  const inner=blurHall(G,8)+dim(.55)+stats(4,{y:560,p:1,red:4,G})+dim(.35)+`<ellipse cx="540" cy="1650" rx="620" ry="460" fill="url(#pglow)" opacity=".6"/>`+at(540,800,1.5,rohanBust({expr:'angry',mouthT:'flat',tint:.3,screen:'#aef0ff'}));
-  return cam(inner,1.05+0.2*z,540,1150)+fade(BIG('NAHI!',1820,'#ff8a8a',120,-4),eo(seg(lp('r3',G),0,.15)))+VIG;
+  const inner=blurHall(G,8)+dim(.55)+stats(4,{y:560,p:1,red:4,G})+dim(G>L.n9b.s?.05:.35)+`<ellipse cx="540" cy="1650" rx="620" ry="460" fill="url(#pglow)" opacity=".6"/>`+at(540,800,1.5,rohanBust({expr:G>L.n9b.s?'sad':'angry',mouthT:'flat',tint:.3,screen:'#aef0ff'}));
+  return cam(inner,1.05+0.2*z,540,1150)+(act('r3',G)?fade(BIG('NAHI!',1820,'#ff8a8a',120,-4),eo(seg(lp('r3',G),0,.15))):'')+VIG;
 }
 function s10(t,d,G){
   // n10: list scrolls to the very bottom, a small red line glows; TWIST: TING! flash, then a5 reads it

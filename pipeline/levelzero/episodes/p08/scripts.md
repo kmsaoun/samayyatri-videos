@@ -37,3 +37,9 @@ Scores: clarity 6 (starts on a screen the viewer doesn't understand yet, then ju
 spoiled in second 2), punch 8, richness 8 = 35/50
 
 Chosen: A (44 vs 35). Keeps the bible hook word for word and lets the viewer discover the names together with Rohan.
+
+## Revision (Khaled, 8 Dec: "voice not smooth, probably the punctuation")
+Measured the first voice takes: every full stop / colon / comma / "..." inside a line gave a 0.4-1.4 s hole (e.g. r1 1.4 s, a2 1.1 s).
+Rewrote all lines as flowing spoken sentences (few stops, no colons or "...", app lines as "X plus N, source NAME"),
+re-cloned every line, capped pauses inside a line at ~0.15-0.25 s, re-scored (ALL VOICES OK), and added 4 short narrator lines
+(n2b, n4b, n9b, n12b) to keep the part at 84 s. lines.json is the final script (26 lines).
