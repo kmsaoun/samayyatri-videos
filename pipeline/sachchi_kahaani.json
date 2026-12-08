@@ -1,5 +1,5 @@
 {
-  "next_number": 8,
+  "next_number": 9,
   "used": [
     {
       "n": 1,
@@ -35,6 +35,11 @@
       "n": 7,
       "slug": "registan_mein_gaddhe",
       "story": "Yacouba Sawadogo's zai pits: dry-season pits filled with dung grow a forest, Burkina Faso c. 1980"
+    },
+    {
+      "n": 8,
+      "slug": "himalaya_ka_saboot",
+      "story": "Alfred Wegener's continental drift: the continents fit like a puzzle, mocked, died in Greenland 1930, proven by sea-floor spreading; India hits Asia -> Himalaya (Germany 1912)"
     }
   ]
 }
