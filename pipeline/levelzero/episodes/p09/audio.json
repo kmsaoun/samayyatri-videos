@@ -1,0 +1,11 @@
+{"music": [{"from": "s1", "to": "s2", "mood": "sad"}, {"from": "s3", "to": "s6", "mood": "tense"}, {"from": "s7", "to": "s7", "mood": "hope"}, {"from": "s8", "to": "s9", "mood": "sad"}, {"from": "s10", "to": "s10", "mood": "tense"}, {"from": "s11", "to": "s12", "mood": "sad"}],
+ "rain": ["s1", "s2", "s3", "s5", "s6"],
+ "beeps": [{"shot": "s2", "every": 1.0, "g": 0.04}],
+ "heartbeat": ["s5", "s10"],
+ "typing": [{"line": "a1", "frac": 0.9, "pitch": 1400}, {"line": "a2", "frac": 0.7, "pitch": 1200}, {"line": "a3", "frac": 0.9, "pitch": 1400}, {"line": "a4", "frac": 0.5, "pitch": 1200}],
+ "sfx": [{"kind": "thud", "line": "n1", "frac": 0.72}, {"kind": "hum", "line": "n4", "frac": 0.6}, {"kind": "ting", "line": "n4", "frac": 0.72},
+  {"kind": "whoosh", "line": "a1", "off": -0.4}, {"kind": "boom", "line": "r2", "frac": 0.1}, {"kind": "whoosh", "line": "a2", "off": -0.4}, {"kind": "alarm", "line": "a2", "frac": 0.72},
+  {"kind": "swoosh", "line": "n5", "frac": 0.3}, {"kind": "swoosh", "line": "n7", "frac": 0.05}, {"kind": "boom", "line": "n8", "frac": 0.6},
+  {"kind": "hum", "line": "n11", "frac": 0.2}, {"kind": "whoosh", "line": "a3", "off": -0.4}, {"kind": "ting", "line": "n12", "frac": 1, "off": 0.3}, {"kind": "boom", "line": "a4", "frac": 0.6},
+  {"kind": "boom", "line": "r5", "frac": 0.8}],
+ "end_hit": true}

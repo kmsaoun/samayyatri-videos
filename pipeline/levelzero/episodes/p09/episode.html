@@ -1,0 +1,225 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Arial,Helvetica,sans-serif}
+#cap{position:absolute;left:70px;right:70px;bottom:330px;text-align:center;color:#fff;font-size:52px;font-weight:bold;line-height:1.25;background:rgba(10,8,20,.72);border-radius:24px;padding:20px 26px;visibility:hidden}
+#cap b{color:#ffd84a}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg>
+<div id="cap"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .08 0"/></filter></svg>
+<div style="position:absolute;inset:0;filter:url(#grain);background:#888;mix-blend-mode:overlay;opacity:.4;pointer-events:none"></div>
+<script src="../../lib/cast.js"></script><script src="../../lib/scenes.js"></script>
+<script>
+const DUR=window.DUR||{"n1b":2,"n4b":3,"n5b":3,"n10b":3,"n13b":2.5,"n1":3,"r1":2,"n2":3,"n3":3,"n4":3.5,"a1":3,"r2":2,"a2":4,"r3":3,"n5":2.5,"n6":2.5,"n7":3,"n8":3,"n9":2.5,"n10":2.5,"r4":2.5,"n11":2.5,"a3":2.5,"n12":3,"a4":1.5,"n13":2.5,"r5":3.5,"n14":3};
+const SPK={"r1":"Rohan","a1":"UTTHAN","r2":"Rohan","a2":"UTTHAN","r3":"Rohan (mann mein)","r4":"Rohan","a3":"UTTHAN","a4":"UTTHAN","r5":"Rohan (mann mein)"};
+const TXT={"n1":"Usi raat Rohan ne phone band kar diya.","r1":"Bas, ab main koi quest nahi karunga.","n1b":"Usne socha ki app band toh sab khatam.","n4b":"Kamre mein neeli roshni phail gayi aur Pihu ne karvat badli.","n5b":"Par takiye ke neeche se laal roshni saari raat chamakti rahi.","n10b":"Pihu ne bas sir hila diya, jaise gale mein kuch atak gaya ho.","n13b":"Use kya pata tha ki agla naam usi ka hai.","n2":"Kamre mein andhera tha aur bagal mein Pihu so rahi thi.","n3":"Kaanon mein ab bhi Vicky ki machine ki beep goonj rahi thi.","n4":"Raat ke teen baje bina button dabaye phone apne aap jal utha.","a1":"Naya quest, kisi ek insaan se taakat chheeno.","r2":"Nahi, main ab nahi khelunga!","a2":"Quest refuse kiya, penalty laagu, agla timer chaubees ghante.","r3":"Pichhli baar penalty mein Pihu ki awaaz jaane wali thi.","n5":"Usne phone takiye ke neeche daba diya.","n6":"Subah rasoi mein Maa ki chai ubal rahi thi.","n7":"Pihu daudti hui aayi aur Rohan ko dekh kar muskurayi.","n8":"Usne bhaiya kehna chaha par awaaz nahi nikli.","n9":"Honth hile par ek saans tak nahi aayi.","n10":"Pihu dar gayi aur uski aankhein bhar aayin.","r4":"Pihu, kuch toh bolo, bas ek baar bhaiya bol do.","n11":"Rohan ki jeb mein phone garam ho raha tha.","a3":"Pehli penalty poori, Pihu ki awaaz.","n12":"Timer ab bhi chal raha tha, bees ghante baaki.","a4":"Agli penalty, Maa.","n13":"Maa chai chhaan rahi thi, bilkul anjaan.","r5":"Khelun toh kisi aur ka chheenun, na khelun toh apno ka.","n14":"Khelna gunaah tha, na khelna usse bhi bada."};
+const L={};const SH=[];let T=0;
+function line(k,at){L[k]={s:at,e:at+DUR[k]};return L[k]}
+function shot(name,len,draw){SH.push({name,s:T,e:T+len,draw});T+=len}
+{ let s;const e=0.5;
+ shot('thumb',1.0,thumb);
+ s=T;line('n1',s+0.3);line('r1',L.n1.e+0.4);line('n1b',L.r1.e+0.5);shot('s1',0.3+DUR.n1+0.4+DUR.r1+0.5+DUR.n1b+0.5,s1);
+ s=T;line('n2',s+0.15);line('n3',L.n2.e+0.5);shot('s2',0.15+DUR.n2+0.5+DUR.n3+e,s2);
+ s=T;line('n4',s+0.2);window.ON=L.n4.s+DUR.n4*0.72;line('n4b',L.n4.e+0.4);shot('s3',0.2+DUR.n4+0.4+DUR.n4b+0.5,s3);
+ s=T;line('a1',s+0.3);line('r2',L.a1.e+0.5);shot('s4',0.3+DUR.a1+0.5+DUR.r2+e,s4);
+ s=T;line('a2',s+0.3);line('r3',L.a2.e+0.6);shot('s5',0.3+DUR.a2+0.6+DUR.r3+e,s5);
+ s=T;line('n5',s+0.2);line('n5b',L.n5.e+0.4);shot('s6',0.2+DUR.n5+0.4+DUR.n5b+1.0,s6);
+ s=T;line('n6',s+0.3);line('n7',L.n6.e+0.5);shot('s7',0.3+DUR.n6+0.5+DUR.n7+e,s7);
+ s=T;line('n8',s+0.15);line('n9',L.n8.e+0.5);line('n10',L.n9.e+0.5);shot('s8',0.15+DUR.n8+0.5+DUR.n9+0.5+DUR.n10+e,s8);
+ s=T;line('r4',s+0.2);line('n10b',L.r4.e+0.5);shot('s9',0.2+DUR.r4+0.5+DUR.n10b+0.5,s9);
+ s=T;line('n11',s+0.2);line('a3',L.n11.e+0.4);line('n12',L.a3.e+0.5);window.TT=L.n12.e+0.3;line('a4',TT+0.8);shot('s10',0.2+DUR.n11+0.4+DUR.a3+0.5+DUR.n12+0.3+0.8+DUR.a4+0.8,s10);
+ s=T;line('n13',s+0.3);line('n13b',L.n13.e+0.5);line('r5',L.n13b.e+0.6);shot('s11',0.3+DUR.n13+0.5+DUR.n13b+0.6+DUR.r5+e,s11);
+ s=T;line('n14',s+0.3);shot('s12',0.3+DUR.n14+1.8,s12);
+ shot('end',2.2,endcard);
+}
+window.TOTAL=T;window.LINES=L;
+const act=(k,t)=>L[k]&&t>=L[k].s&&t<L[k].e;
+const lp=(k,t)=>L[k]?cl((t-L[k].s)/(L[k].e-L[k].s)):0;
+const VIG=`<rect width="1080" height="1920" fill="url(#vig)"/>`;
+const BIG=(txt,y,col,fs=150,r=0)=>`<g transform="translate(540 ${y}) rotate(${r})"><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="${fs/7}">${txt}</text><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="${col}">${txt}</text></g>`;
+const fade=(svg,o)=>`<g opacity="${o}">${svg}</g>`;
+const at=(x,y,sc,body)=>`<g transform="translate(${x} ${y}) scale(${sc})">${body}</g>`;
+const dim=(a,c='#0c1424')=>`<rect width="1080" height="1920" fill="${c}" opacity="${a}"/>`;
+const ring=(G,cx=540,cy=900,col='#5fd0ff')=>`<ellipse cx="${cx}" cy="${cy}" rx="${420+30*Math.sin(G*6)}" ry="520" fill="none" stroke="${col}" stroke-width="6" opacity=".35"/>`;
+const R_=(x,y,sc,o={})=>at(x,y-1000*sc,sc,rohan({bag:false,...o}));
+const MS=(x,y,sc,o={})=>at(x,y-1000*sc,sc,maaStand(o));
+const shake=(G,a=2)=>`translate(${Math.sin(G*61)*a} ${Math.cos(G*47)*a})`;
+// Pihu standing (feet at y) with optional tears
+function PH(x,y,sc,{tears=0,...o}={}){
+  let tr='';if(tears>0){[-34,34].forEach((ex,i)=>{tr+=`<path d="M${ex+(i?6:-6)} 672 Q${ex+(i?14:-14)} ${672+60*tears} ${ex+(i?8:-8)} ${680+90*tears}" stroke="#8fd8ff" stroke-width="9" fill="none" opacity="${.9*tears}" stroke-linecap="round"/><ellipse cx="${ex+(i?8:-8)}" cy="${690+90*tears}" rx="8" ry="11" fill="#bfeaff" stroke="${O}" stroke-width="2" opacity="${tears}"/>`})}
+  return at(x,y-1000*sc,sc,pihu({mouthT:'smile',...o})+tr);
+}
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return [h,m,x].map(v=>String(v).padStart(2,'0')).join(':')};
+function timerBox(str,{x=540,y=1100,sc=1,label='PENALTY TIMER',G=0}={}){
+  const pl=.75+.25*Math.sin(G*6);
+  return `<g transform="translate(${x} ${y}) scale(${sc})"><rect x="-330" y="-120" width="660" height="240" rx="30" fill="#ff2a3a" opacity="${.25*pl}" filter="url(#b12)"/><rect x="-310" y="-105" width="620" height="210" rx="26" fill="#1a0a12" stroke="${O}" stroke-width="10"/><rect x="-298" y="-93" width="596" height="186" rx="20" fill="none" stroke="#ff5a5a" stroke-width="6"/>
+<text y="-42" text-anchor="middle" font-size="38" font-weight="bold" font-family="Arial" fill="#ffb0b0">${label}</text><text y="62" text-anchor="middle" font-size="104" font-weight="900" font-family="Courier New,monospace" fill="#ff5a5a">${str}</text></g>`;
+}
+// Rohan's own phone, centre (0,0), 380x720; scr = 'off' | 'logo' ; glow 0..1 ; col = glow colour
+function myPhone({scr='off',glow=0,col='#5fd0ff'}={}){
+  let s=`<rect x="-160" y="-310" width="320" height="600" rx="14" fill="#05070c"/><path d="M-150 -300 L40 -300 L-150 0Z" fill="#fff" opacity=".05"/>`;
+  if(scr=='logo')s+=`<g opacity="${glow}"><rect x="-160" y="-310" width="320" height="600" rx="14" fill="#0a1e3a"/><rect x="-160" y="-310" width="320" height="600" rx="14" fill="url(#pglow)" opacity=".35"/>
+<g transform="translate(0 -40)"><rect x="-80" y="-80" width="160" height="160" rx="36" fill="#0e2a4a" stroke="#5fd0ff" stroke-width="8"/><path d="M-40 25 L0 -30 L40 25 M-22 45 L0 15 L22 45" fill="none" stroke="#4fd0ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="140" text-anchor="middle" font-size="44" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#4fd0ff">UTTHAN</text></g></g>`;
+  const crack=`<path d="M-70 -150 L10 -40 L-40 70 L-10 150 M10 -40 L100 -90 M-40 70 L-110 130" fill="none" stroke="#e8f0ff" stroke-width="5" opacity=".55"/>`;
+  return `${glow>0?`<circle r="${420*glow}" fill="url(#pglow)" opacity=".7"/>`:''}<g stroke="${O}" stroke-width="8"><rect x="-190" y="-360" width="380" height="720" rx="46" fill="#15161c"/><rect x="-60" y="-340" width="120" height="12" rx="6" fill="#222" stroke-width="3"/><circle cy="320" r="18" fill="#2a2a2e" stroke-width="4"/></g>${s}${crack}`;
+}
+// night bedroom: Pihu asleep on a floor mattress (left), Rohan sitting on his bed (right) with the phone
+function nightRoom(G,{clock=[11,0],rO=null,dark=.5,glow=0,col='#8fe4ff'}={}){
+  let o=room(G*0.5)+at(450,470,1,wallClock(...clock))+at(300,1250,.75,pihuSleep({breath:Math.sin(G*2)}));
+  if(rO)o+=at(800,1350-640*.8,.8,rohanSit({mouthT:'flat',expr:'sad',tint:0,screen:'#05070c',...rO}));
+  o+=dim(dark,'#060818')+`<polygon points="640,300 970,300 760,1900 300,1900" fill="#9ab0ff" opacity=".07"/>`;
+  if(glow>0)o+=`<ellipse cx="800" cy="1250" rx="${300*glow}" ry="${260*glow}" fill="${col=='red'?'#ff3a4a':'url(#pglow)'}" opacity="${.55*glow}" ${col=='red'?'filter="url(#b30)"':''}/>`;
+  return o;
+}
+function ghostEcg(G,y=640,a=.35){
+  let pts=[];const per=1.0;for(let i=0;i<90;i++){const tau=G-(1-i/89)*2.6;const ph=((tau%per)+per)%per/per;let v=0;if(ph<.03)v=-.25;else if(ph<.06)v=1;else if(ph<.09)v=-.45;pts.push(`${i*1080/89},${y-v*90}`)}
+  return `<polyline points="${pts.join(' ')}" fill="none" stroke="#4aff8a" stroke-width="16" opacity="${a*.5}" filter="url(#b6)"/><polyline points="${pts.join(' ')}" fill="none" stroke="#4aff8a" stroke-width="5" opacity="${a}"/>`;
+}
+// morning kitchen: Maa at the stove (right), Rohan left, optional Pihu
+function kitchenM(G,{mArm=.3,mTurn=0,mM='flat',mB='flat',mLook=-6,mEyes='open',rO={},rX=230,pX=null,pO={},smoke=.7,red=0}={}){
+  let o=home(G)+`<rect width="1080" height="1920" fill="#ffd8a0" opacity=".10"/><polygon points="80,380 340,380 900,1900 300,1900" fill="#fff4c8" opacity=".08"/>`+at(560,1180,1,stove(G,{burn:0,smoke}))+MS(660,1720,.95,{mouthT:mM,brow:mB,look:mLook,turn:mTurn,armUp:mArm,eyesT:mEyes});
+  o+=R_(rX,1760,1.0,{expr:'sad',mouthT:'flat',look:6,...rO});
+  if(pX!==null)o+=PH(pX,1720,.9,pO);
+  if(red)o+=`<ellipse cx="${rX+95}" cy="${1760-1000+700}" rx="90" ry="80" fill="#ff3a4a" opacity="${red*(.4+.2*Math.sin(G*6))}" filter="url(#b12)"/>`;
+  return o;
+}
+const blurK=(G,px=6,o={})=>`<g style="filter:blur(${px}px)">${kitchenM(G,o)}</g>`;
+function thumb(t,d,G){
+  const inner=room(0)+at(450,470,1,wallClock(3,0))+dim(.6,'#060818')+`<ellipse cx="540" cy="1100" rx="560" ry="560" fill="#ff3a4a" opacity=".18" filter="url(#b30)"/>`+PH(540,1700,1.75,{mouthT:'o',brow:'sad',tears:1});
+  return `<rect width="1080" height="1920" fill="#0c1024"/>`+inner+
+  `<g transform="translate(540 260) rotate(-4)"><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="26">LEVEL ZERO</text><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>`+
+  `<g transform="translate(540 380)"><rect x="-150" y="-10" width="300" height="100" rx="18" fill="#e8283c" stroke="#000" stroke-width="8"/><text y="70" text-anchor="middle" font-size="72" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 9</text></g>`+
+  timerBox('23:59:59',{y:620,sc:.95})+BIG('SAZA',1780,'#ffd84a',170,-3)+VIG;
+}
+function s1(t,d,G){
+  // n1: Rohan on his bed in the dark, phone lit; he presses it off (screen dies); r1: says it out loud
+  const off=G>L.n1.s+DUR.n1*0.72;const talk=act('r1',G);const z=ez(t/d);
+  const inner=nightRoom(G,{clock:[11,0],rO:{expr:off?(G>L.r1.s?'angry':'sad'):'up',mouthT:talk?flap(G):'flat',tint:off?0:.3,screen:off?'#05070c':'#aef0ff'},glow:off?0:1});
+  return cam(inner,1.25+0.45*z,800,1150)+(off&&G<L.r1.s+0.2?fade(BIG('OFF',520,'#fff',150,-4),eo(seg(G,L.n1.s+DUR.n1*0.72,L.n1.s+DUR.n1*0.85))):'')+
+    (act('r1',G)&&G>L.r1.s+DUR.r1*0.3?fade(BIG('NO QUEST',520,'#ffd84a',120,-4),eo(seg(G,L.r1.s+DUR.r1*0.3,L.r1.s+DUR.r1*0.45))):'')+(act('n1b',G)?fade(BIG('KHATAM?',520,'#cfe0ff',130,-4),eo(seg(lp('n1b',G),0,.2))):'')+VIG;
+}
+function s2(t,d,G){
+  // n2: wide dark room, Pihu asleep on the floor mattress, Rohan on the bed looking at her; n3: Vicky's monitor beep echoes as a ghost ECG line
+  const z=ez(t/d);const gh=eo(seg(G,L.n3.s,L.n3.s+0.6));
+  const inner=nightRoom(G,{clock:[11,0],rO:{expr:'sad',look:-8}});
+  return cam(inner,1.18-0.15*z,540,1200)+(gh>0?ghostEcg(G,640,.45*gh):'')+(act('n3',G)&&lp('n3',G)>.5?fade(BIG('BEEP... BEEP...',1240,'#9affc0',96,-3),eo(seg(lp('n3',G),.5,.65))):'')+VIG;
+}
+function s3(t,d,G){
+  if(G>=L.n4b.s-0.2){const p=ez(seg(G,L.n4b.s,L.n4b.e));const turn=G>L.n4b.s+DUR.n4b*0.6;
+    const pih=`<g transform="translate(300 1250) scale(${turn?-.75:.75} .75)">${pihuSleep({breath:Math.sin(G*2)})}</g>`;
+    const inner=room(G*0.5)+at(450,470,1,wallClock(3,0))+pih+dim(.45,'#060818')+`<ellipse cx="800" cy="1330" rx="${700+40*Math.sin(G*4)}" ry="560" fill="url(#pglow)" opacity="${.5*eo(seg(G,L.n4b.s-0.2,L.n4b.s+0.6))}"/>`+at(800,1330,.3,myPhone({scr:'logo',glow:1}));
+    return cam(inner,1.15+0.2*p,480,1350)+VIG;}
+  // n4: 3 AM, the phone lies on the bed, black; then it lights up on its own (nobody touches it)
+  const on=eo(seg(G,ON,ON+0.5));const z=ez(t/d);
+  const inner=`<rect width="1080" height="1920" fill="#120e26"/><path d="M0 1100 Q540 1020 1080 1100 L1080 1920 L0 1920Z" fill="#2a2050"/><path d="M0 1240 Q300 1200 620 1260 Q860 1300 1080 1250" stroke="#1c1638" stroke-width="10" fill="none"/>`+
+    at(250,460,1.5,wallClock(3,0))+at(600,1260,.85,`<g transform="rotate(-12)">${myPhone({scr:'logo',glow:on})}</g>`)+dim(.15,'#060818');
+  return cam(inner,1.0+0.25*z,520,1100)+(G<ON?fade(BIG('RAAT 3:00',300,'#cfe0ff',110,-3),eo(seg(G,L.n4.s,L.n4.s+0.5))):'')+ting(seg(G-ON,0,1.3))+VIG;
+}
+function s4(t,d,G){
+  // a1: quest panel types in over the dark room, Rohan's face lit blue below; r2: he shouts no (mouth moves)
+  const talk=act('r2',G);const p=seg(G,L.a1.s-0.3,L.a1.s+0.1);
+  const lines=['UTTHAN · NAYA QUEST',typed('Kisi ek insaan se',seg(G,L.a1.s+DUR.a1*0.2,L.a1.s+DUR.a1*0.65)),typed('taakat chheeno.',seg(G,L.a1.s+DUR.a1*0.65,L.a1.e))];
+  const inner=`<g style="filter:blur(7px)">${nightRoom(G,{clock:[3,0]})}</g>`+dim(.4)+`<ellipse cx="540" cy="1650" rx="620" ry="460" fill="url(#pglow)" opacity=".7"/>`+
+    `<g transform="${talk?shake(G,3):''}">${at(540,780,1.3,rohanBust({expr:G>L.r2.s?'angry':'up',mouthT:talk?flap(G):'flat',tint:.35,screen:'#aef0ff'}))}</g>`;
+  return cam(inner,1.0+0.1*ez(t/d),540,960)+panel(lines,{w:880,h:300,y:440,p,red:G>L.r2.s?2:-1,t:G})+(G>L.r2.s?fade(BIG('NAHI!',1820,'#ff8a8a',130,-4),eo(seg(G,L.r2.s,L.r2.s+0.3))):'')+VIG;
+}
+function s5(t,d,G){
+  // a2: red refusal panel + 24h timer starts counting down; r3 (inner voice): camera finds Pihu asleep, timer above her
+  const t0=L.a2.s+DUR.a2*0.7;const secs=24*3600-Math.max(0,G-t0);
+  if(G<L.r3.s-0.1){
+    const p=seg(G,L.a2.s-0.3,L.a2.s+0.1);
+    const lines=['QUEST REFUSED',typed('Penalty: LAAGU',seg(G,L.a2.s+DUR.a2*0.2,L.a2.s+DUR.a2*0.5)),typed('Agla timer:',seg(G,L.a2.s+DUR.a2*0.5,L.a2.s+DUR.a2*0.7))];
+    const inner=`<g style="filter:blur(8px)">${nightRoom(G,{clock:[3,0]})}</g>`+dim(.55)+`<ellipse cx="540" cy="960" rx="600" ry="700" fill="#ff3a4a" opacity="${.12+.06*Math.sin(G*6)}" filter="url(#b30)"/>`;
+    return cam(inner,1.0,540,960)+`<g>${panel(lines,{w:880,h:300,y:520,p,red:1,t:G}).replace(/#5fd0ff/g,'#ff6a6a')}</g>`+(G>t0-0.2?timerBox(fmt(secs),{y:930,sc:1.15*eo(seg(G,t0-0.2,t0+0.2)),G}):'')+VIG;
+  }
+  const z=ez(seg(G,L.r3.s,L.r3.e));
+  const inner=nightRoom(G,{clock:[3,0],dark:.45})+`<ellipse cx="300" cy="1250" rx="${300+20*Math.sin(G*5)}" ry="220" fill="#ff3a4a" opacity=".22" filter="url(#b30)"/>`;
+  return cam(inner,1.5+0.35*z,320,1250)+timerBox(fmt(secs),{y:380,sc:.8,G})+VIG;
+}
+function s6(t,d,G){
+  if(G>=L.n5b.s-0.2){const p=seg(G,L.n5b.s,L.n5b.e+0.6);const fo=seg(t,d-0.7,d);
+    const inner=room(G*0.5)+at(450,470,1,wallClock(3+Math.floor(3*p),(180*p)%60))+at(300,1250,.75,pihuSleep({breath:Math.sin(G*2)}))+dim(.5,'#060818')+
+      `<ellipse cx="830" cy="1330" rx="${300+30*Math.sin(G*6)}" ry="${150+20*Math.sin(G*6)}" fill="#ff3a4a" opacity=".5" filter="url(#b30)"/><path d="M700 1318 Q830 1290 960 1318 Q975 1350 960 1372 Q830 1390 700 1372 Q690 1345 700 1318Z" fill="#efe6ff" stroke="${O}" stroke-width="6"/>`;
+    return cam(inner,1.0+0.12*ez(seg(G,L.n5b.s,L.n5b.e)),540,1200)+(lp('n5b',G)>.5?fade(BIG('SAARI RAAT',520,'#ff8a8a',110,-3),eo(seg(lp('n5b',G),.5,.65))):'')+`<rect width="1080" height="1920" fill="#000" opacity="${fo}"/>`+VIG;}
+  // n5: his hand pushes the phone under the pillow; red light leaks out around it; fade to black (night ends)
+  const u=ez(seg(G,L.n5.s+DUR.n5*0.15,L.n5.s+DUR.n5*0.75));const fo=0;
+  const py=1250-330*u;
+  const pillow=`<g stroke="${O}" stroke-width="8"><path d="M190 880 Q540 820 890 880 Q930 1010 890 1150 Q540 1200 190 1150 Q150 1010 190 880Z" fill="#efe6ff"/><path d="M600 860 Q860 870 890 880 Q930 1010 890 1150 Q760 1170 620 1175 Q700 1010 600 860Z" fill="#d4c8ee" stroke="none"/><path d="M190 880 Q540 820 890 880 Q930 1010 890 1150 Q540 1200 190 1150 Q150 1010 190 880Z" fill="none"/></g>`;
+  const leak=`<ellipse cx="540" cy="1020" rx="${420+30*Math.sin(G*6)}" ry="${230+20*Math.sin(G*6)}" fill="#ff3a4a" opacity="${.45*u}" filter="url(#b30)"/>`;
+  const hand=`<g transform="translate(${560} ${py+300})"><path d="M80 600 L0 40" stroke="${O}" stroke-width="70" stroke-linecap="round"/><path d="M80 600 L0 40" stroke="#efece4" stroke-width="56" stroke-linecap="round"/><circle cx="0" cy="20" r="40" fill="${SK}" stroke="${O}" stroke-width="6"/></g>`;
+  const inner=`<rect width="1080" height="1920" fill="#120e26"/><path d="M0 700 Q540 640 1080 700 L1080 1920 L0 1920Z" fill="#2a2050"/>`+leak+at(540,py,.6,`<g transform="rotate(-6)">${myPhone({scr:'logo',glow:.6*(1-u)})}</g>`)+pillow+(u<.95?hand:'')+dim(.2,'#060818');
+  return cam(inner,1.0+0.1*ez(t/d),540,1000)+`<rect width="1080" height="1920" fill="#000" opacity="${fo}"/>`+VIG;
+}
+function s7(t,d,G){
+  // n6: morning kitchen, Maa at the stove, chai steaming; n7: Pihu runs in from the left and smiles at Rohan
+  const fi=1-seg(t,0,0.5);const run=ez(seg(G,L.n7.s,L.n7.s+DUR.n7*0.55));const pX=L.n7?(-150+600*run):null;
+  const inner=kitchenM(G,{mArm:.3+.2*Math.sin(G*5),rX:200,rO:{expr:G>L.n7.s+DUR.n7*0.6?'up':'sad',look:8},pX:G>L.n7.s?pX:null,pO:{mouthT:G>L.n7.s+DUR.n7*0.6?'smile':'o',brow:'up'}});
+  return cam(inner,1.12+0.1*ez(t/d),520,1100)+(act('n6',G)?fade(BIG('SUBAH',420,'#ffe7a0',130,-3),eo(seg(lp('n6',G),0,.2))):'')+`<rect width="1080" height="1920" fill="#000" opacity="${fi}"/>`+VIG;
+}
+// speech bubble with no sound
+function muteBubble(o){return `<g transform="translate(540 330)" opacity="${o}"><path d="M-300 -110 Q-300 -150 -260 -150 L260 -150 Q300 -150 300 -110 L300 70 Q300 110 260 110 L60 110 L0 190 L-20 110 L-260 110 Q-300 110 -300 70Z" fill="#fff" stroke="${O}" stroke-width="10"/>
+<text y="10" text-anchor="middle" font-size="88" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#c8c0d0" stroke="#c8c0d0" stroke-width="2" stroke-dasharray="6 6">BHAIYA...</text><line x1="-250" y1="80" x2="250" y2="-120" stroke="#e8283c" stroke-width="18" stroke-linecap="round"/></g>`}
+function s8(t,d,G){
+  // n8: close on Pihu, she tries to say "Bhaiya" (lips shaped, no sound: mute bubble); n9: push in on the mouth; n10: brows sad, tears
+  const z=ez(seg(G,L.n9.s,L.n9.e));const sad=G>L.n10.s;const tr=eo(seg(G,L.n10.s+DUR.n10*0.3,L.n10.e));
+  const mouthT=sad?'sad':(G>L.n8.s+DUR.n8*0.3?'o':'smile');
+  const inner=blurK(G,6)+dim(.25)+PH(540,1592,2.2,{mouthT,brow:sad||G>L.n9.s?'sad':'up',tears:tr});
+  return cam(inner,1.0+0.45*z,540,820+60*z)+muteBubble(eo(seg(G,L.n8.s+DUR.n8*0.45,L.n8.s+DUR.n8*0.65))*(1-seg(G,L.n9.s+0.2,L.n9.s+0.6)))+VIG;
+}
+function s9(t,d,G){
+  if(G>=L.n10b.s-0.15){const sh=Math.sin(G*9)*7*(1-seg(G,L.n10b.s+DUR.n10b*0.6,L.n10b.e));
+    const inner=blurK(G,6)+dim(.25)+`<g transform="rotate(${sh} 540 800)">${PH(540,1592,2.2,{mouthT:'sad',brow:'sad',tears:1})}</g>`;
+    return cam(inner,1.25,540,880)+VIG;}
+  // r4: Rohan close, kneeling to her level, pleading out loud (mouth moves)
+  const talk=act('r4',G);
+  const inner=blurK(G,7)+dim(.3)+`<g transform="${talk?shake(G,2):''}">${at(540,560,1.7,rohanBust({expr:'up',mouthT:talk?flap(G):'flat',tint:0,screen:'#2a4a6a'}))}</g>`;
+  return cam(inner,1.05+0.15*ez(t/d),540,1000)+VIG;
+}
+function s10(t,d,G){
+  // n11: the phone in his pocket glows red; a3: penalty panel; n12: timer at 20 h; TWIST: TING flash -> "AGLI PENALTY: MAA"
+  const k=G-TT;const fl=k<0?0:Math.max(0,1-k/0.3);const big=G>TT;
+  const secs=20*3600-12-Math.max(0,G-L.n12.s);
+  const inner=blurK(G,8)+dim(.55)+`<ellipse cx="540" cy="1500" rx="560" ry="420" fill="#ff3a4a" opacity="${(.25+.12*Math.sin(G*7))*eo(seg(G,L.n11.s,L.n11.s+0.8))}" filter="url(#b30)"/>`+
+    at(540,780,1.3,rohanBust({expr:big?'up':'sad',mouthT:'flat',tint:0,screen:G>L.n11.s+0.3?'#ff8a8a':'#2a4a6a'}));
+  let ov='';
+  if(!big){
+    const p=seg(G,L.a3.s-0.3,L.a3.s+0.1);
+    const lines=['UTTHAN · PENALTY',typed('Penalty 1: POORI',seg(G,L.a3.s,L.a3.s+DUR.a3*0.45)),typed('Pihu ki awaaz',seg(G,L.a3.s+DUR.a3*0.45,L.a3.e))];
+    ov+=panel(lines,{w:880,h:300,y:400,p,red:2,t:G})+(G>L.n12.s?timerBox(fmt(secs),{y:740,sc:eo(seg(G,L.n12.s,L.n12.s+0.3)),G}):'')+
+      (act('n11',G)?fade(BIG('GARAM',420,'#ff8a5a',130,-3),eo(seg(lp('n11',G),.3,.5))):'');
+  }else{
+    const lines=['UTTHAN · PENALTY','Timer: '+fmt(secs),typed('AGLI PENALTY:',seg(G,L.a4.s,L.a4.s+DUR.a4*0.5))];
+    ov+=panel(lines,{w:880,h:300,y:400,p:seg(k,0,.4),red:2,t:G}).replace(/#5fd0ff/g,'#ff6a6a')+ting(seg(k,0,1.4))+(G>L.a4.s+DUR.a4*0.5?fade(BIG('MAA',760,'#ff5a5a',230,-5),eo(seg(G,L.a4.s+DUR.a4*0.5,L.a4.s+DUR.a4*0.7))):'');
+  }
+  return cam(inner,1.0+0.12*ez(t/d),540,1000)+ov+`<rect width="1080" height="1920" fill="#fff" opacity="${fl*.85}"/>`+VIG;
+}
+function s11(t,d,G){
+  // n13: close on Maa straining chai, calm, unaware (a faint red pulse); r5 (inner voice): Rohan in front, looking back at her
+  const red=.10+.05*Math.sin(G*5);
+  if(G<L.r5.s-0.1){const z=ez(seg(G,L.n13.s,L.n13.e+0.4));
+    const inner=kitchenM(G,{mArm:.35+.2*Math.sin(G*4),mLook:-4,mB:'flat',smoke:1,rX:-400})+`<rect width="1080" height="1920" fill="#ff3a4a" opacity="${red}"/>`;
+    return cam(inner,1.7+0.2*z,680,1150)+VIG;}
+  const z=ez(seg(G,L.r5.s,L.r5.e));
+  const inner=blurK(G,4,{mArm:.35+.2*Math.sin(G*4),smoke:1,rX:-400})+`<rect width="1080" height="1920" fill="#ff3a4a" opacity="${red}"/>`+dim(.15)+at(300,700,1.45,rohanBust({expr:'sad',mouthT:'flat',tint:0,screen:'#ff8a8a'}));
+  return cam(inner,1.05+0.12*z,460,1000)+VIG;
+}
+function s12(t,d,G){
+  // n14: wide kitchen: Maa at the stove, Pihu pressed against Rohan's side, red glow in his pocket; pull back, fade
+  const z=ez(t/d);const fo=seg(t,d-0.7,d);
+  const inner=kitchenM(G,{mArm:.3+.15*Math.sin(G*4),rX:330,rO:{expr:'sad',look:-6},pX:160,pO:{mouthT:'sad',brow:'sad',tears:.6},red:1})+dim(.2,'#0a0820');
+  return cam(inner,1.3-0.3*z,540,1150)+`<rect width="1080" height="1920" fill="#000" opacity="${fo}"/>`+VIG;
+}
+function endcard(t,d,G){
+  const a=eo(seg(t,0,.4));
+  return `<rect width="1080" height="1920" fill="#05060f"/><g opacity="${a}"><g transform="translate(540 820)"><text text-anchor="middle" font-size="150" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>
+<g transform="translate(540 960)"><rect x="-250" y="-10" width="500" height="110" rx="20" fill="#e8283c"/><text y="74" text-anchor="middle" font-size="76" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 10 KAL</text></g>
+<text x="540" y="1160" text-anchor="middle" font-size="44" font-family="Arial" fill="#9fb0d0">Follow karo, taaki agla part miss na ho</text></g>`;
+}
+function setT(G){
+  let sh=SH.find(s=>G>=s.s&&G<s.e)||SH[SH.length-1];
+  document.getElementById('sv').innerHTML=DEFS+sh.draw(G-sh.s,sh.e-sh.s,G);
+  const k=Object.keys(L).find(k=>act(k,G));const c=document.getElementById('cap');
+  if(k){c.innerHTML=(SPK[k]?`<b>${SPK[k]}:</b> `:'')+TXT[k];c.style.visibility='visible'}else c.style.visibility='hidden';
+}
+setT(0);
+</script></body></html>

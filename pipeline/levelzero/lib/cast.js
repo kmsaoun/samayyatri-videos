@@ -168,7 +168,7 @@ ${key>0?`<path d="M-44 356 Q-30 420 -6 440 Q14 410 24 352" fill="none" stroke="#
 </g></g><g transform="rotate(-22 0 340)">${eyes(-28,28,240,{type:'closed',brow:'sad'})}<path d="M-10 285 Q0 280 10 285" stroke="#5a2a1a" stroke-width="4" fill="none"/></g>`;
 }
 /* PIHU: small. feet 1000, head center 640 */
-function pihu({mouthT='o',armUp=0}={}){
+function pihu({mouthT='o',armUp=0,brow='up',eyesT='open'}={}){
   return `<g stroke="${O}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <path d="M-30 900 L-34 990 L-6 990 L-4 900Z M6 900 L8 990 L36 990 L32 900Z" fill="${SK}"/>
 <path d="M-44 986 h40 v16 h-46z M8 986 h40 l6 16 h-46z" fill="#c8202a"/>
@@ -179,7 +179,7 @@ function pihu({mouthT='o',armUp=0}={}){
 <circle cx="-84" cy="575" r="10" fill="#e0204a"/><circle cx="84" cy="575" r="10" fill="#e0204a"/>
 <ellipse cx="0" cy="640" rx="92" ry="100" fill="${SK}"/><path d="M34 560 Q96 600 88 670 Q76 720 30 735 Q74 660 34 560Z" fill="${SKD}" stroke="none"/><ellipse cx="0" cy="640" rx="92" ry="100" fill="none"/>
 <path d="M-94 640 Q-104 535 0 535 Q104 535 94 640 Q84 590 50 585 Q20 600 0 580 Q-20 600 -50 585 Q-84 590 -94 640Z" fill="#1a1214"/>
-</g>${eyes(-34,34,655,{r:15,brow:'up'})}<ellipse cx="-58" cy="690" rx="14" ry="8" fill="#ff7a8a" opacity=".55"/><ellipse cx="58" cy="690" rx="14" ry="8" fill="#ff7a8a" opacity=".55"/>${mouth(0,705,mouthT)}`;
+</g>${eyes(-34,34,655,{r:15,brow,type:eyesT})}<ellipse cx="-58" cy="690" rx="14" ry="8" fill="#ff7a8a" opacity=".55"/><ellipse cx="58" cy="690" rx="14" ry="8" fill="#ff7a8a" opacity=".55"/>${mouth(0,705,mouthT)}`;
 }
 /* PAPA photo portrait (bust) for frame */
 function papaPhoto(){
