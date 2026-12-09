@@ -1,5 +1,5 @@
 {
-  "next_number": 9,
+  "next_number": 10,
   "used": [
     {
       "n": 1,
@@ -40,6 +40,11 @@
       "n": 8,
       "slug": "himalaya_ka_saboot",
       "story": "Alfred Wegener's continental drift: the continents fit like a puzzle, mocked, died in Greenland 1930, proven by sea-floor spreading; India hits Asia -> Himalaya (Germany 1912)"
+    },
+    {
+      "n": 9,
+      "slug": "choolhe_pe_rubber",
+      "story": "Charles Goodyear cooks rubber, mocked and jailed for debt; rubber and sulfur on a hot stove does not melt: vulcanisation (Woburn, Massachusetts 1839); tyres and chappals today"
     }
   ]
 }
