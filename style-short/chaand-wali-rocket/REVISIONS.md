@@ -178,3 +178,10 @@ Chandrayaan lands it for Indian viewers), facts 9, costumes 8.5.
   one was in English ("The Times regrets the error"). The paper's name is "AKHBAAR", not the real masthead, on purpose.
 - The rocket model in the snow is simplified (motor on top, pipes, tanks below, in a pipe frame), about 3 m tall.
 - Effects run a little above the reference rate (32.6 a minute against 17-31).
+
+## Published
+- videos/sk10_chaand_wali_rocket_yt.mp4 and _ig.mp4 on main (commit 7f8e787); Buffer, 11 Dec 2026 15:00 Copenhagen:
+  YouTube Short "Akhbaar hansa... 49 saal baad maafi maangi | Sachchi Kahaani" (Education), Instagram reel (shared to
+  feed), both captioned "Akhbaar us pe hansa… phir chaand ne jawab diya 🚀🌕" + 3 hashtags; cover frame at 5.4 s
+  (his close-up: "Ek din ye chaand tak jaayegi!"). Buffer's asset upload needs a connector permission; the videos
+  were attached by URL instead (as before).
