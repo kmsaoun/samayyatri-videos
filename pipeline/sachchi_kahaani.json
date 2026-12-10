@@ -1,5 +1,5 @@
 {
-  "next_number": 10,
+  "next_number": 11,
   "used": [
     {
       "n": 1,
@@ -45,6 +45,11 @@
       "n": 9,
       "slug": "choolhe_pe_rubber",
       "story": "Charles Goodyear cooks rubber, mocked and jailed for debt; rubber and sulfur on a hot stove does not melt: vulcanisation (Woburn, Massachusetts 1839); tyres and chappals today"
+    },
+    {
+      "n": 10,
+      "slug": "chaand_wali_rocket",
+      "story": "Robert Goddard's Moon rocket: a thin rocket in a snowy field (Auburn 1926), mocked by a newspaper editorial (1920), 1929 police calls and ban, moved to the desert, died 1945; the paper's correction the day after Apollo 11 launched (17 July 1969); balloon / gas thrown back / works in a vacuum; Chandrayaan today"
     }
   ]
 }
