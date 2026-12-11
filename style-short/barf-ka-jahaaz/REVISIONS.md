@@ -177,7 +177,8 @@ turn: the ice reaches Calcutta), facts 9, costumes 8.5 (three new hats: pagdi, s
 - The sea shot's sails read a little like glass panels against the sun.
 
 ## Published
-- videos/sk11_barf_ka_jahaaz_yt.mp4 and _ig.mp4 on main; Buffer, 12 Dec 2026 15:00 Copenhagen (11 Dec's 15:00 already
+- videos/sk11_barf_ka_jahaaz_yt.mp4 and _ig.mp4 on main (commit d9c09e7); Buffer, 12 Dec 2026 15:00 Copenhagen (11 Dec's 15:00 already
   had Chaand Wali Rocket): YouTube Short "Usne poora jahaaz barf se bhar diya... | Sachchi Kahaani" (Education),
   Instagram reel (shared to feed), both captioned "Sab us pe hanse… par uski barf ne jawab diya 🧊🚢" + 3 hashtags;
   cover frame at 4.4 s (his close-up: "Ye barf garam deshon mein bikegi!").
+  Buffer's asset upload needs a connector permission; the videos were attached by commit-pinned raw URL (as before). Posts 6b1bd66b94a7ff696d70c3a1 (YouTube), 6b1bd670baead1aa1bfd4aa8 (Instagram).
