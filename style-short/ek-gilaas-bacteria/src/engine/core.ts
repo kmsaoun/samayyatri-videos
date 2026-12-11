@@ -96,7 +96,7 @@ export class Core {
         uNear: { value: 0.05 },
         uFar: { value: 600 },
         uW: { value: 2.0 * o.scale },
-        uInk: { value: new THREE.Color('#1a1220') },
+        uInk: { value: new THREE.Color('#6e5540') },
         uInkFar: { value: 60 },
         uStrength: { value: 0.5 },
         uFocus: { value: 3 },
