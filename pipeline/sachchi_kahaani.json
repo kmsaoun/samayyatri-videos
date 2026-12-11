@@ -1,5 +1,5 @@
 {
-  "next_number": 11,
+  "next_number": 12,
   "used": [
     {
       "n": 1,
@@ -50,6 +50,11 @@
       "n": 10,
       "slug": "chaand_wali_rocket",
       "story": "Robert Goddard's Moon rocket: a thin rocket in a snowy field (Auburn 1926), mocked by a newspaper editorial (1920), 1929 police calls and ban, moved to the desert, died 1945; the paper's correction the day after Apollo 11 launched (17 July 1969); balloon / gas thrown back / works in a vacuum; Chandrayaan today"
+    },
+    {
+      "n": 11,
+      "slug": "barf_ka_jahaaz",
+      "story": "Frederic Tudor's ice ship: Boston ice sent to Martinique (1806), the Boston Gazette's 'slippery speculation' joke, the ice melts, debtors' prison 1812-13; sawdust and tight-packed blocks; the brig Tuscany reaches Calcutta in September 1833 with ~100 of 180 tons; sharbat in Calcutta"
     }
   ]
 }
