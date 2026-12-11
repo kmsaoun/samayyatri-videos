@@ -63,6 +63,41 @@
    "facts_note": "Kutol Products (Cincinnati) made a wallpaper cleaner for coal soot; sales fell as homes moved to gas/oil heat. Kay Zufall, a nursery-school teacher and sister-in-law of Joe McVicker, used it for crafts (~1954) and suggested selling it as a toy and the name Play-Doh. Sold to schools from 1955, stores from 1956. Simplified for the film: exact prices and dates in the price shot are illustrative.",
    "youtube_thumbnail_file": "videos/en02_yt_thumbnail.jpg",
    "youtube_thumbnail_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en02_yt_thumbnail.jpg"
+  },
+  {
+   "id": "en03",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en03_popsicle_yt.mp4",
+    "instagram_reels": "videos/en03_popsicle_ig.mp4",
+    "tiktok": "videos/en03_popsicle_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en03_popsicle_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en03_popsicle_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en03_popsicle_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en03_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en03_cover.jpg",
+   "length_seconds": 47,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "He Forgot His Drink Outside… and Invented Something Huge",
+   "description": "In 1905, an 11-year-old boy left a cup of soda on the porch with the stirring stick still in it. It froze overnight. Eighteen years later he started selling ice on a stick, and his kids gave it a better name.\n\nThe true story of Frank Epperson and the Popsicle.\n\n#shorts #history #truestory #popsicle #inventions",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#truestory",
+    "#popsicle",
+    "#inventions"
+   ],
+   "pinned_comment": "He sold the rights in 1925 and later said: \"I was flat and had to liquidate all my assets.\" Would you have sold? 🍭",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "Frank Epperson (b. 1894), Bay Area. By his own account, in 1905 at 11 he left soda-powder drink with a stirring stick out on a cold night; it froze. Early 1920s sold 'Epsicles' at Neptune Beach amusement park (Alameda); patent 1924; his kids called them Pop's 'Sicles; sold rights to Joe Lowe Co. in 1925 ('I was flat...'); ~2 billion Popsicles sold a year (NPR, 2015). Voiceover quote is lightly paraphrased ('flat broke'). House, kitchen and stand are illustrative."
   }
  ]
 }

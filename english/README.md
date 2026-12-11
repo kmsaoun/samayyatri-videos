@@ -12,3 +12,4 @@ should be posted to Samay Yatri or to the IShowSpeed clip channel).
 |---|---|---|
 | en01 | `videos/en01_ice_king.mp4` | He Shipped Ice to the Tropics… and Got Rich |
 | en02 | `videos/en02_play_doh_yt.mp4` (YouTube) / `videos/en02_play_doh_ig.mp4` (Instagram, TikTok) | This Toy Was Invented to Clean Walls |
+| en03 | `videos/en03_popsicle_yt.mp4` (YouTube) / `videos/en03_popsicle_ig.mp4` (Instagram, TikTok) | He Forgot His Drink Outside… and Invented Something Huge |
