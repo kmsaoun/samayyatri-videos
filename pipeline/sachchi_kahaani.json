@@ -61,5 +61,10 @@
       "slug": "barf_ki_chhadi",
       "story": "Frank Epperson's Popsicle: 11-year-old leaves soda drink with a stirring stick on the porch on a freezing night (1905, Bay Area), ice on a stick; 18 years later makes them for his kids, sells 'Epsicles' at Neptune Beach amusement park (Alameda, 1923); kids call them Pop's 'sicles; patent 1924, sells the rights to the Joe Lowe Co. in 1925 ('I was flat and had to liquidate all my assets... I haven't been the same since'); over 2 billion Popsicles sold a year. Hindi version of en03, voice by Khaled."
     }
-  ]
+  ],
+  "draft_next": {
+    "slug": "dabba_marod_do",
+    "file": "pipeline/drafts/sk13_dabba_marod_do.md",
+    "status": "script ready, needs Gemini voice (PC) then film; not yet used"
+  }
 }
