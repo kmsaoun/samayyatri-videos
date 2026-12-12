@@ -1,5 +1,5 @@
 {
-  "next_number": 12,
+  "next_number": 13,
   "used": [
     {
       "n": 1,
@@ -55,6 +55,11 @@
       "n": 11,
       "slug": "barf_ka_jahaaz",
       "story": "Frederic Tudor's ice ship: Boston ice sent to Martinique (1806), the Boston Gazette's 'slippery speculation' joke, the ice melts, debtors' prison 1812-13; sawdust and tight-packed blocks; the brig Tuscany reaches Calcutta in September 1833 with ~100 of 180 tons; sharbat in Calcutta"
+    },
+    {
+      "n": 12,
+      "slug": "barf_ki_chhadi",
+      "story": "Frank Epperson's Popsicle: 11-year-old leaves soda drink with a stirring stick on the porch on a freezing night (1905, Bay Area), ice on a stick; 18 years later makes them for his kids, sells 'Epsicles' at Neptune Beach amusement park (Alameda, 1923); kids call them Pop's 'sicles; patent 1924, sells the rights to the Joe Lowe Co. in 1925 ('I was flat and had to liquidate all my assets... I haven't been the same since'); over 2 billion Popsicles sold a year. Hindi version of en03, voice by Khaled."
     }
   ]
 }
