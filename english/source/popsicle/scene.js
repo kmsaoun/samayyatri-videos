@@ -331,7 +331,7 @@ S(midw(3, 0.5), cut(4), (t, k) => {
 S(cut(4), midw(4, 0.55), (t, k) => {
   mood('morning'); hideAll(); setState({iceAge: 1, frozen: 1}); popHome();
   const w = smooth(at(t, cut(4), cut(4) + 0.9));
-  place(boy, 1.15 - 1.35 * w, -1.05 + 0.6 * w);
+  place(boy, 1.15 - 1.2 * w, -1.05 + 0.6 * w);
   camera.position.set(0.35, 1.0, 1.75); camera.lookAt(0.15, 0.72, -0.6); L.face(boy);
   const shock = t > cut(4) + 1.0;
   L.act(boy, {face: shock ? 'shock' : 'tired', blink: t > cut(4) + 0.95 && t < cut(4) + 1.02, walk: w < 1 ? t * 9.5 : undefined, bob: w < 1 ? -Math.abs(Math.sin(t * 9.5)) * 16 : 0, lean: shock ? -5 : 0});
@@ -410,7 +410,7 @@ S(cut(10), midw(10, 0.4), (t, k) => {
 S(midw(10, 0.4), cut(11), (t, k) => {
   mood('beach'); hideAll(); setState({sign: 'eps'});
   place(man, BX + 0.55, -0.45);
-  camera.position.set(BX + 0.15, 1.45, 3.1); camera.lookAt(BX + 0.2, 1.85, -1.0); L.face(man);
+  camera.position.set(BX - 0.05, 1.45, 3.3); camera.lookAt(BX + 0.05, 1.9, -1.0); L.face(man);
   const p = smooth(at(t, midw(10, 0.45), midw(10, 0.65)));
   L.act(man, {face: 'smirk', reach: [BX + 0.75, 1.5 + 0.5 * p, -0.6], tilt: -5 * p});
 }, {start: 1.0, punches: [[midw(10, 0.4), 0.15], [midw(10, 0.75), 0.15]]}, () => [BX, 2.4, -1.35]);
