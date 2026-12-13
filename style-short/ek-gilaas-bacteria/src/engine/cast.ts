@@ -12,7 +12,9 @@ export type Face = 'neutral' | 'smug' | 'determined' | 'angry' | 'laugh' | 'shoc
   // Dec 2026 (Khaled: "different expressions, surprised, sad and many others"): a fuller set of feelings
   | 'happy' | 'sad' | 'cry' | 'scared' | 'surprised' | 'confused' | 'disgusted' | 'proud' | 'embarrassed' | 'relieved'
   | 'thinking' | 'excited' | 'suspicious' | 'furious' | 'tired';
-export type Hat = 'flatcap' | 'tophat' | 'cap' | 'beanie' | 'fur' | 'sailor' | 'bowler' | 'bonnet' | 'fedora' | 'visor' | 'hair' | 'bun' | 'pagdi' | 'straw' | 'wrap' | 'none';
+export type Hat = 'flatcap' | 'tophat' | 'cap' | 'beanie' | 'fur' | 'sailor' | 'bowler' | 'bonnet' | 'fedora' | 'visor' | 'hair' | 'bun' | 'pagdi' | 'straw' | 'wrap' | 'none'
+  // 13 Dec 2026 (Khaled: "new faces, new hairstyles, new dresses"): bare-head hairstyles, drawn in hatColor
+  | 'curly' | 'sidepart' | 'bald' | 'long' | 'gibson' | 'spiky' | 'braid';
 export type Arms = 'down' | 'hips' | 'point' | 'up' | 'lantern' | 'cross' | 'hammer' | 'blow' | 'belly' | 'flail' | 'coin' | 'shrug' | 'grope' | 'fan' | 'cough' | 'raise' | 'hang' | 'match' | 'knock' | 'scissors' | 'stir' | 'stretch' | 'paper' | 'phone' | 'torch';
 
 export interface CastSpec {
@@ -37,6 +39,28 @@ export interface CastSpec {
   /** round 131: pink cheek ovals, as on about half of the reference's cast (ref 1 0:06: the emperor and both guards; his wall
    *  soldier at 0:42 has none) */
   blush?: boolean;
+  /** 13 Dec 2026 (Khaled: more characters, new faces, hairstyles and dresses). Face details: */
+  glasses?: 'round' | 'square';
+  /** beard in the hair colour: full (round the jaw and chin), goatee, stubble, mutton (sideburns down the cheeks) */
+  beard?: 'full' | 'goatee' | 'stubble' | 'mutton';
+  /** a mustache shape (implies a mustache): handlebar (curled-up tips) or walrus (big, droopy) */
+  mustacheStyle?: 'handlebar' | 'walrus';
+  freckles?: boolean;
+  /** an older face: forehead lines and smile folds */
+  wrinkles?: boolean;
+  bindi?: string;
+  earrings?: string;
+  /** Clothes: a long skirt to the ankles (women of most eras) */
+  dress?: string;
+  /** a knee-length kurta / tunic below the vest (no centre split, side slits) */
+  kurta?: string;
+  tie?: string;
+  bowtie?: string;
+  suspenders?: string;
+  /** thin vertical stripes on the vest (a city suit, a banker, a striped shirt) */
+  pinstripes?: string;
+  /** a band from one shoulder to the other hip (an official's sash, a dupatta or saree pallu) */
+  sash?: string;
   seed?: number;
 }
 
@@ -485,12 +509,69 @@ export class Actor {
       c.stroke();
       if (s.fur) this.furBand(-bw - 22, T_BOT + 150, bw + 22, T_BOT + 150, s.fur, 18);
     }
+    if (s.kurta) {
+      // a tunic to the knee, flared a little, with a side slit each side
+      const kt = () => {
+        c.beginPath();
+        c.moveTo(-bw + 6, T_TOP + 150);
+        c.lineTo(bw - 6, T_TOP + 150);
+        c.lineTo(bw + 16, T_BOT + 128);
+        c.lineTo(bw - 6, T_BOT + 128);
+        c.lineTo(bw - 2, T_BOT + 70);
+        c.quadraticCurveTo(0, T_BOT + 150, -bw + 2, T_BOT + 70);
+        c.lineTo(-bw + 6, T_BOT + 128);
+        c.lineTo(-bw - 16, T_BOT + 128);
+        c.closePath();
+      };
+      this.fillCloth(s.kurta, kt, -bw - 18, T_TOP + 150, bw + 18, T_BOT + 140);
+      kt();
+      c.strokeStyle = INK;
+      c.lineWidth = 9;
+      c.stroke();
+    }
+    if (s.dress) {
+      // a long skirt from the waist to the ankles; only the shoes peep out
+      const dr = () => {
+        c.beginPath();
+        c.moveTo(-bw + 8, T_BOT - 70);
+        c.lineTo(bw - 8, T_BOT - 70);
+        c.quadraticCurveTo(bw + 40, T_BOT + 140, bw + 58, FEET - 34);
+        c.quadraticCurveTo(0, FEET - 14, -bw - 58, FEET - 34);
+        c.quadraticCurveTo(-bw - 40, T_BOT + 140, -bw + 8, T_BOT - 70);
+        c.closePath();
+      };
+      this.fillCloth(s.dress, dr, -bw - 60, T_BOT - 70, bw + 60, FEET - 14);
+      this.stitch(dr, 0, (T_BOT + FEET) / 2, 0.9, 0.93);
+      // two soft folds
+      c.strokeStyle = 'rgba(67,41,28,0.35)';
+      c.lineWidth = 5;
+      for (const x of [-40, 44]) {
+        c.beginPath();
+        c.moveTo(x * 0.6, T_BOT + 40);
+        c.quadraticCurveTo(x, T_BOT + 160, x * 1.3, FEET - 30);
+        c.stroke();
+      }
+      dr();
+      c.strokeStyle = INK;
+      c.lineWidth = 9;
+      c.stroke();
+    }
     this.fillCloth(s.body, torso, -bw - 10, T_TOP, bw + 10, T_BOT + 6);
     this.stitch(torso, 0, (T_TOP + T_BOT) / 2, 0.86, 0.91);
     // shirt collar and front
     c.save();
     torso();
     c.clip();
+    if (s.pinstripes) {
+      c.strokeStyle = s.pinstripes;
+      c.lineWidth = 3;
+      for (let x = -bw - 10; x < bw + 10; x += 22) {
+        c.beginPath();
+        c.moveTo(x, T_TOP);
+        c.lineTo(x * 1.06, T_BOT + 6);
+        c.stroke();
+      }
+    }
     c.fillStyle = s.shirt;
     c.beginPath();
     c.moveTo(-30, T_TOP - 4);
@@ -502,6 +583,37 @@ export class Actor {
     c.strokeStyle = INK;
     c.lineWidth = 6;
     c.stroke();
+    if (s.tie) {
+      // a necktie down the shirt front: a small knot and a long blade with a point
+      c.fillStyle = s.tie;
+      c.strokeStyle = INK;
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(-12, T_TOP + 2);
+      c.lineTo(12, T_TOP + 2);
+      c.lineTo(8, T_TOP + 22);
+      c.lineTo(-8, T_TOP + 22);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.moveTo(-8, T_TOP + 22);
+      c.lineTo(8, T_TOP + 22);
+      c.lineTo(15, T_TOP + 98);
+      c.lineTo(0, T_TOP + 116);
+      c.lineTo(-15, T_TOP + 98);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,0.3)';
+      c.lineWidth = 3;
+      for (let i = 0; i < 3; i++) {
+        c.beginPath();
+        c.moveTo(-10, T_TOP + 40 + i * 24);
+        c.lineTo(10, T_TOP + 30 + i * 24);
+        c.stroke();
+      }
+    }
     if (s.apron) {
       const ap = () => {
         c.beginPath();
@@ -515,6 +627,22 @@ export class Actor {
       c.save();
       this.stitch(ap, 0, (T_TOP + 120 + T_BOT) / 2, 0.84, 0.86);
       c.restore();
+    }
+    if (s.suspenders) {
+      // braces: two straps over the shoulders, a small brass clip at each end
+      for (const side of [-1, 1]) {
+        c.strokeStyle = INK;
+        c.lineWidth = 20;
+        c.beginPath();
+        c.moveTo(side * 52, T_TOP - 6);
+        c.lineTo(side * 62, T_BOT + 8);
+        c.stroke();
+        c.strokeStyle = s.suspenders;
+        c.lineWidth = 12;
+        c.stroke();
+        c.fillStyle = '#e8c35a';
+        c.fillRect(side * 57 - 9, T_TOP + 8, 18, 12);
+      }
     }
     // buttons, pockets, chain
     c.fillStyle = s.waistcoat ? '#e8c35a' : '#2a2026';
@@ -568,6 +696,40 @@ export class Actor {
         c.lineWidth = 12;
         c.stroke();
       }
+    }
+    if (s.sash) {
+      // a band from the left shoulder to the right hip
+      const sh = () => {
+        c.beginPath();
+        c.moveTo(-tw + 4, T_TOP + 2);
+        c.lineTo(-tw + 50, T_TOP - 4);
+        c.lineTo(bw + 4, T_BOT - 46);
+        c.lineTo(bw - 22, T_BOT - 6);
+        c.closePath();
+      };
+      this.fillCloth(s.sash, sh, -tw, T_TOP - 4, bw + 4, T_BOT - 6);
+      sh();
+      c.strokeStyle = INK;
+      c.lineWidth = 8;
+      c.stroke();
+    }
+    if (s.bowtie) {
+      c.fillStyle = s.bowtie;
+      c.strokeStyle = INK;
+      c.lineWidth = 5;
+      for (const side of [-1, 1]) {
+        c.beginPath();
+        c.moveTo(0, T_TOP + 6);
+        c.lineTo(side * 38, T_TOP - 12);
+        c.quadraticCurveTo(side * 46, T_TOP + 6, side * 38, T_TOP + 24);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+      c.beginPath();
+      c.ellipse(0, T_TOP + 6, 10, 12, 0, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
     }
     if (front) {
       drawArm(-1);
@@ -659,7 +821,9 @@ export class Actor {
     // the reference's heads carry a heavy ink line (about 5% of the head's width; strip_lipsync_0012)
     c.lineWidth = 16;
     c.stroke();
+    this.details(turn, 'under');
     this.face(p, turn, 0); // ink lines stay ink: the soot is smudges now, the face stays light
+    this.details(turn, 'over');
     this.hat(turn, soot);
     c.restore();
     if (late) drawArm(1);
@@ -1317,7 +1481,52 @@ export class Actor {
     }
     if (p.talk) this.viseme(p.talk, tx, soot);
     this.extras(p, tx);
-    if (this.spec.mustache) {
+    const ms = this.spec.mustacheStyle;
+    if (ms === 'walrus') {
+      // big droopy walrus mustache, in the hair colour, over the top of the mouth
+      c.fillStyle = soot > 0.5 ? '#111' : this.spec.hair;
+      c.strokeStyle = INK;
+      c.lineWidth = 6;
+      c.beginPath();
+      c.moveTo(tx - 72, 46);
+      c.quadraticCurveTo(tx, 6, tx + 72, 46);
+      c.quadraticCurveTo(tx + 78, 86, tx + 52, 88);
+      c.quadraticCurveTo(tx + 30, 66, tx, 62);
+      c.quadraticCurveTo(tx - 30, 66, tx - 52, 88);
+      c.quadraticCurveTo(tx - 78, 86, tx - 72, 46);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.strokeStyle = 'rgba(255,255,255,0.25)';
+      c.lineWidth = 3;
+      for (const x of [-40, -16, 16, 40]) {
+        c.beginPath();
+        c.moveTo(tx + x, 36);
+        c.lineTo(tx + x * 1.15, 64);
+        c.stroke();
+      }
+    } else if (ms === 'handlebar') {
+      // a thin waxed mustache with the tips curled up
+      c.fillStyle = soot > 0.5 ? '#111' : this.spec.hair;
+      c.strokeStyle = INK;
+      c.lineWidth = 5;
+      c.beginPath();
+      c.moveTo(tx, 42);
+      c.bezierCurveTo(tx - 24, 32, tx - 50, 48, tx - 70, 36);
+      c.bezierCurveTo(tx - 52, 58, tx - 22, 56, tx, 50);
+      c.bezierCurveTo(tx + 22, 56, tx + 52, 58, tx + 70, 36);
+      c.bezierCurveTo(tx + 50, 48, tx + 24, 32, tx, 42);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.lineWidth = 8;
+      c.strokeStyle = soot > 0.5 ? '#111' : this.spec.hair;
+      for (const side of [-1, 1]) {
+        c.beginPath();
+        c.arc(tx + side * 80, 26, 12, side > 0 ? Math.PI * 0.9 : Math.PI * 0.1, side > 0 ? Math.PI * 2.4 : -Math.PI * 1.4, side < 0);
+        c.stroke();
+      }
+    } else if (this.spec.mustache) {
       c.fillStyle = soot > 0.5 ? '#111' : '#3b2a22';
       c.strokeStyle = INK;
       c.lineWidth = 5;
@@ -1330,6 +1539,173 @@ export class Actor {
       c.closePath();
       c.fill();
       c.stroke();
+    }
+  }
+
+  /** face details (13 Dec 2026). 'under' is drawn before the face's eyes and mouth (beard, lines, freckles, bindi),
+   *  'over' after them (glasses, earrings). Head-local coordinates, like face(). */
+  private details(turn: number, layer: 'under' | 'over') {
+    const c = this.ctx;
+    const s = this.spec;
+    const tx = turn * 48;
+    if (layer === 'under') {
+      if (s.wrinkles) {
+        c.strokeStyle = 'rgba(110,85,64,0.55)';
+        c.lineWidth = 4;
+        for (const [y, w] of [[-74, 46], [-62, 36]]) {
+          c.beginPath();
+          c.moveTo(tx - w, y + 3);
+          c.quadraticCurveTo(tx, y - 5, tx + w, y + 3);
+          c.stroke();
+        }
+        for (const side of [-1, 1]) {
+          c.beginPath();
+          c.moveTo(tx + side * 50, 34);
+          c.quadraticCurveTo(tx + side * 64, 60, tx + side * 52, 84);
+          c.stroke();
+          // crow's feet
+          for (const a of [-0.35, 0, 0.35]) {
+            c.beginPath();
+            c.moveTo(tx + side * 66, 6 + a * 20);
+            c.lineTo(tx + side * 80, 6 + a * 34);
+            c.stroke();
+          }
+        }
+      }
+      if (s.freckles) {
+        c.fillStyle = 'rgba(176,110,70,0.75)';
+        for (const side of [-1, 1])
+          for (const [dx, dy] of [[-14, -6], [0, 4], [14, -4], [-6, 14], [10, 14]]) {
+            c.beginPath();
+            c.arc(tx + side * 72 + dx, 40 + dy, 3.4, 0, Math.PI * 2);
+            c.fill();
+          }
+      }
+      if (s.bindi) {
+        c.fillStyle = s.bindi;
+        c.beginPath();
+        c.arc(tx, -50, 8, 0, Math.PI * 2);
+        c.fill();
+      }
+      const bc = s.hair;
+      const otx = tx * 0.5;
+      if (s.beard === 'full') {
+        c.save();
+        const bd = () => {
+          c.beginPath();
+          c.moveTo(otx - HEAD_R + 6, -20);
+          c.quadraticCurveTo(otx - HEAD_R + 4, 130, otx, 182);
+          c.quadraticCurveTo(otx + HEAD_R - 4, 130, otx + HEAD_R - 6, -20);
+          c.lineTo(otx + HEAD_R - 34, -14);
+          c.quadraticCurveTo(tx + 96, 100, tx, 104);
+          c.quadraticCurveTo(tx - 96, 100, otx - HEAD_R + 34, -14);
+          c.closePath();
+        };
+        bd();
+        c.fillStyle = bc;
+        c.fill();
+        bd();
+        c.clip();
+        const g = c.createLinearGradient(0, -20, 0, 182);
+        g.addColorStop(0, 'rgba(255,255,255,0.12)');
+        g.addColorStop(1, 'rgba(0,0,0,0.25)');
+        c.fillStyle = g;
+        c.fillRect(-HEAD_R, -20, HEAD_R * 2, 210);
+        c.restore();
+        bd();
+        c.strokeStyle = INK;
+        c.lineWidth = 9;
+        c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,0.22)';
+        c.lineWidth = 3;
+        for (const x of [-70, -30, 10, 50]) {
+          c.beginPath();
+          c.moveTo(otx + x, 120);
+          c.quadraticCurveTo(otx + x + 6, 140, otx + x * 0.8, 160);
+          c.stroke();
+        }
+      } else if (s.beard === 'goatee') {
+        c.fillStyle = bc;
+        c.strokeStyle = INK;
+        c.lineWidth = 6;
+        c.beginPath();
+        c.moveTo(tx - 26, 94);
+        c.quadraticCurveTo(tx, 86, tx + 26, 94);
+        c.quadraticCurveTo(tx + 22, 136, tx, 156);
+        c.quadraticCurveTo(tx - 22, 136, tx - 26, 94);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      } else if (s.beard === 'mutton') {
+        c.fillStyle = bc;
+        c.strokeStyle = INK;
+        c.lineWidth = 6;
+        for (const side of [-1, 1]) {
+          c.beginPath();
+          c.moveTo(otx + side * (HEAD_R - 4), -46);
+          c.quadraticCurveTo(otx + side * (HEAD_R - 2), 70, otx + side * (HEAD_R - 46), 104);
+          c.quadraticCurveTo(tx + side * 70, 70, otx + side * (HEAD_R - 28), -40);
+          c.closePath();
+          c.fill();
+          c.stroke();
+        }
+      } else if (s.beard === 'stubble') {
+        const r = rng(s.seed ?? 7);
+        c.fillStyle = 'rgba(70,52,44,0.32)';
+        for (let i = 0; i < 260; i++) {
+          const x = otx + (r() * 2 - 1) * (HEAD_R - 18);
+          const y = 40 + r() * 105;
+          if (x * x + y * y > (HEAD_R - 12) ** 2) continue;
+          if (Math.abs(x - tx) < 34 && y < 92) continue; // keep the mouth clear
+          c.beginPath();
+          c.arc(x, y, 1.7, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+    } else {
+      if (s.glasses) {
+        c.strokeStyle = INK;
+        c.lineWidth = 6;
+        for (const side of [-1, 1]) {
+          const x = tx + side * 40;
+          c.beginPath();
+          if (s.glasses === 'round') c.arc(x, 8, 30, 0, Math.PI * 2);
+          else c.roundRect(x - 32, -14, 64, 46, 9);
+          c.fillStyle = 'rgba(200,228,255,0.28)';
+          c.fill();
+          c.stroke();
+          // a glint
+          c.strokeStyle = 'rgba(255,255,255,0.85)';
+          c.lineWidth = 4;
+          c.beginPath();
+          c.moveTo(x + 8, -8);
+          c.lineTo(x + 18, 2);
+          c.stroke();
+          c.strokeStyle = INK;
+          c.lineWidth = 6;
+          // the arm to the ear
+          c.beginPath();
+          c.moveTo(x + side * 31, 4);
+          c.lineTo(side * (HEAD_R - 6), -6);
+          c.stroke();
+        }
+        c.beginPath();
+        c.moveTo(tx - 10, 2);
+        c.quadraticCurveTo(tx, -6, tx + 10, 2);
+        c.stroke();
+      }
+      if (s.earrings) {
+        for (const side of [-1, 1]) {
+          const x = side * (HEAD_R - 2);
+          c.fillStyle = s.earrings;
+          c.strokeStyle = INK;
+          c.lineWidth = 4;
+          c.beginPath();
+          c.arc(x, 74, 11, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+        }
+      }
     }
   }
 
@@ -1589,6 +1965,210 @@ export class Actor {
           c.closePath();
         };
         tone(s.hatColor, -HEAD_R - 6, -HEAD_R - 6, HEAD_R + 6, -10, cap, 0.35);
+        break;
+      }
+      case 'curly': {
+        // a cloud of curls over the crown
+        const cap = () => {
+          c.beginPath();
+          c.arc(0, 0, HEAD_R + 6, Math.PI * 1.02, Math.PI * 1.98);
+          c.quadraticCurveTo(HEAD_R - 30, -80, 0, -HEAD_R + 60);
+          c.quadraticCurveTo(-HEAD_R + 30, -80, -HEAD_R - 6, -10);
+          c.closePath();
+        };
+        tone(s.hatColor, -HEAD_R - 6, -HEAD_R - 6, HEAD_R + 6, -10, cap, 0.3);
+        const curls = () => {
+          c.beginPath();
+          for (let i = 0; i <= 8; i++) {
+            const a = Math.PI * (1.04 + i * 0.115);
+            const x = Math.cos(a) * (HEAD_R + 4);
+            const y = Math.sin(a) * (HEAD_R + 4) + (i === 0 || i === 8 ? 20 : 0);
+            c.moveTo(x + 40, y);
+            c.arc(x, y, 40, 0, Math.PI * 2);
+          }
+          for (const x of [-70, -20, 30, 80]) {
+            c.moveTo(x + 34, -HEAD_R + 54);
+            c.arc(x, -HEAD_R + 54, 34, 0, Math.PI * 2);
+          }
+        };
+        // one outline round the whole cloud: a wide ink stroke first, the fill over it hides the inner circles
+        curls();
+        c.strokeStyle = INK;
+        c.lineWidth = 24;
+        c.stroke();
+        curls();
+        c.fillStyle = s.hatColor;
+        c.fill();
+        c.save();
+        curls();
+        c.clip();
+        const cg = c.createLinearGradient(0, -HEAD_R - 46, 0, 0);
+        cg.addColorStop(0, 'rgba(255,255,255,0.22)');
+        cg.addColorStop(1, 'rgba(40,30,50,0.3)');
+        c.fillStyle = cg;
+        c.fillRect(-HEAD_R - 50, -HEAD_R - 50, HEAD_R * 2 + 100, HEAD_R + 60);
+        c.restore();
+        // little curl marks
+        c.strokeStyle = 'rgba(255,255,255,0.35)';
+        c.lineWidth = 4;
+        for (const [x, y] of [[-90, -110], [-30, -150], [40, -146], [100, -100], [-10, -96], [60, -92]]) {
+          c.beginPath();
+          c.arc(x, y, 12, Math.PI * 0.2, Math.PI * 1.4);
+          c.stroke();
+        }
+        break;
+      }
+      case 'sidepart': {
+        // neat combed hair: a side parting and a swoop over the forehead
+        const pt = -50 + turn * 30;
+        const cap = () => {
+          c.beginPath();
+          c.arc(0, 0, HEAD_R + 8, Math.PI * 1.0, Math.PI * 2.0);
+          c.lineTo(HEAD_R + 8, -16);
+          c.quadraticCurveTo(HEAD_R - 20, -70, pt + 60, -HEAD_R + 74);
+          c.quadraticCurveTo(pt - 10, -HEAD_R + 50, pt - 20, -HEAD_R + 44);
+          c.quadraticCurveTo(-HEAD_R + 20, -70, -HEAD_R - 8, -10);
+          c.closePath();
+        };
+        tone(s.hatColor, -HEAD_R - 8, -HEAD_R - 8, HEAD_R + 8, -10, cap, 0.5);
+        c.strokeStyle = 'rgba(255,255,255,0.5)';
+        c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(pt, -HEAD_R - 4);
+        c.quadraticCurveTo(pt - 6, -HEAD_R + 20, pt - 16, -HEAD_R + 42);
+        c.stroke();
+        c.strokeStyle = 'rgba(67,41,28,0.45)';
+        c.lineWidth = 4;
+        for (let i = 0; i < 3; i++) {
+          c.beginPath();
+          c.moveTo(pt + 14 + i * 26, -HEAD_R + 4 + i * 4);
+          c.quadraticCurveTo(pt + 70 + i * 22, -HEAD_R + 30, HEAD_R - 30 + i * 8, -60 + i * 10);
+          c.stroke();
+        }
+        break;
+      }
+      case 'bald': {
+        // a shiny bald top, hair left only round the sides (an older man)
+        c.fillStyle = 'rgba(255,255,255,0.9)';
+        c.beginPath();
+        c.ellipse(-36 + turn * 30, -108, 34, 14, -0.3, 0, Math.PI * 2);
+        c.fill();
+        for (const side of [-1, 1]) {
+          const fringe = () => {
+            c.beginPath();
+            c.moveTo(side * (HEAD_R + 10), -76);
+            c.quadraticCurveTo(side * (HEAD_R - 44), -64, side * (HEAD_R - 40), -4);
+            c.quadraticCurveTo(side * (HEAD_R - 26), 40, side * (HEAD_R + 6), 44);
+            c.quadraticCurveTo(side * (HEAD_R + 22), -20, side * (HEAD_R + 10), -76);
+            c.closePath();
+          };
+          tone(s.hatColor, side > 0 ? HEAD_R - 46 : -HEAD_R - 22, -80, side > 0 ? HEAD_R + 22 : -HEAD_R + 46, 44, fringe, 0.3);
+        }
+        break;
+      }
+      case 'long':
+      case 'braid':
+      case 'gibson': {
+        // a centre parting; 'long' lets it fall past the shoulders, 'braid' adds one plait over the shoulder,
+        // 'gibson' piles it up in a big soft pouf with a knot on top (1890s-1910s)
+        if (s.hat === 'gibson') {
+          const knot = () => {
+            c.beginPath();
+            c.arc(0, -HEAD_R - 58, 44, 0, Math.PI * 2);
+          };
+          tone(s.hatColor, -44, -HEAD_R - 102, 44, -HEAD_R - 14, knot, 0.35);
+          const pouf = () => {
+            c.beginPath();
+            c.moveTo(-HEAD_R - 12, -10);
+            c.bezierCurveTo(-HEAD_R - 50, -200, HEAD_R + 50, -200, HEAD_R + 12, -10);
+            c.quadraticCurveTo(HEAD_R - 30, -70, 0, -HEAD_R + 64);
+            c.quadraticCurveTo(-HEAD_R + 30, -70, -HEAD_R - 12, -10);
+            c.closePath();
+          };
+          tone(s.hatColor, -HEAD_R - 40, -HEAD_R - 40, HEAD_R + 40, -10, pouf, 0.35);
+          c.strokeStyle = 'rgba(67,41,28,0.4)';
+          c.lineWidth = 4;
+          for (const side of [-1, 1]) {
+            c.beginPath();
+            c.moveTo(side * 10, -HEAD_R + 30);
+            c.quadraticCurveTo(side * 90, -HEAD_R - 10, side * (HEAD_R + 10), -40);
+            c.stroke();
+          }
+          break;
+        }
+        if (s.hat === 'long') {
+          for (const side of [-1, 1]) {
+            const lock = () => {
+              c.beginPath();
+              c.moveTo(side * (HEAD_R - 60), -HEAD_R + 34);
+              c.quadraticCurveTo(side * (HEAD_R + 34), -60, side * (HEAD_R + 24), 150);
+              c.quadraticCurveTo(side * (HEAD_R + 22), 236, side * (HEAD_R - 26), 252);
+              c.quadraticCurveTo(side * (HEAD_R - 6), 120, side * (HEAD_R - 30), 10);
+              c.closePath();
+            };
+            tone(s.hatColor, side > 0 ? HEAD_R - 60 : -HEAD_R - 34, -HEAD_R, side > 0 ? HEAD_R + 34 : -HEAD_R + 60, 252, lock, 0.3);
+          }
+        }
+        const cap = () => {
+          c.beginPath();
+          c.arc(0, 0, HEAD_R + 6, Math.PI * 1.02, Math.PI * 1.98);
+          c.quadraticCurveTo(HEAD_R - 30, -80, 0, -HEAD_R + 52);
+          c.quadraticCurveTo(-HEAD_R + 30, -80, -HEAD_R - 6, -10);
+          c.closePath();
+        };
+        tone(s.hatColor, -HEAD_R - 6, -HEAD_R - 6, HEAD_R + 6, -10, cap, 0.35);
+        c.strokeStyle = 'rgba(255,255,255,0.45)';
+        c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(turn * 20, -HEAD_R - 4);
+        c.lineTo(turn * 20, -HEAD_R + 48);
+        c.stroke();
+        if (s.hat === 'braid') {
+          const side = turn >= 0 ? 1 : -1;
+          for (let i = 0; i < 7; i++) {
+            const x = side * (HEAD_R - 26 + i * 3);
+            const y = 30 + i * 36;
+            const seg = () => {
+              c.beginPath();
+              c.ellipse(x, y, 26 - i * 1.2, 24, side * 0.3 * (i % 2 ? 1 : -1), 0, Math.PI * 2);
+            };
+            tone(s.hatColor, x - 26, y - 24, x + 26, y + 24, seg, 0.3);
+          }
+          // a ribbon at the end
+          const ry = 30 + 7 * 36 - 8;
+          const rx = side * (HEAD_R - 26 + 21);
+          c.fillStyle = s.hatStripes ?? '#d0504e';
+          c.strokeStyle = INK;
+          c.lineWidth = 5;
+          for (const k of [-1, 1]) {
+            c.beginPath();
+            c.moveTo(rx, ry);
+            c.lineTo(rx + k * 26, ry - 14);
+            c.lineTo(rx + k * 26, ry + 14);
+            c.closePath();
+            c.fill();
+            c.stroke();
+          }
+        }
+        break;
+      }
+      case 'spiky': {
+        // messy spiky hair (a young lad)
+        const sp = () => {
+          c.beginPath();
+          c.moveTo(-HEAD_R - 6, -6);
+          const n = 9;
+          for (let i = 0; i <= n * 2; i++) {
+            const a = Math.PI * (1.0 + i / (n * 2));
+            const r = i % 2 ? HEAD_R + 50 + (i % 4 === 1 ? 10 : 0) : HEAD_R + 2;
+            c.lineTo(Math.cos(a + (i % 2 ? turn * 0.05 : 0)) * r, Math.sin(a) * r);
+          }
+          c.lineTo(HEAD_R + 6, -6);
+          c.quadraticCurveTo(HEAD_R - 30, -80, 0, -HEAD_R + 60);
+          c.quadraticCurveTo(-HEAD_R + 30, -80, -HEAD_R - 6, -6);
+          c.closePath();
+        };
+        tone(s.hatColor, -HEAD_R - 56, -HEAD_R - 56, HEAD_R + 56, -6, sp, 0.35);
         break;
       }
       case 'pagdi': {

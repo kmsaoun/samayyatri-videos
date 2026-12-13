@@ -18,3 +18,22 @@ This base kit (copied for every new Sachchi Kahaani / English story film) now ha
 
 How to use: pick the face that matches each line's feeling, change it on the key word behind a blink, and use the
 extras for strong moments (sweat when caught, tears at a loss, flush when mocked, vein when furious).
+
+# More characters (13 Dec 2026)
+
+Khaled asked for more characters: new faces, new hairstyles, new dresses. All new parts are in `src/engine/cast.ts`
+(CastSpec), drawn with the same brown INK lines. Contact sheet: `docs/cast_new.png`.
+
+- **7 new hairstyles** (`hat`, coloured by `hatColor`): `curly`, `sidepart` (neat combed, a parting), `bald` (shiny top,
+  grey sides: older men), `long` (centre parting, falls past the shoulders), `gibson` (1890s-1910s piled-up pouf with a
+  top knot), `braid` (one plait over the shoulder, ribbon colour = `hatStripes`), `spiky` (a young lad).
+- **Face details**: `glasses: 'round' | 'square'`; `beard: 'full' | 'goatee' | 'stubble' | 'mutton'` (in the `hair`
+  colour); `mustacheStyle: 'handlebar' | 'walrus'`; `wrinkles` (forehead lines, smile folds, crow's feet: older
+  people); `freckles`; `bindi` (colour); `earrings` (colour).
+- **Clothes**: `dress` (long skirt to the ankles), `kurta` (knee-length tunic with side slits), `tie`, `bowtie`,
+  `suspenders`, `pinstripes` (on the vest), `sash` (shoulder to hip: an official's sash, a dupatta or saree pallu).
+
+Casting rule: every film has at least 5 people who look different at a glance (silhouette first: hair shape, height,
+belly, skirt or coat), including at least one woman and one older person where the story allows. Mix the new parts
+with the older hats and coats; don't give two people the same hair + body colour.
+Note: the walrus mustache covers the top of the mouth, so lip sync shows less on that character.
