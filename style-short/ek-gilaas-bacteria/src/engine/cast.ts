@@ -14,7 +14,11 @@ export type Face = 'neutral' | 'smug' | 'determined' | 'angry' | 'laugh' | 'shoc
   | 'thinking' | 'excited' | 'suspicious' | 'furious' | 'tired';
 export type Hat = 'flatcap' | 'tophat' | 'cap' | 'beanie' | 'fur' | 'sailor' | 'bowler' | 'bonnet' | 'fedora' | 'visor' | 'hair' | 'bun' | 'pagdi' | 'straw' | 'wrap' | 'none'
   // 13 Dec 2026 (Khaled: "new faces, new hairstyles, new dresses"): bare-head hairstyles, drawn in hatColor
-  | 'curly' | 'sidepart' | 'bald' | 'long' | 'gibson' | 'spiky' | 'braid';
+  | 'curly' | 'sidepart' | 'bald' | 'long' | 'gibson' | 'spiky' | 'braid'
+  // a peaked uniform cap (police, pilot, guard, conductor): crown in hatColor, a band in hatStripes, a black peak
+  | 'peaked'
+  // short hair with an onion-shaped tuft standing up on top
+  | 'topknot';
 export type Arms = 'down' | 'hips' | 'point' | 'up' | 'lantern' | 'cross' | 'hammer' | 'blow' | 'belly' | 'flail' | 'coin' | 'shrug' | 'grope' | 'fan' | 'cough' | 'raise' | 'hang' | 'match' | 'knock' | 'scissors' | 'stir' | 'stretch' | 'paper' | 'phone' | 'torch';
 
 export interface CastSpec {
@@ -61,6 +65,29 @@ export interface CastSpec {
   pinstripes?: string;
   /** a band from one shoulder to the other hip (an official's sash, a dupatta or saree pallu) */
   sash?: string;
+  /** Realistic clothes (13 Dec 2026, Khaled: "make more realistic ones"): cloth sleeves with cuffs and real hands */
+  sleeves?: string;
+  /** trousers: cloth legs with a crease, over the shoes */
+  trousers?: string;
+  /** a suit jacket over the vest: lapels, an open front showing the vest (body colour), shirt collar, a short skirt */
+  jacket?: string;
+  /** shoes: leather shoes with a sole and a shine (colour) */
+  shoes?: string;
+  /** Realistic face (13 Dec 2026): 'real' adds ears, a nose, eye whites with coloured irises and a light-catch, and
+   *  lips; the 25 expressions work the same. skin: the skin colour (default the classic white) */
+  faceStyle?: 'real' | 'cute';
+  /** Ricks-Clips-style body (13 Dec 2026, from Khaled's screenshots): a soft bean / egg body in one strong colour,
+   *  tucked under the head, the costume drawn on it (collar, buttons, belt, badge, name tag, hi-vis), stick limbs */
+  bean?: boolean;
+  belt?: string;
+  /** a hi-vis vest over the body: this colour with two silver reflective bands */
+  hivis?: string;
+  /** a star badge on the chest, in this colour */
+  badge?: string;
+  nametag?: boolean;
+  skin?: string;
+  /** iris colour for faceStyle 'real' (default dark brown) */
+  eyeColor?: string;
   seed?: number;
 }
 
@@ -103,7 +130,10 @@ export interface Pose {
 
 // brown, not black (Khaled, 11 Dec 2026: "smooth, like a nice pen")
 // #6e5540 is drawn here; after the film's light and grade it lands on screen as about #41271b, the target dark brown
-const INK = '#6e5540';
+const INK_BROWN = '#6e5540';
+/** bean (Ricks-Clips-style) cast: a very dark brown, close to their near-black line but still brown (Khaled's 11 Dec rule) */
+const INK_BEAN = '#33221f';
+let INK = INK_BROWN; // set per actor at the start of draw()
 const SKIN = '#fbf9f4';
 const W = 512;
 const H = 1024;
@@ -261,6 +291,24 @@ export class Actor {
     path();
     c.fillStyle = color;
     c.fill();
+    if (this.spec.bean) {
+      // Ricks-style: flat clean colour, one soft shadow on the far side, no weave
+      c.save();
+      path();
+      c.clip();
+      const g = c.createLinearGradient(x0, 0, x1, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0.10)');
+      g.addColorStop(0.55, 'rgba(0,0,0,0)');
+      g.addColorStop(1, 'rgba(30,15,40,0.28)');
+      c.fillStyle = g;
+      c.fillRect(x0, y0, x1 - x0, y1 - y0);
+      c.restore();
+      path();
+      c.strokeStyle = INK;
+      c.lineWidth = 12;
+      c.stroke();
+      return;
+    }
     c.save();
     path();
     c.clip();
@@ -292,6 +340,7 @@ export class Actor {
     this.last = key;
     const c = this.ctx;
     const s = this.spec;
+    INK = s.bean ? INK_BEAN : INK_BROWN;
     c.setTransform(RES, 0, 0, RES, 0, 0);
     c.clearRect(0, 0, W, H);
     c.save();
@@ -320,12 +369,62 @@ export class Actor {
         fy -= Math.max(0, -Math.cos((wk + (side > 0 ? 0.5 : 0)) * Math.PI * 2)) * 30;
         kx += a * 30 + 10;
       }
-      c.strokeStyle = INK;
-      c.lineWidth = 18;
-      c.beginPath();
-      c.moveTo(side * legX * 0.8, T_BOT - 10);
-      c.quadraticCurveTo(kx, ky, fx, fy);
-      c.stroke();
+      if (s.trousers) {
+        // a cloth trouser leg: a wide ink outline, the cloth inside, a crease, a turn-up at the hem
+        const leg = () => {
+          c.beginPath();
+          c.moveTo(side * legX * 0.7, T_BOT - 30);
+          c.quadraticCurveTo(kx, ky, fx, fy - 18);
+        };
+        leg();
+        c.strokeStyle = INK;
+        c.lineWidth = 58;
+        c.stroke();
+        leg();
+        c.strokeStyle = s.trousers;
+        c.lineWidth = 46;
+        c.stroke();
+        c.save();
+        leg();
+        c.strokeStyle = 'rgba(30,20,40,0.18)';
+        c.lineWidth = 20;
+        c.translate(side * 9, 0);
+        c.stroke();
+        c.restore();
+        c.strokeStyle = 'rgba(67,41,28,0.45)';
+        c.lineWidth = 3;
+        leg();
+        c.stroke();
+      } else {
+        c.strokeStyle = INK;
+        c.lineWidth = 18;
+        c.beginPath();
+        c.moveTo(side * legX * 0.8, T_BOT - 10);
+        c.quadraticCurveTo(kx, ky, fx, fy);
+        c.stroke();
+      }
+      if (s.shoes) {
+        // a leather shoe: a rounded toe, a dark sole, a shine
+        c.fillStyle = s.shoes;
+        c.strokeStyle = INK;
+        c.lineWidth = 6;
+        c.beginPath();
+        c.moveTo(fx - side * 24, fy - 16);
+        c.quadraticCurveTo(fx + side * 30, fy - 24, fx + side * 52, fy + 2);
+        c.quadraticCurveTo(fx + side * 54, fy + 16, fx + side * 36, fy + 16);
+        c.lineTo(fx - side * 26, fy + 16);
+        c.quadraticCurveTo(fx - side * 32, fy, fx - side * 24, fy - 16);
+        c.closePath();
+        c.fill();
+        c.stroke();
+        c.fillStyle = INK;
+        c.fillRect(Math.min(fx - side * 26, fx + side * 40), fy + 12, 66, 8);
+        c.fillStyle = 'rgba(255,255,255,0.35)';
+        c.beginPath();
+        c.ellipse(fx + side * 26, fy - 8, 12, 4, side * 0.3, 0, Math.PI * 2);
+        c.fill();
+        continue;
+      }
       c.fillStyle = INK;
       c.beginPath();
       c.ellipse(fx + side * 16, fy + 4, 36, 16, side * 0.08, 0, Math.PI * 2);
@@ -429,6 +528,8 @@ export class Actor {
         case 'cough':
           return side > 0 ? [(p.turn ?? 0) * 48 + 18, HEAD_Y + 66, 150, T_TOP + 70] : [-112, T_BOT - 36, -122, T_TOP + 120];
         default:
+          // Ricks-style bean: the arms hang just outside the wide body, a slight bend at the elbow
+          if (s.bean) return [side * (150 + belly * 44), T_BOT - 10, side * (156 + belly * 44), T_TOP + 110];
           return [side * 112, T_BOT - 36, side * 122, T_TOP + 120];
       }
     };
@@ -444,16 +545,63 @@ export class Actor {
         ey = ey0 + (ey - ey0) * e;
       }
       const sx = side * 82;
-      c.strokeStyle = INK;
-      c.lineWidth = 18;
-      c.beginPath();
-      c.moveTo(sx, shY);
-      c.quadraticCurveTo(ex, ey, hx, hy);
-      c.stroke();
-      c.fillStyle = INK;
-      c.beginPath();
-      c.arc(hx, hy, 17, 0, Math.PI * 2);
-      c.fill();
+      if (s.sleeves) {
+        // a cloth sleeve: wide ink outline, the cloth, a fold shadow, a white cuff and a real (skin) hand
+        const arm = () => {
+          c.beginPath();
+          c.moveTo(sx, shY);
+          c.quadraticCurveTo(ex, ey, hx, hy);
+        };
+        arm();
+        c.strokeStyle = INK;
+        c.lineWidth = 48;
+        c.stroke();
+        arm();
+        c.strokeStyle = s.sleeves;
+        c.lineWidth = 36;
+        c.stroke();
+        c.save();
+        arm();
+        c.strokeStyle = 'rgba(30,20,40,0.16)';
+        c.lineWidth = 14;
+        c.translate(side * 7, 6);
+        c.stroke();
+        c.restore();
+        // cuff and hand, a little past the sleeve's end along the arm
+        const dx = hx - ex, dy = hy - ey;
+        // the hand sits a little past the cuff, but never past the canvas edge (a pointing arm reaches x 235 of 256)
+        const dl = (Math.hypot(dx, dy) || 1) * (Math.abs(hx) > 200 ? 3 : 1);
+        const cx = hx - (dx / dl) * 8, cy = hy - (dy / dl) * 8;
+        c.strokeStyle = INK;
+        c.lineWidth = 6;
+        c.fillStyle = s.shirt;
+        c.save();
+        c.translate(cx, cy);
+        c.rotate(Math.atan2(dy, dx));
+        c.beginPath();
+        c.roundRect(-8, -21, 16, 42, 5);
+        c.fill();
+        c.stroke();
+        c.restore();
+        c.fillStyle = s.skin ?? SKIN;
+        c.beginPath();
+        c.arc(hx + (dx / dl) * 14, hy + (dy / dl) * 14, 19, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        hx += (dx / dl) * 14;
+        hy += (dy / dl) * 14;
+      } else {
+        c.strokeStyle = INK;
+        c.lineWidth = 18;
+        c.beginPath();
+        c.moveTo(sx, shY);
+        c.quadraticCurveTo(ex, ey, hx, hy);
+        c.stroke();
+        c.fillStyle = INK;
+        c.beginPath();
+        c.arc(hx, hy, 17, 0, Math.PI * 2);
+        c.fill();
+      }
       if (side > 0 && (arms === 'lantern' || arms === 'hang')) this.lantern(hx, hy + 12, p.lanternLit ?? false);
       if (side > 0 && arms === 'hammer') this.hammer(hx, hy, Math.sin(ph * Math.PI * 2));
       if (side > 0 && arms === 'knock') this.hammer(hx, hy, 0, -0.35 + 2.55 * ((1 - Math.sin(ph * Math.PI * 2)) / 2), 1.3);
@@ -468,7 +616,7 @@ export class Actor {
     };
     // a hand at the face (fanning, coughing) is drawn over the head; the other arm hangs behind the torso
     const late = arms === 'fan' || arms === 'cough' || arms === 'phone' || arms === 'hang' || arms === 'match'; // 'hang' lifts the lantern over the hat brim; the match's flame rises past the face
-    const front = !late && arms !== 'down' && arms !== 'point' && arms !== 'lantern' && arms !== 'hammer' && arms !== 'blow';
+    const front = !late && (arms !== 'down' || !!s.bean) && arms !== 'point' && arms !== 'lantern' && arms !== 'hammer' && arms !== 'blow';
     if (late) drawArm(-1);
     else if (!front) {
       drawArm(-1);
@@ -477,8 +625,20 @@ export class Actor {
 
     // torso: a rounded vest, wider at the bottom with a belly
     const tw = 92;
-    const bw = 100 + belly * 40;
+    const bw = s.bean ? 128 + belly * 44 : 100 + belly * 40;
     const torso = () => {
+      if (s.bean) {
+        // a soft bean: narrow under the chin, full and round at the bottom
+        c.beginPath();
+        // an egg: narrow shoulders, widest low down, a full round bottom
+        c.moveTo(0, T_TOP - 46);
+        c.bezierCurveTo(52, T_TOP - 48, bw - 22, T_TOP + 10, bw + 4, T_BOT - 70);
+        c.bezierCurveTo(bw + 22, T_BOT - 10, bw - 6, T_BOT + 36, 0, T_BOT + 38);
+        c.bezierCurveTo(-bw + 6, T_BOT + 36, -bw - 22, T_BOT - 10, -bw - 4, T_BOT - 70);
+        c.bezierCurveTo(-bw + 22, T_TOP + 10, -52, T_TOP - 48, 0, T_TOP - 46);
+        c.closePath();
+        return;
+      }
       c.beginPath();
       c.moveTo(-tw, T_TOP + 30);
       c.quadraticCurveTo(-tw, T_TOP, -tw + 30, T_TOP);
@@ -508,6 +668,24 @@ export class Actor {
       c.lineTo(0, T_BOT + 156);
       c.stroke();
       if (s.fur) this.furBand(-bw - 22, T_BOT + 150, bw + 22, T_BOT + 150, s.fur, 18);
+    }
+    if (s.jacket) {
+      // the jacket's skirt below the waist, open at the front
+      for (const side of [-1, 1]) {
+        const js = () => {
+          c.beginPath();
+          c.moveTo(side * 4, T_BOT - 30);
+          c.lineTo(side * (bw - 2), T_BOT - 40);
+          c.lineTo(side * (bw + 14), T_BOT + 74);
+          c.quadraticCurveTo(side * (bw / 2), T_BOT + 82, side * 26, T_BOT + 70);
+          c.closePath();
+        };
+        this.fillCloth(s.jacket, js, side > 0 ? 0 : -bw - 16, T_BOT - 40, side > 0 ? bw + 16 : 0, T_BOT + 84);
+        js();
+        c.strokeStyle = INK;
+        c.lineWidth = 8;
+        c.stroke();
+      }
     }
     if (s.kurta) {
       // a tunic to the knee, flared a little, with a side slit each side
@@ -556,12 +734,49 @@ export class Actor {
       c.lineWidth = 9;
       c.stroke();
     }
-    this.fillCloth(s.body, torso, -bw - 10, T_TOP, bw + 10, T_BOT + 6);
-    this.stitch(torso, 0, (T_TOP + T_BOT) / 2, 0.86, 0.91);
+    this.fillCloth(s.body, torso, -bw - 10, s.bean ? T_TOP - 50 : T_TOP, bw + 10, T_BOT + (s.bean ? 50 : 6));
+    if (!s.bean) this.stitch(torso, 0, (T_TOP + T_BOT) / 2, 0.86, 0.91);
     // shirt collar and front
     c.save();
     torso();
     c.clip();
+    if (s.jacket) {
+      // the jacket covers the vest; an open V shows the vest (body colour) and the shirt
+      this.fillCloth(s.jacket, torso, -bw - 10, T_TOP, bw + 10, T_BOT + 6);
+      const v = () => {
+        c.beginPath();
+        c.moveTo(-58, T_TOP - 6);
+        c.lineTo(58, T_TOP - 6);
+        c.lineTo(0, T_TOP + 178);
+        c.closePath();
+      };
+      this.fillCloth(s.body, v, -58, T_TOP - 6, 58, T_TOP + 178);
+      // pocket flaps and a breast-pocket square
+      c.strokeStyle = INK;
+      c.lineWidth = 5;
+      for (const side of [-1, 1]) {
+        c.beginPath();
+        c.moveTo(side * 44, T_BOT - 56);
+        c.lineTo(side * (bw - 14), T_BOT - 60);
+        c.lineTo(side * (bw - 16), T_BOT - 40);
+        c.lineTo(side * 46, T_BOT - 36);
+        c.closePath();
+        c.stroke();
+      }
+      c.fillStyle = s.shirt;
+      c.beginPath();
+      c.moveTo(48, T_TOP + 86);
+      c.lineTo(58, T_TOP + 70);
+      c.lineTo(68, T_TOP + 84);
+      c.lineTo(78, T_TOP + 72);
+      c.lineTo(80, T_TOP + 88);
+      c.closePath();
+      c.fill();
+      c.beginPath();
+      c.moveTo(44, T_TOP + 88);
+      c.lineTo(84, T_TOP + 88);
+      c.stroke();
+    }
     if (s.pinstripes) {
       c.strokeStyle = s.pinstripes;
       c.lineWidth = 3;
@@ -572,6 +787,84 @@ export class Actor {
         c.stroke();
       }
     }
+    if (s.bean) {
+      if (s.hivis) {
+        // an open hi-vis vest: two front panels, silver bands across
+        for (const side of [-1, 1]) {
+          c.save();
+          c.beginPath();
+          c.rect(side > 0 ? 26 : -bw - 20, T_TOP - 60, bw - 6, T_BOT - T_TOP + 120);
+          c.clip();
+          torso();
+          c.fillStyle = s.hivis;
+          c.fill();
+          c.fillStyle = '#d8dde2';
+          for (const y of [T_TOP + 110, T_TOP + 170]) {
+            c.fillRect(-bw - 20, y, bw * 2 + 40, 20);
+            c.fillStyle = 'rgba(255,255,255,0.7)';
+            c.fillRect(-bw - 20, y + 3, bw * 2 + 40, 4);
+            c.fillStyle = '#d8dde2';
+          }
+          c.restore();
+          c.strokeStyle = INK;
+          c.lineWidth = 5;
+          c.beginPath();
+          c.moveTo(side * 26, T_TOP + 10);
+          c.lineTo(side * 26, T_BOT + 46);
+          c.stroke();
+        }
+      }
+      // a shirt collar: two flaps under the chin, and a button placket
+      c.fillStyle = s.shirt;
+      c.strokeStyle = INK;
+      c.lineWidth = 5;
+      for (const side of [-1, 1]) {
+        c.beginPath();
+        c.moveTo(0, T_TOP + 30);
+        c.lineTo(side * 50, T_TOP + 4);
+        c.lineTo(side * 40, T_TOP + 52);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+      if (!s.hivis) {
+        c.beginPath();
+        c.moveTo(0, T_TOP + 32);
+        c.lineTo(0, T_BOT + 46);
+        c.stroke();
+      }
+      if (s.belt) {
+        c.fillStyle = s.belt;
+        c.fillRect(-bw - 10, T_BOT - 18, bw * 2 + 20, 26);
+        c.strokeRect(-bw - 10, T_BOT - 18, bw * 2 + 20, 26);
+        c.fillStyle = '#e8c35a';
+        c.fillRect(-16, T_BOT - 20, 32, 30);
+        c.strokeRect(-16, T_BOT - 20, 32, 30);
+      }
+      if (s.badge) {
+        c.fillStyle = s.badge;
+        c.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 ? 9 : 22;
+          const a = -Math.PI / 2 + (i * Math.PI) / 5;
+          c.lineTo(-58 + Math.cos(a) * r, T_TOP + 88 + Math.sin(a) * r);
+        }
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+      if (s.nametag) {
+        c.fillStyle = '#f6f2ea';
+        c.fillRect(34, T_TOP + 74, 52, 24);
+        c.strokeRect(34, T_TOP + 74, 52, 24);
+        c.strokeStyle = 'rgba(67,41,28,0.7)';
+        c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(40, T_TOP + 86);
+        c.lineTo(78, T_TOP + 86);
+        c.stroke();
+      }
+    } else {
     c.fillStyle = s.shirt;
     c.beginPath();
     c.moveTo(-30, T_TOP - 4);
@@ -583,6 +876,7 @@ export class Actor {
     c.strokeStyle = INK;
     c.lineWidth = 6;
     c.stroke();
+    }
     if (s.tie) {
       // a necktie down the shirt front: a small knot and a long blade with a point
       c.fillStyle = s.tie;
@@ -646,7 +940,7 @@ export class Actor {
     }
     // buttons, pockets, chain
     c.fillStyle = s.waistcoat ? '#e8c35a' : '#2a2026';
-    for (let i = 0; i < 3; i++) {
+    if (!s.bean || !s.hivis) for (let i = 0; i < (s.bean ? 0 : 3); i++) {
       c.beginPath();
       c.arc(0, T_TOP + 140 + i * 36, 7, 0, Math.PI * 2);
       c.fill();
@@ -661,6 +955,18 @@ export class Actor {
       c.moveTo(0, T_TOP + 176);
       c.quadraticCurveTo(-40, T_TOP + 215, -78, T_TOP + 168);
       c.stroke();
+    } else if (s.bean) {
+      if (!s.hivis) {
+        c.fillStyle = s.shirt;
+        c.strokeStyle = INK;
+        c.lineWidth = 3;
+        for (let i = 0; i < 4; i++) {
+          c.beginPath();
+          c.arc(12, T_TOP + 80 + i * 42, 6, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+        }
+      }
     } else {
       c.strokeStyle = INK;
       c.lineWidth = 5;
@@ -670,6 +976,50 @@ export class Actor {
       c.stroke();
     }
     c.restore();
+    if (s.jacket) {
+      for (const side of [-1, 1]) {
+        const lap = () => {
+          c.beginPath();
+          c.moveTo(side * 30, T_TOP - 6);
+          c.lineTo(side * 62, T_TOP - 6);
+          c.lineTo(side * 80, T_TOP + 46);
+          c.lineTo(side * 62, T_TOP + 62);
+          c.lineTo(side * 70, T_TOP + 78);
+          c.lineTo(side * 4, T_TOP + 180);
+          c.lineTo(side * 2, T_TOP + 172);
+          c.closePath();
+        };
+        lap();
+        c.fillStyle = s.jacket;
+        c.fill();
+        c.save();
+        lap();
+        c.clip();
+        c.fillStyle = 'rgba(30,20,40,0.22)';
+        c.fillRect(side > 0 ? 0 : -90, T_TOP - 10, 90, 200);
+        c.restore();
+        lap();
+        c.strokeStyle = INK;
+        c.lineWidth = 6;
+        c.stroke();
+        // shirt collar points
+        c.fillStyle = s.shirt;
+        c.beginPath();
+        c.moveTo(side * 6, T_TOP - 8);
+        c.lineTo(side * 34, T_TOP - 10);
+        c.lineTo(side * 28, T_TOP + 24);
+        c.closePath();
+        c.fill();
+        c.stroke();
+      }
+      // jacket buttons below the V
+      c.fillStyle = INK;
+      for (const y of [T_TOP + 196, T_TOP + 228]) {
+        c.beginPath();
+        c.arc(-14, y, 7, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
     if (s.scarf) {
       const sc = () => {
         c.beginPath();
@@ -745,8 +1095,26 @@ export class Actor {
       c.beginPath();
       c.arc(0, 0, HEAD_R, 0, Math.PI * 2);
     };
+    if (s.faceStyle === 'real') {
+      // ears behind the head's outline, an inner fold
+      for (const side of [-1, 1]) {
+        const ex0 = side * (HEAD_R - 4) + turn * 14 * -side;
+        c.fillStyle = s.skin ?? SKIN;
+        c.strokeStyle = INK;
+        c.lineWidth = 10;
+        c.beginPath();
+        c.ellipse(ex0, 26, 26, 36, side * 0.15, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+        c.lineWidth = 5;
+        c.strokeStyle = 'rgba(110,70,50,0.55)';
+        c.beginPath();
+        c.arc(ex0 + side * 4, 26, 14, side > 0 ? -Math.PI * 0.6 : Math.PI * 0.4, side > 0 ? Math.PI * 0.6 : Math.PI * 1.6);
+        c.stroke();
+      }
+    }
     headPath();
-    c.fillStyle = SKIN;
+    c.fillStyle = s.skin ?? SKIN;
     c.fill();
     // soft shade on the side away from the turn
     c.save();
@@ -758,10 +1126,29 @@ export class Actor {
     sg.addColorStop(1, 'rgba(60,55,80,0.22)');
     c.fillStyle = sg;
     c.fillRect(-HEAD_R, -HEAD_R, HEAD_R * 2, HEAD_R * 2);
+    if (s.bean) {
+      // Ricks-style: a cool grey-blue cel shadow on the lower far side of the white head
+      const bs = c.createLinearGradient(-HEAD_R * 0.2 + turn * 40, -HEAD_R * 0.3, HEAD_R, HEAD_R);
+      bs.addColorStop(0, 'rgba(150,160,195,0)');
+      bs.addColorStop(0.5, 'rgba(150,160,195,0.18)');
+      bs.addColorStop(1, 'rgba(120,130,175,0.42)');
+      c.fillStyle = bs;
+      c.fillRect(-HEAD_R, -HEAD_R, HEAD_R * 2, HEAD_R * 2);
+    }
     // hair: a tuft at the back side, under the hat
     c.fillStyle = s.hair;
     const hs = turn >= 0 ? -1 : 1;
     c.beginPath();
+    if (s.bean) {
+      // Ricks-style heads: the hair is the hairstyle shape only, no side patch (it read as a hole in the head)
+    } else if (s.faceStyle === 'real' || s.faceStyle === 'cute') {
+      // a real face: just a short sideburn above the ear, not the big tuft (on skin it read as a hole in the head)
+      c.moveTo(hs * (HEAD_R + 4), -80);
+      c.quadraticCurveTo(hs * (HEAD_R - 34), -66, hs * (HEAD_R - 26), -4);
+      c.lineTo(hs * (HEAD_R + 10), -4);
+      c.closePath();
+      c.fill();
+    } else {
     c.moveTo(hs * HEAD_R, -70);
     c.quadraticCurveTo(hs * (HEAD_R - 70), -60, hs * (HEAD_R - 60), 10);
     c.quadraticCurveTo(hs * (HEAD_R - 40), 40, hs * (HEAD_R - 10), 50);
@@ -772,6 +1159,7 @@ export class Actor {
     c.strokeStyle = 'rgba(67,41,28,0.5)';
     c.lineWidth = 4;
     c.stroke();
+    }
     if (soot > 0) {
       // round 37: cartoon soot is smudges with clean skin showing through (a clean ring round the eyes, the
       // middle of the face), never a flat dark face: flat, it read as a dark-skinned face, not a burnt one
@@ -819,10 +1207,18 @@ export class Actor {
     headPath();
     c.strokeStyle = INK;
     // the reference's heads carry a heavy ink line (about 5% of the head's width; strip_lipsync_0012)
-    c.lineWidth = 16;
+    c.lineWidth = s.bean ? 20 : 16;
     c.stroke();
     this.details(turn, 'under');
+    if (s.bean) {
+      // Ricks-style: bigger, bolder eyes, brows and mouth (the whole face drawn 1.3x about its middle)
+      c.save();
+      c.translate(0, 18);
+      c.scale(1.3, 1.3);
+      c.translate(0, -18);
+    }
     this.face(p, turn, 0); // ink lines stay ink: the soot is smudges now, the face stays light
+    if (s.bean) c.restore();
     this.details(turn, 'over');
     this.hat(turn, soot);
     c.restore();
@@ -1012,6 +1408,8 @@ export class Actor {
     const c = this.ctx;
     const tx = turn * 48;
     const look = (p.look ?? 0) * 6;
+    const real = this.spec.faceStyle === 'real';
+    const cute = this.spec.faceStyle === 'cute';
     const ex = 40;
     const ey = 6;
     c.fillStyle = INK;
@@ -1019,6 +1417,12 @@ export class Actor {
     const line = soot > 0.5 ? '#ffffff' : INK;
     /** dy, dx: where the pupils look (down / sideways) for this expression */
     const eyes = (rx = 10, ry = 15, lid = 0, dy = 0, dx = 0) => {
+      if (this.spec.bean && !real && !cute) {
+        // Ricks-style: wider solid eyes under a heavy flat lid (the sly, cocky look), unless the face already shuts them more
+        rx *= 1.2;
+        ry *= 1.05;
+        lid = Math.max(lid, 0.32);
+      }
       for (const side of [-1, 1]) {
         const x = tx + side * ex + look + dx;
         if (soot > 0.5) {
@@ -1028,16 +1432,58 @@ export class Actor {
           c.fill();
           c.fillStyle = INK;
         }
-        c.beginPath();
-        if (p.blink) c.ellipse(x, ey + 4, rx + 3, 3.5, 0, 0, Math.PI * 2);
-        else c.ellipse(x, ey + dy, rx, ry, 0, 0, Math.PI * 2);
-        c.fill();
+        if (cute && !p.blink && soot <= 0.5) {
+          // cute: a bigger glossy dark eye with a warm iris ring and two light-catches (the eye reads as alive)
+          c.fillStyle = '#2a1a14';
+          c.beginPath();
+          c.ellipse(x, ey + dy, rx * 1.75, ry * 1.4, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = this.spec.eyeColor ?? '#6a4228';
+          c.beginPath();
+          c.ellipse(x, ey + dy + ry * 0.4, rx * 1.35, ry * 0.75, 0, 0, Math.PI);
+          c.fill();
+          c.fillStyle = '#ffffff';
+          c.beginPath();
+          c.arc(x + rx * 0.55, ey + dy - ry * 0.5, rx * 0.62, 0, Math.PI * 2);
+          c.fill();
+          c.beginPath();
+          c.arc(x - rx * 0.6, ey + dy + ry * 0.55, rx * 0.3, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = INK;
+        } else if (real && !p.blink && soot <= 0.5) {
+          // the white of the eye with an ink rim, then the iris and pupil (looking where dx/dy say), then a light-catch
+          c.fillStyle = '#ffffff';
+          c.strokeStyle = INK;
+          c.lineWidth = 5;
+          c.beginPath();
+          c.ellipse(x - dx - look, ey, rx + 11, ry + 5, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.fillStyle = this.spec.eyeColor ?? '#5a3a24';
+          c.beginPath();
+          c.ellipse(x, ey + dy, rx * 0.95, ry * 0.8, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = '#1e1412';
+          c.beginPath();
+          c.ellipse(x, ey + dy, rx * 0.5, ry * 0.45, 0, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = '#ffffff';
+          c.beginPath();
+          c.arc(x + 3, ey + dy - 5, 3.2, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = INK;
+        } else {
+          c.beginPath();
+          if (p.blink) c.ellipse(x, ey + 4, rx + 3, 3.5, 0, 0, Math.PI * 2);
+          else c.ellipse(x, ey + dy, rx, ry, 0, 0, Math.PI * 2);
+          c.fill();
+        }
         if (lid > 0 && !p.blink) {
           // a heavy lid: covers the top of the eye with a straight line
-          c.fillStyle = soot > 0.5 ? '#2c2628' : SKIN;
+          c.fillStyle = soot > 0.5 ? '#2c2628' : (this.spec.skin ?? SKIN);
           c.fillRect(x - rx - 3, ey - ry - 3, rx * 2 + 6, ry * 2 * lid + 3);
           c.fillStyle = INK;
-          c.lineWidth = 7;
+          c.lineWidth = this.spec.bean ? 9 : 7;
           c.beginPath();
           c.moveTo(x - rx - 8, ey - ry + ry * 2 * lid);
           c.lineTo(x + rx + 6, ey - ry + ry * 2 * lid - 2);
@@ -1478,6 +1924,61 @@ export class Actor {
           c.bezierCurveTo(tx - 6, 62, tx + 6, 74, tx + 16, 68);
         }, 6);
         break;
+    }
+    if (cute) {
+      // a tiny nose and soft pink cheek ovals
+      c.strokeStyle = 'rgba(150,90,70,0.7)';
+      c.lineWidth = 4;
+      c.beginPath();
+      c.arc(tx + turn * 10, 34, 7, Math.PI * 0.15, Math.PI * 0.85);
+      c.stroke();
+      for (const side of [-1, 1]) {
+        c.save();
+        c.translate(tx + side * 72, 40);
+        c.scale(1, 0.55);
+        const g = c.createRadialGradient(0, 0, 2, 0, 0, 26);
+        g.addColorStop(0, 'rgba(240,120,136,0.75)');
+        g.addColorStop(0.6, 'rgba(240,120,136,0.45)');
+        g.addColorStop(1, 'rgba(240,120,136,0)');
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(0, 0, 26, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+      c.strokeStyle = INK;
+      c.fillStyle = INK;
+    }
+    if (real) {
+      // a nose: a soft side line and the tip, turned with the head
+      const nx = tx + turn * 12;
+      c.strokeStyle = 'rgba(110,70,50,0.8)';
+      c.lineWidth = 5;
+      c.beginPath();
+      c.moveTo(nx - 2, 14);
+      c.quadraticCurveTo(nx + 10 + turn * 6, 36, nx + 4, 44);
+      c.stroke();
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(nx - 12, 42);
+      c.quadraticCurveTo(nx - 4, 49, nx + 6, 44);
+      c.stroke();
+      // warm cheeks
+      for (const side of [-1, 1]) {
+        c.save();
+        c.translate(tx + side * 74, 46);
+        c.scale(1, 0.6);
+        const g = c.createRadialGradient(0, 0, 2, 0, 0, 30);
+        g.addColorStop(0, 'rgba(214,110,96,0.28)');
+        g.addColorStop(1, 'rgba(214,110,96,0)');
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(0, 0, 30, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      }
+      c.strokeStyle = INK;
+      c.fillStyle = INK;
     }
     if (p.talk) this.viseme(p.talk, tx, soot);
     this.extras(p, tx);
@@ -1945,6 +2446,33 @@ export class Actor {
         c.stroke();
         break;
       }
+      case 'topknot': {
+        const knot = () => {
+          c.beginPath();
+          c.moveTo(-34 + turn * 20, -HEAD_R + 14);
+          c.bezierCurveTo(-60 + turn * 20, -HEAD_R - 50, -6 + turn * 20, -HEAD_R - 70, 10 + turn * 20, -HEAD_R - 110);
+          c.bezierCurveTo(30 + turn * 20, -HEAD_R - 66, 66 + turn * 20, -HEAD_R - 44, 36 + turn * 20, -HEAD_R + 14);
+          c.closePath();
+        };
+        tone(s.hatColor, -60 + turn * 20, -HEAD_R - 110, 66 + turn * 20, -HEAD_R + 14, knot, 0.4);
+        const cap = () => {
+          c.beginPath();
+          if (s.bean) {
+            c.arc(0, 0, HEAD_R + 8, Math.PI * 0.94, Math.PI * 2.06);
+            c.quadraticCurveTo(HEAD_R - 10, -20, HEAD_R - 26, -40);
+            c.quadraticCurveTo(HEAD_R - 46, -108, HEAD_R * 0.15 + turn * 40, -HEAD_R + 36);
+            c.quadraticCurveTo(-HEAD_R * 0.45, -106, -HEAD_R + 24, -40);
+            c.quadraticCurveTo(-HEAD_R + 8, -16, -HEAD_R - 8, 10);
+          } else {
+          c.arc(0, 0, HEAD_R + 6, Math.PI * 1.02, Math.PI * 1.98);
+          c.quadraticCurveTo(HEAD_R - 30, -70, HEAD_R * 0.2 + turn * 40, -HEAD_R + 44);
+          c.quadraticCurveTo(-HEAD_R * 0.4, -70, -HEAD_R - 6, -10);
+          }
+          c.closePath();
+        };
+        tone(s.hatColor, -HEAD_R - 6, -HEAD_R - 6, HEAD_R + 6, -10, cap, 0.35);
+        break;
+      }
       case 'hair':
       case 'bun': {
         // Rocket: hair drawn as a cap over the crown (short hair; 'bun' adds a knot at the back), in hatColor
@@ -1959,12 +2487,57 @@ export class Actor {
         }
         const cap = () => {
           c.beginPath();
+          if (s.bean) {
+            // Ricks-style: fuller hair, down both sides to the ears, a fringe swept to one side
+            c.arc(0, 0, HEAD_R + 8, Math.PI * 0.94, Math.PI * 2.06);
+            c.quadraticCurveTo(HEAD_R - 10, -20, HEAD_R - 26, -40);
+            c.quadraticCurveTo(HEAD_R - 46, -108, HEAD_R * 0.15 + turn * 40, -HEAD_R + 36);
+            c.quadraticCurveTo(-HEAD_R * 0.45, -106, -HEAD_R + 24, -40);
+            c.quadraticCurveTo(-HEAD_R + 8, -16, -HEAD_R - 8, 10);
+            c.closePath();
+            return;
+          }
           c.arc(0, 0, HEAD_R + 6, Math.PI * 1.02, Math.PI * 1.98);
           c.quadraticCurveTo(HEAD_R - 30, -70, HEAD_R * 0.2 + turn * 40, -HEAD_R + 40);
           c.quadraticCurveTo(-HEAD_R * 0.4, -70, -HEAD_R - 6, -10);
           c.closePath();
         };
         tone(s.hatColor, -HEAD_R - 6, -HEAD_R - 6, HEAD_R + 6, -10, cap, 0.35);
+        break;
+      }
+      case 'peaked': {
+        const crown = () => {
+          c.beginPath();
+          c.moveTo(-HEAD_R - 4, -HEAD_R + 40);
+          c.bezierCurveTo(-HEAD_R - 30, -HEAD_R - 40, HEAD_R + 30, -HEAD_R - 40, HEAD_R + 4, -HEAD_R + 40);
+          c.closePath();
+        };
+        tone(s.hatColor, -HEAD_R - 30, -HEAD_R - 40, HEAD_R + 30, -HEAD_R + 40, crown, 0.4);
+        const band = () => {
+          c.beginPath();
+          c.moveTo(-HEAD_R + 6, -HEAD_R + 36);
+          c.lineTo(HEAD_R - 6, -HEAD_R + 36);
+          c.lineTo(HEAD_R - 2, -HEAD_R + 76);
+          c.quadraticCurveTo(0, -HEAD_R + 86, -HEAD_R + 2, -HEAD_R + 76);
+          c.closePath();
+        };
+        tone(s.hatStripes ?? '#222630', -HEAD_R, -HEAD_R + 36, HEAD_R, -HEAD_R + 86, band, 0.2);
+        const peak = () => {
+          c.beginPath();
+          c.moveTo(-HEAD_R + 6 + turn * 30, -HEAD_R + 72);
+          c.quadraticCurveTo(turn * 30, -HEAD_R + 138, HEAD_R - 6 + turn * 30, -HEAD_R + 72);
+          c.quadraticCurveTo(turn * 30, -HEAD_R + 92, -HEAD_R + 6 + turn * 30, -HEAD_R + 72);
+          c.closePath();
+        };
+        tone('#1e1a1c', -HEAD_R, -HEAD_R + 78, HEAD_R, -HEAD_R + 124, peak, 0.5);
+        // a gold badge on the band
+        c.fillStyle = '#e8c35a';
+        c.strokeStyle = INK;
+        c.lineWidth = 4;
+        c.beginPath();
+        c.arc(turn * 30, -HEAD_R + 58, 13, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
         break;
       }
       case 'curly': {

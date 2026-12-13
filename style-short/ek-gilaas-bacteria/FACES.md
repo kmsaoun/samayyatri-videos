@@ -37,3 +37,27 @@ Casting rule: every film has at least 5 people who look different at a glance (s
 belly, skirt or coat), including at least one woman and one older person where the story allows. Mix the new parts
 with the older hats and coats; don't give two people the same hair + body colour.
 Note: the walrus mustache covers the top of the mouth, so lip sync shows less on that character.
+
+# THE STANDARD LOOK from 13 Dec 2026: Ricks-Clips-style bean cast (`bean: true`)
+
+Khaled compared our cast with Ricks Clips screenshots and chose this as the standard for every Sachchi Kahaani /
+Samay Yatri film. **Give every character `bean: true`.** Sheets: `docs/cast_bean.png` (12 example people),
+`docs/faces_bean.png` (all expressions on a bean head).
+
+What `bean: true` does (all in `src/engine/cast.ts`):
+- an egg-shaped body (narrow shoulders, widest low down) in one flat strong colour with one soft shadow, no weave;
+  the costume is drawn on it: collar flaps, button placket, and optional `belt`, `badge` (star), `nametag`, `hivis`
+  (vest with silver bands), plus the older `suspenders`, `sash`, `tie`, `bowtie`, `waistcoat`;
+- white round heads with a thicker outline and a cool grey-blue shadow, no side hair patch;
+- very dark brown lines (`#33221f`: close to their near-black, still brown per Khaled's 11 Dec rule);
+- the face drawn 1.3x, with wider solid eyes under a heavy flat lid (the sly look) on the eye-based faces;
+- fuller hair down the sides for `hair`, `bun`, `topknot`; arms hang just outside the body.
+New hats: `peaked` (uniform cap: crown `hatColor`, band `hatStripes`), `topknot` (onion tuft on top).
+
+Measured (CLIP ViT-B-32, our cast vs 6 Ricks Clips characters cut out onto the same plain background):
+heads 67.8 / whole 62.3 for bean, vs 63.9 / 60.6 for the old vest style and 60.3 / 54.7 for realistic faces.
+Their own characters score about 57 against each other, so this is within their style's range.
+Not built for bean: `faceStyle 'real' | 'cute'` and the realistic suit (`jacket`, `sleeves`, `trousers`, `shoes`)
+exist (docs/cast_suit.png) but Khaled preferred the bean look; don't use them unless he asks.
+Casting: at least 5 clearly different people per film (silhouette, hair, hat, body colour), at least one woman and one
+older person where the story allows; hero colour different from recent episodes.
