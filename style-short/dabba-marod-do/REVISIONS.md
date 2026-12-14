@@ -134,3 +134,9 @@ Look 8, motion 7, edit pace 8, captions 8.5, sound 6.5, story 8.5, facts 9, cost
 - The Gemini voice: first time on a Sachchi Kahaani; it reads slower (182 words a minute against 208-229).
 - The box sits a little above the hero's hat when he lifts it on "udega!".
 - Saturation 0.47 is just over the reference's 0.46 (the green shop, the blue sky).
+
+## Published
+- videos/sk13_dabba_marod_do_yt.mp4 and _ig.mp4 on main (commit 57bb138); Buffer, 14 Dec 2026 15:00 Copenhagen:
+  YouTube Short "Usne gatte ka dabba marod diya... | Sachchi Kahaani" (Education), Instagram reel (shared to feed),
+  both captioned "Sab ne jhoothaa kaha… ek dabbe ne aasmaan khol diya ✈️😳" + 3 hashtags; cover frame at 4.5 s
+  (the box over his head). Uploaded to Buffer from the commit-SHA raw URLs.
