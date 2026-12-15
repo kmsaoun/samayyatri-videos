@@ -1,5 +1,5 @@
 {
-  "next_number": 14,
+  "next_number": 15,
   "used": [
     {
       "n": 1,
@@ -65,6 +65,12 @@
       "n": 13,
       "slug": "dabba_marod_do",
       "story": "Wright brothers' twisted inner-tube box (1899 bicycle shop) -> wing warping; 12 s on the sand at Kitty Hawk 1903, the Dayton papers wouldn't print it ('Why do we print such tripe?'), called liars; Le Mans 1908 banking turns, 'Nous sommes battus'; ailerons today. Gemini voice, bean cast."
+    },
+    {
+      "n": 14,
+      "slug": "gusse_ka_aloo",
+      "kit": "cartoon-test",
+      "story": "George Crum potato chips legend: angry chef slices potatoes paper-thin for a fussy customer (Saratoga, 1853), Saratoga Chips, own restaurant 1860 with chips on every table, never patented, ~Rs 4 lakh crore a year today. VoxCPM voice. Posted by hand."
     }
   ]
 }
