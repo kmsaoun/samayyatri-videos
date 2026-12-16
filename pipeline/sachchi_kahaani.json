@@ -1,5 +1,5 @@
 {
-  "next_number": 15,
+  "next_number": 16,
   "used": [
     {
       "n": 1,
@@ -71,6 +71,12 @@
       "slug": "gusse_ka_aloo",
       "kit": "cartoon-test",
       "story": "George Crum potato chips legend: angry chef slices potatoes paper-thin for a fussy customer (Saratoga, 1853), Saratoga Chips, own restaurant 1860 with chips on every table, never patented, ~Rs 4 lakh crore a year today. VoxCPM voice. Posted by hand."
+    },
+    {
+      "n": 15,
+      "slug": "galti_ka_gond",
+      "kit": "cartoon-test",
+      "story": "Post-it Notes: Spencer Silver at 3M tries to make a strong glue and makes a weak one (1968); five years no use; Art Fry's choir-book bookmarks keep falling out, he uses the weak glue (1973/74) and writes a note on his boss's report; 1977 test markets barely sell; 1978 free samples in Boise, ~90% say they'd buy; nationwide 1980; ~50 billion made a year (Quartz 2018 via Econlife). Cartoon test 2. Gemini voice (Achird). English version en04 from the same picture."
     }
   ]
 }
