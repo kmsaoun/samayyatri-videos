@@ -14,3 +14,4 @@ should be posted to Samay Yatri or to the IShowSpeed clip channel).
 | en02 | `videos/en02_play_doh_yt.mp4` (YouTube) / `videos/en02_play_doh_ig.mp4` (Instagram, TikTok) | This Toy Was Invented to Clean Walls |
 | en03 | `videos/en03_popsicle_yt.mp4` (YouTube) / `videos/en03_popsicle_ig.mp4` (Instagram, TikTok) | He Forgot His Drink Outside… and Invented Something Huge |
 | en04 | `videos/en04_post_it_yt.mp4` (YouTube) / `videos/en04_post_it_ig.mp4` (Instagram, TikTok) | The Glue That Didn't Stick… Became the Post-it |
+| en05 | `videos/en05_microwave_yt.mp4` (YouTube) / `videos/en05_microwave_ig.mp4` (Instagram, TikTok) | His Chocolate Melted… and He Invented the Microwave |

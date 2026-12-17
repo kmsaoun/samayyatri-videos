@@ -137,6 +137,43 @@
       "facts_note": "Spencer Silver (3M) made a weak, low-tack adhesive in 1968 while trying for a strong one; about five years showing it around with no use found. Art Fry, a 3M colleague who sang in a church choir, used it for bookmarks that kept slipping out of his hymnal (1973/74) and, by his own oft-told account, wrote a note on one for his supervisor. 1977 test markets: mixed results; 1978 'Boise Blitz' free samples, ~90% said they'd buy; US launch 1980 (MNopedia, Lemelson-MIT). ~50 billion made per year: Quartz 2018 via Econlife (a production figure). Same picture as Sachchi Kahaani #15 (Hindi); sets and faces are illustrative.",
       "version": 1,
       "audio_note": "Gemini TTS voice (Achird), each line fitted to the Hindi picture's timing (fastest atempo 1.02); original bouncy marimba bed; ~30 effects."
+    },
+    {
+      "audio_note": "Gemini TTS voice (Achird), each line fitted to the Hindi picture's timing (fastest atempo 1.10); original bouncy marimba bed; ~30 effects.",
+      "cover_file": "videos/en05_cover.jpg",
+      "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en05_cover.jpg",
+      "description": "In 1945, an engineer standing next to a radar machine found the chocolate bar in his pocket had melted. He tried popcorn kernels, then an egg, and built the first microwave oven. It was six feet tall and cost $5,000, so almost nobody bought one... until 20 years later.\n\nThe true story of Percy Spencer, Raytheon and the Radarange.\n\n#shorts #history #truestory #microwave #inventions",
+      "facts_note": "Percy Spencer (Raytheon) noticed a candy bar melt near an active magnetron (History.com dates it 1945); popcorn popped; an egg exploded in a skeptical colleague's face (APS; IEEE quoting Reader's Digest 1958); microwaves fed into a metal box cooked food; patent filed 8 Oct 1945, granted 1950 (US 2,495,429). First commercial oven 1947: ~6 ft, ~750 lb, ~$5,000; didn't catch on at first (APS). Amana countertop Radarange 1967 for $495. Market ~$15 billion a year (2023 estimates). Spencer got a one-time $2 gratuity (Wikipedia). Same picture as Sachchi Kahaani #16 (Hindi); sets and faces are illustrative.",
+      "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+      "hashtags": [
+        "#shorts",
+        "#history",
+        "#truestory",
+        "#microwave",
+        "#inventions"
+      ],
+      "id": "en05",
+      "length_seconds": 51,
+      "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+      "pinned_comment": "The man who invented the microwave got a $2 bonus for it. Fair or not? 🍫",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "tiktok"
+      ],
+      "status": "ready",
+      "title": "His Chocolate Melted… and He Invented the Microwave",
+      "version": 1,
+      "video_files": {
+        "instagram_reels": "videos/en05_microwave_ig.mp4",
+        "tiktok": "videos/en05_microwave_ig.mp4",
+        "youtube_shorts": "videos/en05_microwave_yt.mp4"
+      },
+      "video_urls": {
+        "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en05_microwave_ig.mp4",
+        "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en05_microwave_ig.mp4",
+        "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en05_microwave_yt.mp4"
+      }
     }
   ]
 }
