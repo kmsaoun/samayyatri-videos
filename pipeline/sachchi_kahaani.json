@@ -1,5 +1,5 @@
 {
-  "next_number": 16,
+  "next_number": 17,
   "used": [
     {
       "n": 1,
@@ -77,6 +77,12 @@
       "slug": "galti_ka_gond",
       "kit": "cartoon-test",
       "story": "Post-it Notes: Spencer Silver at 3M tries to make a strong glue and makes a weak one (1968); five years no use; Art Fry's choir-book bookmarks keep falling out, he uses the weak glue (1973/74) and writes a note on his boss's report; 1977 test markets barely sell; 1978 free samples in Boise, ~90% say they'd buy; nationwide 1980; ~50 billion made a year (Quartz 2018 via Econlife). Cartoon test 2. Gemini voice (Achird). English version en04 from the same picture."
+    },
+    {
+      "n": 16,
+      "slug": "pighli_chocolate",
+      "kit": "cartoon-test",
+      "story": "Microwave oven: an engineer (Percy Spencer, Raytheon) at a radar magnetron finds the chocolate bar in his pocket melted (1945); popcorn kernels pop, an egg bursts on a colleague's face; microwaves fed into a metal box cook food; patent filed Oct 1945; the first oven (1947) ~6 ft, ~750 lb (340 kg), ~$5,000, didn't catch on at home; 1967 Amana countertop $495; ~$15 billion of microwaves sold a year (2023 market estimates); Spencer got a $2 gratuity. Cartoon test 3. Gemini voice (Achird). English version en05 from the same picture."
     }
   ]
 }
