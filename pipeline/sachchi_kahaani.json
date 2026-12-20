@@ -1,5 +1,5 @@
 {
-  "next_number": 17,
+  "next_number": 18,
   "used": [
     {
       "n": 1,
@@ -83,6 +83,14 @@
       "slug": "pighli_chocolate",
       "kit": "cartoon-test",
       "story": "Microwave oven: an engineer (Percy Spencer, Raytheon) at a radar magnetron finds the chocolate bar in his pocket melted (1945); popcorn kernels pop, an egg bursts on a colleague's face; microwaves fed into a metal box cook food; patent filed Oct 1945; the first oven (1947) ~6 ft, ~750 lb (340 kg), ~$5,000, didn't catch on at home; 1967 Amana countertop $495; ~$15 billion of microwaves sold a year (2023 market estimates); Spencer got a $2 gratuity. Cartoon test 3. Gemini voice (Achird). English version en05 from the same picture."
+    },
+    {
+      "n": 17,
+      "slug": "thandi_hawa",
+      "kit": "3d-bean",
+      "story": "Bessemer process: a man blows cold air through molten iron and says it will get hotter (London, 1856); steel was dear and slow; a pear-shaped pot with holes in the bottom, molten iron poured in, air blown: a fountain of fire, sparks, clean steel in ~20 minutes; licences sold to ironmasters, their steel brittle (phosphorus), the press attacks him; clean iron and his own works (Sheffield); steel from ~£50 a ton to £4 (by 1875); explainer: oxygen burns the carbon, the burning is the heat; rails, bridges, buildings today. Gemini voice (Achird), bean cast. English version en06 from the same picture."
     }
-  ]
+  ],
+  "test_decision": "3D (tests did not beat 3D)",
+  "test_results_20dec": "3 cartoon tests avg: YT 1,371 views / 16 likes, IG 2,244 views / ~55% viewed; last 5 3D avg: YT 2,070 / 38, IG 2,209 / 56%. #12 Popsicle YT 18,578 a one-off."
 }
