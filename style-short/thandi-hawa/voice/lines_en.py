@@ -1,0 +1,18 @@
+E = [
+ 'A man blew cold air into boiling iron... and said: "Now it gets hotter!"',
+ 'Everyone laughed: "Cold air will freeze it!"',
+ 'See, back then, steel cost as much as gold, and it was made very slowly.',
+ 'One furnace took a whole day, just to make a little bit of steel.',
+ 'So this man built a giant iron pot, with tiny holes in the bottom.',
+ 'He poured in hot iron, and blew air from below.',
+ 'And then... a fountain of fire burst out of the pot!',
+ 'Sparks flew to the roof. Twenty minutes later, inside was hot, clean steel!',
+ 'He sold his method to big iron bosses.',
+ 'But in their mills, the steel broke like glass.',
+ 'The newspapers attacked him. People said: "He is a fraud!"',
+ 'So he bought clean iron, and opened his own factory.',
+ 'And he sold steel so cheap, the price fell from fifty pounds to just four.',
+ 'Here is why. Air has oxygen, and melted iron hides carbon.',
+ 'Oxygen burns the carbon, burning makes heat, so the iron gets hotter, not colder.',
+ 'The cold air they all laughed at... today holds up the world\'s trains, bridges and buildings.',
+]
