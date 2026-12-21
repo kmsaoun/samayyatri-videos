@@ -1,5 +1,5 @@
 {
-  "next_number": 18,
+  "next_number": 19,
   "used": [
     {
       "n": 1,
@@ -89,6 +89,12 @@
       "slug": "thandi_hawa",
       "kit": "3d-bean",
       "story": "Bessemer process: a man blows cold air through molten iron and says it will get hotter (London, 1856); steel was dear and slow; a pear-shaped pot with holes in the bottom, molten iron poured in, air blown: a fountain of fire, sparks, clean steel in ~20 minutes; licences sold to ironmasters, their steel brittle (phosphorus), the press attacks him; clean iron and his own works (Sheffield); steel from ~£50 a ton to £4 (by 1875); explainer: oxygen burns the carbon, the burning is the heat; rails, bridges, buildings today. Gemini voice (Achird), bean cast. English version en06 from the same picture."
+    },
+    {
+      "n": 18,
+      "slug": "hawa_wali_machhli",
+      "kit": "animation-engine",
+      "story": "Frozen food: a fur trader in Labrador (1912-15) sees fish freeze almost instantly in the -40 wind (the locals' method) and stay fresh; city frozen fish was slow-frozen and mushy; his first company (1922) went bankrupt; slow freezing grows big ice crystals that tear the flesh, quick freezing keeps it; 1929 sold with patents for $22 million; frozen food today ~USD 325 billion (~Rs 27 lakh crore) a year. Made with the NoCodeHack animation engine, Gemini voice."
     }
   ],
   "test_decision": "3D (tests did not beat 3D)",
