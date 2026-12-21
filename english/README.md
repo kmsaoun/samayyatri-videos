@@ -16,3 +16,4 @@ should be posted to Samay Yatri or to the IShowSpeed clip channel).
 | en04 | `videos/en04_post_it_yt.mp4` (YouTube) / `videos/en04_post_it_ig.mp4` (Instagram, TikTok) | The Glue That Didn't Stick… Became the Post-it |
 | en05 | `videos/en05_microwave_yt.mp4` (YouTube) / `videos/en05_microwave_ig.mp4` (Instagram, TikTok) | His Chocolate Melted… and He Invented the Microwave |
 | en06 | `videos/en06_thandi_hawa_yt.mp4` (YouTube) / `videos/en06_thandi_hawa_ig.mp4` (Instagram, TikTok) | He Blew Cold Air Into Molten Iron… and Made Steel Cheap |
+| en07 | `videos/en07_frozen_food_yt.mp4` (YouTube) / `videos/en07_frozen_food_ig.mp4` (Instagram, TikTok) | He Left a Fish in the Wind… and Invented Frozen Food |

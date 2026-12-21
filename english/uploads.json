@@ -211,6 +211,41 @@
       "facts_note": "Henry Bessemer announced his process at the British Association, Cheltenham, 13 Aug 1856; air blown through molten pig iron burns its silicon and carbon, which raises its temperature (Bishop, 'The Beginnings of Cheap Steel', Smithsonian 1959; ASME). Licensees' steel came out brittle (phosphorus in their ore; EBSCO, ASME); the press attacked his patent (Bishop). He set up his own works in Sheffield (operating by 1859). Steel fell from £50 a ton to £4 by 1875; big converters made up to 30 tons in 20-30 minutes vs a working day for ~5 tons (World History Encyclopedia). Dramatised: the laughing, 'He's a fraud!' in people's mouths; the price fall was industry-wide; the tilting converter shown is the later form. Same picture as Sachchi Kahaani #17 (Hindi); sets and faces are illustrative.",
       "version": 1,
       "audio_note": "Gemini TTS voice (Achird), each line fitted to the Hindi picture's timing (fastest atempo 1.12); original bouncy marimba bed; ~30 effects."
+    },
+    {
+      "id": "en07",
+      "status": "ready",
+      "video_files": {
+        "youtube_shorts": "videos/en07_frozen_food_yt.mp4",
+        "instagram_reels": "videos/en07_frozen_food_ig.mp4",
+        "tiktok": "videos/en07_frozen_food_ig.mp4"
+      },
+      "video_urls": {
+        "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en07_frozen_food_yt.mp4",
+        "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en07_frozen_food_ig.mp4",
+        "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en07_frozen_food_ig.mp4"
+      },
+      "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+      "cover_file": "videos/en07_cover.jpg",
+      "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en07_cover.jpg",
+      "length_seconds": 67,
+      "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+      "title": "He Left a Fish in the Wind… and Invented Frozen Food",
+      "description": "In the Arctic, a fur trader saw fish freeze in seconds in the -40 wind and taste fresh months later. City frozen fish was mushy because it froze slowly. People laughed, his first company went bankrupt, but quick freezing won: he sold his method for $22 million in 1929.\n\nThe true story of Clarence Birdseye and frozen food.\n\n#shorts #history #truestory #food #inventions",
+      "hashtags": [
+        "#shorts",
+        "#history",
+        "#truestory",
+        "#food",
+        "#inventions"
+      ],
+      "pinned_comment": "Slow freezing grows big ice spikes that tear the food apart. Fast freezing keeps it perfect. Check your freezer peas 🐟❄️",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "tiktok"
+      ],
+      "facts_note": "Clarence Birdseye was in Labrador 1912-1915; the Inuit showed him fish freezing almost instantly at about -40 and tasting fresh when cooked (Wikipedia; NPR 2012; Smithsonian). Slow-frozen fish of the time was mushy; quick freezing makes small ice crystals (The Hustle; NPR). His first company (1922) went bankrupt (Austin Chronicle 2012). 1929: company and patents sold to Postum and Goldman Sachs for $22 million (Wikipedia; Encyclopedia.com). Frozen food market ~USD 325 billion in 2025 (Fortune Business Insights; other reports higher). Dramatised: the laughing friend, the single cold-storage rival, the crate scene. English version of Sachchi Kahaani #18, same picture (NoCodeHack animation engine)."
     }
   ]
 }
