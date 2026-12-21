@@ -72,3 +72,30 @@ shop shelves with the 27 LAKH CRORE sign. The last shot pulls back into the open
    hero close-up was on the back of his hat -> camera in front; market camera inside a house -> moved.
 3. Stills v3: portrait frames are narrow (explainer table and slice cut) -> wider lenses; the $22,000,000 sign read
    mirrored from behind -> moved the deal scene to the sign's front; signs made narrower.
+4. Draft render (540p, whole film): checked on a 1 fps sheet -> the house shop signs showed our label texts
+   (SOLD...), a passer-by blocked the market shot, the seller covered the fish -> fixed.
+5. The 1080p render with the engine's 5 motion-blur samples would take ~4.5 h on CPU; rendered with 2 samples in
+   150-frame segments (an idle stop killed the first attempt at frame 780), joined, engine sound mix added.
+
+## Measured (final 1080p, YouTube file)
+| | Target | Result |
+|---|---|---|
+| Length | ~55-65 s | 66.9 s |
+| Voice pace | 208-229 wpm | 189 wpm (no speed-up) |
+| Brightness | 0.43-0.45 | 0.464 |
+| Blacks | 0.14-0.15 | 0.094 (the engine's dark ink outline) |
+| Saturation | 0.36-0.46 (3D) / 0.50-0.58 (cartoon) | 0.511 |
+| Warmth | +0.07 to +0.13 | +0.084 |
+| Cuts | 5.5-28 /min, 3 in first 5 s | 29.6/min, 3 in first 5 s |
+| Loudness | -14 LUFS | -14.5 LUFS, -2.2 dBTP |
+| Loop | last frame = first frame | difference 2.6 / 255 |
+| Pop-up | 45-55 % | 30.0 s (45 %) |
+Left as the engine grades it: Khaled asked to use this engine's look; blacks are low because of its ink lines.
+
+## For Khaled to judge
+- The engine's look vs our 3D bean style; the explainer room is plain white.
+- Voice pace (189 wpm) and the line "poori machhli paani paani".
+- Less motion blur than the engine's default (2 samples instead of 5).
+
+## Published
+YouTube + Instagram, 21 Dec 2026 15:00 Copenhagen, title "Ek jami machhli se bana Frozen Food | Sachchi Kahaani".
