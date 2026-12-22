@@ -110,3 +110,10 @@ Left as the engine grades it (Khaled asked for the engine's look).
   the silent gap before line 5 (no overlap heard), so it was not regenerated.
 - Same engine music and effects (engine.audio.mix with the English voice), English word captions, same loop
   and pop-up.
+
+## Published
+- Hindi: YouTube + Instagram scheduled in Buffer for 22 Dec 2026 15:00 Copenhagen, title
+  "Band dabbe se bana Pressure Cooker | Sachchi Kahaani", caption
+  "Sab hanse… aaj har ghar mein bajti hai uski seeti 🍲😳" + 3 hashtags, thumbnail at 5.0 s (hero close-up).
+- English: en08 "He Locked Bones in a Pot… and Invented the Pressure Cooker" on branch english-shorts (status ready,
+  Muse AI posts it).
