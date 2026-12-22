@@ -1,102 +1,108 @@
 {
-  "next_number": 19,
-  "used": [
-    {
-      "n": 1,
-      "slug": "chawal_deewar",
-      "story": "rice in the wall mortar"
-    },
-    {
-      "n": 2,
-      "slug": "jal_ghadi",
-      "story": "the Indian water clock / sinking bowl"
-    },
-    {
-      "n": 3,
-      "slug": "engine_pe_chaadar",
-      "story": "armour where the returning bombers had no bullet holes (Abraham Wald)"
-    },
-    {
-      "n": null,
-      "slug": "haath_dho",
-      "story": "Semmelweis hand-washing (made, not yet posted)"
-    },
-    {
-      "n": 5,
-      "slug": "rassi_kaat_do",
-      "story": "Otis elevator safety brake, New York 1854"
-    },
-    {
-      "n": 6,
-      "slug": "ek_gilaas_bacteria",
-      "story": "Barry Marshall drinks H. pylori to prove ulcers come from a germ, Perth 1984"
-    },
-    {
-      "n": 7,
-      "slug": "registan_mein_gaddhe",
-      "story": "Yacouba Sawadogo's zai pits: dry-season pits filled with dung grow a forest, Burkina Faso c. 1980"
-    },
-    {
-      "n": 8,
-      "slug": "himalaya_ka_saboot",
-      "story": "Alfred Wegener's continental drift: the continents fit like a puzzle, mocked, died in Greenland 1930, proven by sea-floor spreading; India hits Asia -> Himalaya (Germany 1912)"
-    },
-    {
-      "n": 9,
-      "slug": "choolhe_pe_rubber",
-      "story": "Charles Goodyear cooks rubber, mocked and jailed for debt; rubber and sulfur on a hot stove does not melt: vulcanisation (Woburn, Massachusetts 1839); tyres and chappals today"
-    },
-    {
-      "n": 10,
-      "slug": "chaand_wali_rocket",
-      "story": "Robert Goddard's Moon rocket: a thin rocket in a snowy field (Auburn 1926), mocked by a newspaper editorial (1920), 1929 police calls and ban, moved to the desert, died 1945; the paper's correction the day after Apollo 11 launched (17 July 1969); balloon / gas thrown back / works in a vacuum; Chandrayaan today"
-    },
-    {
-      "n": 11,
-      "slug": "barf_ka_jahaaz",
-      "story": "Frederic Tudor's ice ship: Boston ice sent to Martinique (1806), the Boston Gazette's 'slippery speculation' joke, the ice melts, debtors' prison 1812-13; sawdust and tight-packed blocks; the brig Tuscany reaches Calcutta in September 1833 with ~100 of 180 tons; sharbat in Calcutta"
-    },
-    {
-      "n": 12,
-      "slug": "barf_ki_chhadi",
-      "story": "Frank Epperson's Popsicle: 11-year-old leaves soda drink with a stirring stick on the porch on a freezing night (1905, Bay Area), ice on a stick; 18 years later makes them for his kids, sells 'Epsicles' at Neptune Beach amusement park (Alameda, 1923); kids call them Pop's 'sicles; patent 1924, sells the rights to the Joe Lowe Co. in 1925 ('I was flat and had to liquidate all my assets... I haven't been the same since'); over 2 billion Popsicles sold a year. Hindi version of en03, voice by Khaled."
-    },
-    {
-      "n": 13,
-      "slug": "dabba_marod_do",
-      "story": "Wright brothers' twisted inner-tube box (1899 bicycle shop) -> wing warping; 12 s on the sand at Kitty Hawk 1903, the Dayton papers wouldn't print it ('Why do we print such tripe?'), called liars; Le Mans 1908 banking turns, 'Nous sommes battus'; ailerons today. Gemini voice, bean cast."
-    },
-    {
-      "n": 14,
-      "slug": "gusse_ka_aloo",
-      "kit": "cartoon-test",
-      "story": "George Crum potato chips legend: angry chef slices potatoes paper-thin for a fussy customer (Saratoga, 1853), Saratoga Chips, own restaurant 1860 with chips on every table, never patented, ~Rs 4 lakh crore a year today. VoxCPM voice. Posted by hand."
-    },
-    {
-      "n": 15,
-      "slug": "galti_ka_gond",
-      "kit": "cartoon-test",
-      "story": "Post-it Notes: Spencer Silver at 3M tries to make a strong glue and makes a weak one (1968); five years no use; Art Fry's choir-book bookmarks keep falling out, he uses the weak glue (1973/74) and writes a note on his boss's report; 1977 test markets barely sell; 1978 free samples in Boise, ~90% say they'd buy; nationwide 1980; ~50 billion made a year (Quartz 2018 via Econlife). Cartoon test 2. Gemini voice (Achird). English version en04 from the same picture."
-    },
-    {
-      "n": 16,
-      "slug": "pighli_chocolate",
-      "kit": "cartoon-test",
-      "story": "Microwave oven: an engineer (Percy Spencer, Raytheon) at a radar magnetron finds the chocolate bar in his pocket melted (1945); popcorn kernels pop, an egg bursts on a colleague's face; microwaves fed into a metal box cook food; patent filed Oct 1945; the first oven (1947) ~6 ft, ~750 lb (340 kg), ~$5,000, didn't catch on at home; 1967 Amana countertop $495; ~$15 billion of microwaves sold a year (2023 market estimates); Spencer got a $2 gratuity. Cartoon test 3. Gemini voice (Achird). English version en05 from the same picture."
-    },
-    {
-      "n": 17,
-      "slug": "thandi_hawa",
-      "kit": "3d-bean",
-      "story": "Bessemer process: a man blows cold air through molten iron and says it will get hotter (London, 1856); steel was dear and slow; a pear-shaped pot with holes in the bottom, molten iron poured in, air blown: a fountain of fire, sparks, clean steel in ~20 minutes; licences sold to ironmasters, their steel brittle (phosphorus), the press attacks him; clean iron and his own works (Sheffield); steel from ~£50 a ton to £4 (by 1875); explainer: oxygen burns the carbon, the burning is the heat; rails, bridges, buildings today. Gemini voice (Achird), bean cast. English version en06 from the same picture."
-    },
-    {
-      "n": 18,
-      "slug": "hawa_wali_machhli",
-      "kit": "animation-engine",
-      "story": "Frozen food: a fur trader in Labrador (1912-15) sees fish freeze almost instantly in the -40 wind (the locals' method) and stay fresh; city frozen fish was slow-frozen and mushy; his first company (1922) went bankrupt; slow freezing grows big ice crystals that tear the flesh, quick freezing keeps it; 1929 sold with patents for $22 million; frozen food today ~USD 325 billion (~Rs 27 lakh crore) a year. Made with the NoCodeHack animation engine, Gemini voice."
-    }
-  ],
-  "test_decision": "3D (tests did not beat 3D)",
-  "test_results_20dec": "3 cartoon tests avg: YT 1,371 views / 16 likes, IG 2,244 views / ~55% viewed; last 5 3D avg: YT 2,070 / 38, IG 2,209 / 56%. #12 Popsicle YT 18,578 a one-off."
+ "next_number": 20,
+ "used": [
+  {
+   "n": 1,
+   "slug": "chawal_deewar",
+   "story": "rice in the wall mortar"
+  },
+  {
+   "n": 2,
+   "slug": "jal_ghadi",
+   "story": "the Indian water clock / sinking bowl"
+  },
+  {
+   "n": 3,
+   "slug": "engine_pe_chaadar",
+   "story": "armour where the returning bombers had no bullet holes (Abraham Wald)"
+  },
+  {
+   "n": null,
+   "slug": "haath_dho",
+   "story": "Semmelweis hand-washing (made, not yet posted)"
+  },
+  {
+   "n": 5,
+   "slug": "rassi_kaat_do",
+   "story": "Otis elevator safety brake, New York 1854"
+  },
+  {
+   "n": 6,
+   "slug": "ek_gilaas_bacteria",
+   "story": "Barry Marshall drinks H. pylori to prove ulcers come from a germ, Perth 1984"
+  },
+  {
+   "n": 7,
+   "slug": "registan_mein_gaddhe",
+   "story": "Yacouba Sawadogo's zai pits: dry-season pits filled with dung grow a forest, Burkina Faso c. 1980"
+  },
+  {
+   "n": 8,
+   "slug": "himalaya_ka_saboot",
+   "story": "Alfred Wegener's continental drift: the continents fit like a puzzle, mocked, died in Greenland 1930, proven by sea-floor spreading; India hits Asia -> Himalaya (Germany 1912)"
+  },
+  {
+   "n": 9,
+   "slug": "choolhe_pe_rubber",
+   "story": "Charles Goodyear cooks rubber, mocked and jailed for debt; rubber and sulfur on a hot stove does not melt: vulcanisation (Woburn, Massachusetts 1839); tyres and chappals today"
+  },
+  {
+   "n": 10,
+   "slug": "chaand_wali_rocket",
+   "story": "Robert Goddard's Moon rocket: a thin rocket in a snowy field (Auburn 1926), mocked by a newspaper editorial (1920), 1929 police calls and ban, moved to the desert, died 1945; the paper's correction the day after Apollo 11 launched (17 July 1969); balloon / gas thrown back / works in a vacuum; Chandrayaan today"
+  },
+  {
+   "n": 11,
+   "slug": "barf_ka_jahaaz",
+   "story": "Frederic Tudor's ice ship: Boston ice sent to Martinique (1806), the Boston Gazette's 'slippery speculation' joke, the ice melts, debtors' prison 1812-13; sawdust and tight-packed blocks; the brig Tuscany reaches Calcutta in September 1833 with ~100 of 180 tons; sharbat in Calcutta"
+  },
+  {
+   "n": 12,
+   "slug": "barf_ki_chhadi",
+   "story": "Frank Epperson's Popsicle: 11-year-old leaves soda drink with a stirring stick on the porch on a freezing night (1905, Bay Area), ice on a stick; 18 years later makes them for his kids, sells 'Epsicles' at Neptune Beach amusement park (Alameda, 1923); kids call them Pop's 'sicles; patent 1924, sells the rights to the Joe Lowe Co. in 1925 ('I was flat and had to liquidate all my assets... I haven't been the same since'); over 2 billion Popsicles sold a year. Hindi version of en03, voice by Khaled."
+  },
+  {
+   "n": 13,
+   "slug": "dabba_marod_do",
+   "story": "Wright brothers' twisted inner-tube box (1899 bicycle shop) -> wing warping; 12 s on the sand at Kitty Hawk 1903, the Dayton papers wouldn't print it ('Why do we print such tripe?'), called liars; Le Mans 1908 banking turns, 'Nous sommes battus'; ailerons today. Gemini voice, bean cast."
+  },
+  {
+   "n": 14,
+   "slug": "gusse_ka_aloo",
+   "kit": "cartoon-test",
+   "story": "George Crum potato chips legend: angry chef slices potatoes paper-thin for a fussy customer (Saratoga, 1853), Saratoga Chips, own restaurant 1860 with chips on every table, never patented, ~Rs 4 lakh crore a year today. VoxCPM voice. Posted by hand."
+  },
+  {
+   "n": 15,
+   "slug": "galti_ka_gond",
+   "kit": "cartoon-test",
+   "story": "Post-it Notes: Spencer Silver at 3M tries to make a strong glue and makes a weak one (1968); five years no use; Art Fry's choir-book bookmarks keep falling out, he uses the weak glue (1973/74) and writes a note on his boss's report; 1977 test markets barely sell; 1978 free samples in Boise, ~90% say they'd buy; nationwide 1980; ~50 billion made a year (Quartz 2018 via Econlife). Cartoon test 2. Gemini voice (Achird). English version en04 from the same picture."
+  },
+  {
+   "n": 16,
+   "slug": "pighli_chocolate",
+   "kit": "cartoon-test",
+   "story": "Microwave oven: an engineer (Percy Spencer, Raytheon) at a radar magnetron finds the chocolate bar in his pocket melted (1945); popcorn kernels pop, an egg bursts on a colleague's face; microwaves fed into a metal box cook food; patent filed Oct 1945; the first oven (1947) ~6 ft, ~750 lb (340 kg), ~$5,000, didn't catch on at home; 1967 Amana countertop $495; ~$15 billion of microwaves sold a year (2023 market estimates); Spencer got a $2 gratuity. Cartoon test 3. Gemini voice (Achird). English version en05 from the same picture."
+  },
+  {
+   "n": 17,
+   "slug": "thandi_hawa",
+   "kit": "3d-bean",
+   "story": "Bessemer process: a man blows cold air through molten iron and says it will get hotter (London, 1856); steel was dear and slow; a pear-shaped pot with holes in the bottom, molten iron poured in, air blown: a fountain of fire, sparks, clean steel in ~20 minutes; licences sold to ironmasters, their steel brittle (phosphorus), the press attacks him; clean iron and his own works (Sheffield); steel from ~£50 a ton to £4 (by 1875); explainer: oxygen burns the carbon, the burning is the heat; rails, bridges, buildings today. Gemini voice (Achird), bean cast. English version en06 from the same picture."
+  },
+  {
+   "n": 18,
+   "slug": "hawa_wali_machhli",
+   "kit": "animation-engine",
+   "story": "Frozen food: a fur trader in Labrador (1912-15) sees fish freeze almost instantly in the -40 wind (the locals' method) and stay fresh; city frozen fish was slow-frozen and mushy; his first company (1922) went bankrupt; slow freezing grows big ice crystals that tear the flesh, quick freezing keeps it; 1929 sold with patents for $22 million; frozen food today ~USD 325 billion (~Rs 27 lakh crore) a year. Made with the NoCodeHack animation engine, Gemini voice."
+  },
+  {
+   "n": 19,
+   "slug": "band_dabba",
+   "kit": "animation-engine",
+   "story": "Pressure cooker: a man (Denis Papin, London 1679) locks hard bones in an iron pot with a screwed lid and a weighted valve; 1682 Royal Society supper: bones 'soft as cheese' with little coal (Evelyn's diary); rival cook with a big open pot (dramatised); explained by dal not cooking on a mountain and trapped steam above 100 C; Hawkins alone has sold 110 million cookers"
+  }
+ ],
+ "test_decision": "3D (tests did not beat 3D)",
+ "test_results_20dec": "3 cartoon tests avg: YT 1,371 views / 16 likes, IG 2,244 views / ~55% viewed; last 5 3D avg: YT 2,070 / 38, IG 2,209 / 56%. #12 Popsicle YT 18,578 a one-off."
 }
