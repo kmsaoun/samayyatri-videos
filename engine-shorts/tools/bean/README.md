@@ -1,0 +1,27 @@
+# The bean cast (our own characters inside the animation engine), used from #20 on (Khaled's yes, 22 Dec 2026)
+
+`tools/setup.sh` adds it to the engine by itself (prints "bean cast added"). Pictures: `characters.jpg` (12 people),
+`faces.jpg` (all faces). A full worked film: `example/scene.py` (video 18 redone; needs sk18's voice.mp3 beside it).
+
+```python
+from engine.characters import pose                       # same pose()/walk() calls as the engine's own people
+from engine.characters.bean import BeanSpec as B, talk_shape
+hero = B("Hero", "#1f8f8a", hat="trapper", hatcol="#8a4a24", scarf="#e5262f", belt="#5a3418", collar="")
+head, H = pose(m, t, hero, V(0,0,0), yaw=.3, expression="excited", talk=talk_shape(WORDS, t, line=1), hands=[...], id="hero")
+Scene(..., cast=(hero, ...))                             # list every BeanSpec here
+```
+- Looks: body colour; hair short/sidepart/bald/balding/topknot/bun/curly/braid/long/spiky/none + haircol; hat none/peaked/flat/
+  top/turban/bowler/trapper/chef + hatcol, hatband; collar, buttons ("" = none), belt, tie, bowtie, braces, sash, apron, scarf,
+  hivis, tag, star, chain; beard full/goatee, mustache walrus/handlebar, beardcol; glasses, bindi, earrings, stubble; fat 0.9-1.25,
+  tall 0.8-1.1.
+- Faces: neutral smirk sly happy laugh excited content sad cry scared shock surprised worried confused angry furious tired
+  thinking blink (smile, squint, determined also work).
+- `talk=` moves the mouth: use it when a character says the line to camera ("Bola, ..."), not under the narrator.
+- Every character needs a different body colour AND a different hat or hair AND shape. Hero look changes every episode.
+- Hands are round balls: show an action with the prop in front of the hand, no pointing fingers.
+
+## Framing (heads are bigger than the engine's: head centre ~2.73 high, radius 0.62, top hat up to ~4.0)
+- One person, head to belt: F(p, 2.3, 6.2, .., fov 38). Two people: distance 9-10, fov 42-46. Face close-up: distance 5.5-6.
+- Side view: the face slides round to the camera by itself, so profiles still act.
+- ALWAYS run `.venv/bin/python tools/headcheck.py stories/<slug>` before drawing stills (seconds, no drawing): no "FIX" line may
+  last longer than ~0.4 s. It can't see a wall in front of the camera (a plain brown still = camera inside a house): the still sheet does.

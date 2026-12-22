@@ -4,6 +4,8 @@ Trial from 21 Dec 2026 (#18 Hawa Wali Machhli was the first). Engine: github.com
 (Python + ModernGL, its own 3D toon cast and snowy town sets). Read its `.claude/skills/animation-engine/SKILL.md`,
 `engine/SCENE_API.md`, `prompts/storytelling.md`, and our first film `sk18_hawa_wali_machhli/` (scene.py, REVISIONS.md).
 
+**Characters: our own bean cast from #20 on. Read `tools/bean/README.md` first.** The engine's own people are only the fallback.
+
 1. `bash tools/setup.sh /home/claude/animation-engine` (clone, venv, headless EGL patch, AE_SAMPLES patch, doctor).
 2. Story folder `stories/<slug>/` in the engine with scene.py, voice.mp3, words.json (Hinglish words, engine format).
 3. Stills: `AE_EGL=1 .venv/bin/python -m engine still stories/<slug> --at <times>` (portrait frames are narrow: people are
