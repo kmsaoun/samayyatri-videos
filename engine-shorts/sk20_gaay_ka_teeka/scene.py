@@ -329,23 +329,25 @@ def build_shots():
     add("jump", 23.45, F(VIL + V(0.15, 0, 0.5), 2.1, 8.2, -8, 0.8, 44), punch=Lw(5, 10))
     add("reject", L(6), F(BIG_O, 2.3, 7.0, 10, 0.4, 42), punch=Lw(6, 5))
     add("rumour", 26.7, F(TOWN + V(0, 0, 2.6), 2.3, 11.0, 4, 0.6, 44), noon, Lw(6, 13))
-    add("hansi", L(7), F(HERO_O + V(-0.4, 0, 0.6), 1.7, 9.5, 3, -0.2, 44), punch=Lw(7, 9))
-    add("matkarna", 32.3, F(HERO_O, 2.25, 5.2, 0, -0.1, 38), punch=Lw(7, 12))
+    add("hansi", L(7), F(HERO_O + V(-0.4, 0, 0.4), 1.7, 10.6, 3, -0.2, 44), punch=Lw(7, 5))
+    add("gaaywali", Lw(7, 7) - 0.06, F(COW_O + V(0.95, 0, 0.2), 1.55, 6.8, 22, 0.3, 42), punch=Lw(7, 9))
+    add("agar", Lw(7, 10) - 0.05, F(HERO_O, 2.2, 6.4, -6, 0.1, 40), punch=Lw(7, 13))
+    add("stare", Lw(7, 15) - 0.04, F(HERO_O + V(-0.42, 0, 0), 2.5, 7.7, 0, 0.0, 40), punch=Lw(7, 18))
     add("spread", L(8), F(SICK + V(0.2, 0, 0.3), 2.0, 11.0, -6, 0.8, 46), dusk, Lw(8, 6))
-    add("mohalla", 36.15, F(SICK, 2.6, 12.0, 12, 2.2, 48), dusk, Lw(8, 10))
+    add("mohalla", 39.85, F(SICK, 2.6, 12.0, 12, 2.2, 48), dusk, Lw(8, 10))
     add("ruko", L(9), F(LAB + V(1.4, 0, 0.6), 1.7, 8.2, 0, 0.6, 50), noon, Lw(9, 2))
-    add("kaise", 39.45, F(LAB + V(1.5, 0, 0.5), 2.2, 6.8, 0, 0.2, 40), noon, Lw(9, 8))
+    add("kaise", 43.15, F(LAB + V(1.5, 0, 0.5), 2.2, 6.8, 0, 0.2, 40), noon, Lw(9, 8))
     add("pitch", L(10), F(LAB + V(-3.0, 0, 0.4), 1.6, 8.6, 80, 0.7, 54), noon, Lw(10, 3))
-    add("twins", 42.35, F(LAB + V(0.55, 0, 0.4), 1.5, 6.6, 0, 0.7, 44), noon, Lw(10, 8))
-    add("same", 44.0, F(LAB + V(0.55, 0, 0.4), 1.45, 5.4, 0, 0.5, 40), noon, Lw(10, 12))
+    add("twins", 46.05, F(LAB + V(0.55, 0, 0.4), 1.5, 6.6, 0, 0.7, 44), noon, Lw(10, 8))
+    add("same", 47.7, F(LAB + V(0.55, 0, 0.4), 1.45, 5.4, 0, 0.5, 40), noon, Lw(10, 12))
     add("practice", L(11), F(GUARD_O + V(0, 0, -0.9), 1.8, 7.6, 75, 0.5, 46), noon, Lw(11, 4))
-    add("smash", 47.2, F(GUARD_O + V(0, 0, -0.7), 1.9, 6.8, 100, 0.4, 44), noon, Lw(11, 14))
+    add("smash", 50.9, F(GUARD_O + V(0, 0, -0.7), 1.9, 6.8, 100, 0.4, 44), noon, Lw(11, 14))
     add("vacca", L(12), F(LAB + V(2.8, 0, 0.2), 2.4, 9.0, 0, 0.4, 48), noon, Lw(12, 3))
-    add("vaccine", 51.75, F(LAB + V(2.1, 0, 0.8), 2.3, 6.0, 10, 0.2, 40), noon, Lw(12, 12))
+    add("vaccine", 55.45, F(LAB + V(2.1, 0, 0.8), 2.3, 6.0, 10, 0.2, 40), noon, Lw(12, 12))
     add("board", L(13), F(BOARD + V(0, 0, -0.6), 3.1, 11.0, 0, 0.6, 46), dusk, Lw(13, 7))
-    add("cheer", 57.75, F(BOARD + V(0, 0, 0.6), 2.2, 11.5, -8, 0.8, 46), noon, Lw(13, 18))
+    add("cheer", 61.45, F(BOARD + V(0, 0, 0.6), 2.2, 11.5, -8, 0.8, 46), noon, Lw(13, 18))
     add("teeka", L(14), F(CLINIC + V(-0.1, 0, 0.2), 1.95, 7.2, 8, 0.3, 42), noon, Lw(14, 3))
-    add("back", 62.45, F(VIL + V(-0.5, 0, 0.0), 1.8, 11.5, -5, 1.2, 50), punch=None)
+    add("back", 66.15, F(VIL + V(-0.5, 0, 0.0), 1.8, 11.5, -5, 1.2, 50), punch=None)
     shots = []
     he, ha, hf = OPEN
     h0 = (he - (ha - he) * 0.10, ha, hf * 1.12)
@@ -471,7 +473,7 @@ def village_scene(m, t, n):
               expression=face(t, "surprised", [(Lw(5, 11), 40, "excited")]), id="hero")
             P(m, t, maid, MAID_O + V(0.6, 0, 0.2), yaw=0.7, expression=face(t, "surprised", [(Lw(5, 11) + 0.2, 40, "happy")]), id="maid")
         return
-    if n in ("hansi", "matkarna"):
+    if n in ("hansi", "gaaywali", "agar", "stare"):
         if n == "hansi":
             # the crowd laughs at him in the back; he stands calm, the top third stays clear sky
             P(m, t, hero, HERO_O + V(-0.4, 0, 0.6), yaw=0.1, nod=0.04 * sin(4 * t), expression="smirk", id="hero")
@@ -479,12 +481,23 @@ def village_scene(m, t, n):
                 p = HERO_O + V(-2.2 + 1.15 * i, 0, -2.6 - 0.4 * (i % 2))
                 P(m, t, c, p, yaw=0.3 * (1.5 - i) * 0.5, nod=0.15 * sin(14 * t + i), lean=-0.12,
                   expression="laugh", id=c.name)
-        else:
-            up_ = ease(Lw(7, 11) - 0.3, Lw(7, 11) + 0.1, t)
-            shake = 0.28 * sin(11 * t) * ease(Lw(7, 12) - 0.2, Lw(7, 12), t)
-            P(m, t, hero, HERO_O, yaw=0.0, turn=shake, nod=0.02,
-              hands=[None, lerp(HERO_O + V(0.7, 1.2, 0.3), HERO_O + V(0.6, 2.15, 0.6), up_)],
-              expression="sly", id="hero")
+        elif n == "agar":
+            # "if you don't like such stories...": leans in to the viewer, palm up
+            up_ = ease(Lw(7, 10), Lw(7, 10) + 0.35, t)
+            P(m, t, hero, HERO_O, yaw=0.12, turn=0.10 * sin(5 * t), nod=0.05 * sin(7 * t), lean=0.10 * up_,
+              hands=[None, lerp(HERO_O + V(0.7, 1.2, 0.3), HERO_O + V(0.95, 1.95, 0.55), up_)],
+              expression=face(t, "smirk", [(Lw(7, 13), 90, "sly")]), id="hero")
+        elif n == "stare":
+            # "...then definitely don't follow": shakes his head, then a silent stare; the cow slides in and stares too
+            end = Lw(7, 19) + 0.55
+            shake = 0.26 * sin(13 * t) * ease(Lw(7, 16), Lw(7, 17), t) * (1 - ease(end - 0.2, end, t))
+            stop = ease(Lw(7, 15), Lw(7, 15) + 0.25, t) * (1 - ease(end - 0.05, end + 0.2, t))
+            P(m, t, hero, HERO_O, yaw=0.0, turn=shake, lean=0.05 * (1 - ease(end, end + 0.3, t)),
+              hands=[None, lerp(HERO_O + V(0.7, 1.2, 0.3), HERO_O + V(0.62, 2.05, 0.75), stop)],
+              expression=face(t, "sly", [(end, 90, "neutral"), (end + 0.52, 90, "blink"), (end + 0.62, 90, "neutral")]), id="hero")
+            k = ease(end + 0.05, end + 0.4, t)
+            if k > 0.01:
+                cow(m, HERO_O + V(-3.9 + 1.55 * k, 0, -0.75), yaw=-0.45, moo=0.0, s=1.25)
         return
 
 
@@ -625,7 +638,7 @@ def lab_scene(m, t, n):
               expression=face(t, "sly", [(hit, 60, "excited")]), id="guard")
             bat(m, g + V(-0.1, 1.3, -0.4), 0.3 - 2.0 * swing)
             if t < hit:
-                pos = LAB + V(-3.0, 1.3, -2.4 + 1.6 * sat((t - 47.2) / (hit - 47.2)))
+                pos = LAB + V(-3.0, 1.3, -2.4 + 1.6 * sat((t - 50.90) / (hit - 50.90)))
                 germ(m, pos, 0.95, C_POX, "angry", spin=2 * t)
             else:
                 age = sat((t - hit) / 0.8)
@@ -679,7 +692,7 @@ CUES = [
     (Lw(1, 2), "rumble"), (Lw(1, 6), "thump"), (Lw(2, 2), "pass"), (Lw(2, 11), "chime"),
     (Lw(3, 1), "click"), (Lw(3, 9), "pass"), (Lw(4, 2), "thump"), (Lw(4, 7), "click"), (Lw(4, 11), "chime"),
     (Lw(5, 6), "rumble"), (Lw(5, 8), "click"), (Lw(5, 10), "chime"), (Lw(5, 10) + 0.4, "thump"),
-    (Lw(6, 5), "pass"), (Lw(6, 13), "crack"), (Lw(7, 9), "click"), (Lw(7, 12), "thump"),
+    (Lw(6, 5), "pass"), (Lw(6, 13), "crack"), (Lw(7, 7), "pass"), (Lw(7, 18), "thump"), (Lw(7, 19) + 0.85, "click"),
     (Lw(8, 5), "wind"), (Lw(8, 10), "rumble"), (Lw(9, 0), "chime"), (Lw(9, 8), "pass"),
     (Lw(10, 3), "pass"), (Lw(10, 8), "thump"), (Lw(10, 12), "click"), (Lw(11, 4), "crack"), (Lw(11, 14), "crack"),
     (Lw(11, 14) + 0.1, "thump"), (Lw(12, 3), "click"), (Lw(12, 12), "chime"), (Lw(13, 7), "rumble"),

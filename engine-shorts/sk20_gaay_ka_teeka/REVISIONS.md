@@ -135,3 +135,9 @@ Note: "blacks" is measured differently from sk19's table (share of dark pixels),
   9, 10 sped up 1.03-1.13x, the rest at 1.0x. Follow line 3 (English) starts at 29.72 s.
 - Same engine music and effects (engine.audio.mix with the English voice, -14.5 LUFS), English word captions, same loop
   and pop-up.
+
+## Version 2 (23 Dec, before posting; this is the one that went out)
+Khaled: the follow line was not hooking or convincing. Rebuilt to his structure (see tools/follow_lines.md): joke from the story,
+"not into that? definitely don't follow", then a 1.1 s silent stare in which the cow slides in and the button is clicked.
+Only 29.68-37.48 s is new (was 29.68-33.78 s); everything after it moved by 3.7 s. Length 69.4 s, -14.3 LUFS, pop-up from 35.1 s,
+click at 36.47 s. Files: videos/sk20_gaay_ka_teeka_v2_yt.mp4 / _ig.mp4, English en09_vaccine_v2_*.mp4.
