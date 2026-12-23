@@ -12,6 +12,8 @@ It was a general advert that stopped the story, and the next line came straight 
 Worked example: `sk20_gaay_ka_teeka/scene.py`, shots hansi, gaaywali, agar, stare.
 
 ## Rules
+- This file is newer than the daily task's text. Where they differ, this file wins: there are no numbered lines any more, the pop-up time
+  is the T below (not the start of the line), and the English line is a translation of that day's own Hindi line.
 - It REPLACES the older "no call to action in the video" rule for this one joke only. No other follow request, no first comment, no
   call to action in the post caption.
 - At 40-55 % of the film, right after the funniest or strangest moment, so part 1 can joke about it. Never in the first 10 seconds,
