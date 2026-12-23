@@ -34,3 +34,11 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
   side-by-side rows of 5+ always cut the edge faces after the punch-in.
 - Two people facing each other: keep them >= 1.9 apart and turn both ~40° to the camera, or their heads merge.
 - A character not needed in the last shot is better left out than crossing the frame edge in the loop pull-back.
+
+## Lessons from #21 (sk21_rubber_ka_jhaadu)
+- Sets need their trees kept inside their own area: a second set 30 units away scattered pines over the first set's cameras
+  (camera "behind a tree", one shot all white). Put sets >= 60 apart and keep random pines within ~15 units of their own origin.
+- Vehicles from blobs work well: sk21 has `tram()` (open front platform, snowy glass, swinging wiper), `car()` (early or
+  modern with wipers), `wiper()`, `mop()`, `squeegee()`. A glass box in front of a driver hides his face from most angles:
+  keep windshields low and narrow.
+- The silent beat: `tools/mix_duck.py STORY VOICE OUT.wav BEAT_START BEAT_END` lowers the music to x0.3 there (60 ms ramps).
