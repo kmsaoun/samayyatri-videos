@@ -6,6 +6,12 @@ Trial from 21 Dec 2026 (#18 Hawa Wali Machhli was the first). Engine: github.com
 
 **Characters: our own bean cast from #20 on. Read `tools/bean/README.md` first.** The engine's own people are only the fallback.
 **Every video from #20 on has one "don't follow" line at 40-55%, with the pop-up on it: `tools/follow_lines.md`.**
+**ONE RUN AT A TIME (Khaled's rule). First thing in every run, before story, voice or anything else: pull main and look for
+`pipeline/RUNNING.json`.** If it is there and `started` is less than 6 hours ago and it isn't your own run, WAIT: poll in the foreground
+(sleep 540, git fetch, look again) and do nothing else until the file is gone, then pull main and start as normal. Older than 6 hours =
+a crashed run: carry on and say so in the summary. When you start, push your own `pipeline/RUNNING.json`
+({"started": "<ISO time>", "by": "nightly" or "extra", "number": NN}); delete it in your last push, also when the run fails.
+
 **Extra runs (23 Dec to 3 Jan 2027, Khaled wants to use his doubled Claude limit): the daily task may also be started by hand to build a
 stock of finished videos.** So: pull main again just before you pick the story and before you push (another run may have added one); each
 video goes to the next free 15:00 day. Send "ENGINE TRIAL RESULTS" and "FOLLOW LINE RESULTS" only when every video they compare has been
