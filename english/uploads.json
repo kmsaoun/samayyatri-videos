@@ -316,6 +316,41 @@
         "tiktok"
       ],
       "facts_note": "14 May 1796: Edward Jenner inoculated James Phipps, 8, with cowpox from a milkmaid's hand; six weeks later exposed him to smallpox, no disease (PBS NewsHour; PMC6047259; WHO says two months). Rural belief that cowpox protected (WHO). Royal Society rejected his 1797 paper; he self-published in 1798 (PMC6047259; Our World in Data). Rumours the vaccine would turn people into cows; Gillray etching 1802 (WHO). Variolated people could infect others (Our World in Data). ~300 million smallpox deaths in the 20th century (D. A. Henderson via Our World in Data); eradication declared May 1980 (WHO). Vaccine from Latin vacca. Dramatised: the laughing friend, a single town doctor as the rival, the whole street falling ill, people growing horns, the cricket explainer. English version of Sachchi Kahaani #20, same picture (NoCodeHack animation engine, our bean cast); one spoken 'Don't follow' line at 29.7 s."
+    },
+    {
+      "id": "en10",
+      "status": "ready",
+      "video_files": {
+        "youtube_shorts": "videos/en10_wiper_yt.mp4",
+        "instagram_reels": "videos/en10_wiper_ig.mp4",
+        "tiktok": "videos/en10_wiper_ig.mp4"
+      },
+      "video_urls": {
+        "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en10_wiper_yt.mp4",
+        "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en10_wiper_ig.mp4",
+        "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en10_wiper_ig.mp4"
+      },
+      "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+      "cover_file": "videos/en10_cover.jpg",
+      "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en10_cover.jpg",
+      "length_seconds": 64,
+      "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+      "title": "She Invented the Wiper… and Got Nothing",
+      "description": "In a New York winter, Mary Anderson watched a streetcar driver who couldn't see through his snowy windshield. She designed a rubber blade worked by a lever from inside, and got a patent in 1903. A company said it had no commercial value, and people said it would distract drivers. Her patent ran out in 1920 and she never earned a cent, but almost every car has her idea today.\n\nThe true story of Mary Anderson and the windshield wiper.\n\n#shorts #history #truestory #inventions #cars",
+      "hashtags": [
+        "#shorts",
+        "#history",
+        "#truestory",
+        "#inventions",
+        "#cars"
+      ],
+      "pinned_comment": "Next time it rains, look at your wipers and remember: a company once said there was \"no money in this.\" 🚗❄️",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "tiktok"
+      ],
+      "facts_note": "Mary Anderson saw a New York streetcar driver struggle with a snowy windshield (winter 1902; Wikipedia/The Drive). Device: lever inside, rubber blade outside, counterweight for contact, removable (Wikipedia; History.com). US Patent 743,801, 10 Nov 1903. 1905: a Canadian firm said it was not 'of such commercial value as would warrant our undertaking its sale' (Wikipedia). People said it would distract drivers and cause accidents (History.com). Patent expired 1920; she never profited (Wikipedia, History.com, The Drive). Wipers on almost all cars today (The Drive). Dramatised: the laughing friend, one smart driver as the doubter, the crash into a snowbank, the floor-squeegee explainer. English version of Sachchi Kahaani #21, same picture (NoCodeHack animation engine, our bean cast); one spoken 'definitely don't follow' joke at 26.1 s with a silent beat."
     }
   ]
 }
