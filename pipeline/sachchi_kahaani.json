@@ -1,5 +1,5 @@
 {
- "next_number": 21,
+ "next_number": 22,
  "used": [
   {
    "n": 1,
@@ -109,6 +109,14 @@
    "cast": "bean",
    "follow_line": "3",
    "story": "First vaccine: a country doctor (Edward Jenner, Berkeley 1796) rubs cowpox from a milkmaid's hand into an 8-year-old boy's arm; milkmaids' saying that cowpox protects; six weeks later real smallpox does nothing; Royal Society rejects the paper, rumours that the shot turns people into cows (Gillray 1802); rival = variolation doctors whose patients could spread smallpox (dramatised as one street); explained with a cricket practice match; vacca -> vaccine; ~300 million smallpox deaths in the 20th century, eradicated 1980. Gemini voice, bean cast, follow line 3 at 29.7 s (45%). Trial day 2."
+  },
+  {
+   "n": 21,
+   "slug": "rubber_ka_jhaadu",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "follow_line": "Is page pe saari kahaaniyan sachchi hain... jhaadu wali gaadi ki bhi! Agar aisi kahaaniyan pasand nahi... toh bilkul follow mat karna.",
+   "story": "Windshield wiper: a woman (Mary Anderson, New York winter 1902) sees a streetcar driver who can't see through the snowy glass and has to lean out or stop to wipe it by hand; she designs a rubber blade on the outside worked by a lever inside, pressed on by a counterweight; patent 743,801 (1903); a Canadian firm: not of commercial value (1905); people said it would distract drivers and cause accidents; rival = the smartest driver with his head out (dramatised crash into a snowbank); explained with the floor wiper at home; patent expired 1920, she never earned from it; almost every car has wipers today. Gemini voice, bean cast, follow joke at 25.98 s (40%), silent beat to 33.62 s. Trial day 3."
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",
