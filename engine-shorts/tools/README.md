@@ -5,6 +5,7 @@ Trial from 21 Dec 2026 (#18 Hawa Wali Machhli was the first). Engine: github.com
 `engine/SCENE_API.md`, `prompts/storytelling.md`, and our first film `sk18_hawa_wali_machhli/` (scene.py, REVISIONS.md).
 
 **Characters: our own bean cast from #20 on. Read `tools/bean/README.md` first.** The engine's own people are only the fallback.
+**Every video from #20 on has one "don't follow" line at 40-55%, with the pop-up on it: `tools/follow_lines.md`.**
 
 1. `bash tools/setup.sh /home/claude/animation-engine` (clone, venv, headless EGL patch, AE_SAMPLES patch, doctor).
 2. Story folder `stories/<slug>/` in the engine with scene.py, voice.mp3, words.json (Hinglish words, engine format).
