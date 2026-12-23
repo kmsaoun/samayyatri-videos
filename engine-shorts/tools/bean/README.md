@@ -25,3 +25,12 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
 - Side view: the face slides round to the camera by itself, so profiles still act.
 - ALWAYS run `.venv/bin/python tools/headcheck.py stories/<slug>` before drawing stills (seconds, no drawing): no "FIX" line may
   last longer than ~0.4 s. It can't see a wall in front of the camera (a plain brown still = camera inside a house): the still sheet does.
+
+## Lessons from #20 (sk20_gaay_ka_teeka)
+- Coloured props without new materials: `from engine.characters.bean import blob, tube` and draw with k=81, any colour,
+  edge=0.018 for the ink outline. sk20's scene.py has ready helpers: `cow()` (moo lifts the head), `horns()` and `spots()`
+  on a head returned by pose(), `germ()` (spiky ball with a face), `jar()`, `bat()`.
+- Groups in portrait: pack people 0.65-0.95 apart in two rows (front/back 1.2 apart), and pull the camera back ~1.3x;
+  side-by-side rows of 5+ always cut the edge faces after the punch-in.
+- Two people facing each other: keep them >= 1.9 apart and turn both ~40° to the camera, or their heads merge.
+- A character not needed in the last shot is better left out than crossing the frame edge in the loop pull-back.

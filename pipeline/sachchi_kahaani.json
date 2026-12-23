@@ -1,5 +1,5 @@
 {
- "next_number": 20,
+ "next_number": 21,
  "used": [
   {
    "n": 1,
@@ -101,6 +101,14 @@
    "slug": "band_dabba",
    "kit": "animation-engine",
    "story": "Pressure cooker: a man (Denis Papin, London 1679) locks hard bones in an iron pot with a screwed lid and a weighted valve; 1682 Royal Society supper: bones 'soft as cheese' with little coal (Evelyn's diary); rival cook with a big open pot (dramatised); explained by dal not cooking on a mountain and trapped steam above 100 C; Hawkins alone has sold 110 million cookers"
+  },
+  {
+   "n": 20,
+   "slug": "gaay_ka_teeka",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "follow_line": "3",
+   "story": "First vaccine: a country doctor (Edward Jenner, Berkeley 1796) rubs cowpox from a milkmaid's hand into an 8-year-old boy's arm; milkmaids' saying that cowpox protects; six weeks later real smallpox does nothing; Royal Society rejects the paper, rumours that the shot turns people into cows (Gillray 1802); rival = variolation doctors whose patients could spread smallpox (dramatised as one street); explained with a cricket practice match; vacca -> vaccine; ~300 million smallpox deaths in the 20th century, eradicated 1980. Gemini voice, bean cast, follow line 3 at 29.7 s (45%). Trial day 2."
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",
