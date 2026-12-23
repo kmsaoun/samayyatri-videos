@@ -281,6 +281,41 @@
         "tiktok"
       ],
       "facts_note": "Denis Papin showed his steam digester (a pressure cooker with a safety valve) to the Royal Society in 1679 (Wikipedia; MacTutor). John Evelyn's diary, 12 April 1682: the hardest bones 'made as soft as cheese' with less than eight ounces of coals (quoted by Amusing Planet). The valve was a weighted lever that lifted to let steam out (Amusing Planet; MacTutor). Hawkins has sold over 110 million pressure cookers (Wikipedia 'Hawkins Cookers'). Closed cooker ~120°C; water boils cooler at altitude (standard physics). Dramatised: the laughing friend, the town cook as a single rival, people running from the hissing pot, the guest's tooth. English version of Sachchi Kahaani #19, same picture (NoCodeHack animation engine)."
+    },
+    {
+      "id": "en09",
+      "status": "ready",
+      "video_files": {
+        "youtube_shorts": "videos/en09_vaccine_yt.mp4",
+        "instagram_reels": "videos/en09_vaccine_ig.mp4",
+        "tiktok": "videos/en09_vaccine_ig.mp4"
+      },
+      "video_urls": {
+        "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en09_vaccine_yt.mp4",
+        "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en09_vaccine_ig.mp4",
+        "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en09_vaccine_ig.mp4"
+      },
+      "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+      "cover_file": "videos/en09_cover.jpg",
+      "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en09_cover.jpg",
+      "length_seconds": 66,
+      "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+      "title": "He Gave a Boy a Cow Disease… and Invented Vaccines",
+      "description": "In 1796 country doctor Edward Jenner rubbed cowpox from milkmaid Sarah Nelmes's hand into the arm of 8-year-old James Phipps. Weeks later, real smallpox did nothing to the boy. The Royal Society rejected his paper and cartoons joked the shot would turn people into cows. The word vaccine comes from the Latin vacca, cow, and smallpox was wiped out in 1980.\n\nThe true story of Edward Jenner and the first vaccine.\n\n#shorts #history #truestory #science #medicine",
+      "hashtags": [
+        "#shorts",
+        "#history",
+        "#truestory",
+        "#science",
+        "#medicine"
+      ],
+      "pinned_comment": "Do you still have a vaccine scar on your arm? 💉🐄 Most of us do, thanks to one stubborn country doctor.",
+      "platforms": [
+        "youtube_shorts",
+        "instagram_reels",
+        "tiktok"
+      ],
+      "facts_note": "14 May 1796: Edward Jenner inoculated James Phipps, 8, with cowpox from a milkmaid's hand; six weeks later exposed him to smallpox, no disease (PBS NewsHour; PMC6047259; WHO says two months). Rural belief that cowpox protected (WHO). Royal Society rejected his 1797 paper; he self-published in 1798 (PMC6047259; Our World in Data). Rumours the vaccine would turn people into cows; Gillray etching 1802 (WHO). Variolated people could infect others (Our World in Data). ~300 million smallpox deaths in the 20th century (D. A. Henderson via Our World in Data); eradication declared May 1980 (WHO). Vaccine from Latin vacca. Dramatised: the laughing friend, a single town doctor as the rival, the whole street falling ill, people growing horns, the cricket explainer. English version of Sachchi Kahaani #20, same picture (NoCodeHack animation engine, our bean cast); one spoken 'Don't follow' line at 29.7 s."
     }
   ]
 }

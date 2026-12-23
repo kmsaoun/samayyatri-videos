@@ -18,3 +18,4 @@ should be posted to Samay Yatri or to the IShowSpeed clip channel).
 | en06 | `videos/en06_thandi_hawa_yt.mp4` (YouTube) / `videos/en06_thandi_hawa_ig.mp4` (Instagram, TikTok) | He Blew Cold Air Into Molten Iron… and Made Steel Cheap |
 | en07 | `videos/en07_frozen_food_yt.mp4` (YouTube) / `videos/en07_frozen_food_ig.mp4` (Instagram, TikTok) | He Left a Fish in the Wind… and Invented Frozen Food |
 | en08 | `videos/en08_pressure_cooker_yt.mp4` (YouTube) / `videos/en08_pressure_cooker_ig.mp4` (Instagram, TikTok) | He Locked Bones in a Pot… and Invented the Pressure Cooker |
+| en09 | `videos/en09_vaccine_yt.mp4` (YouTube) / `videos/en09_vaccine_ig.mp4` (Instagram, TikTok) | He Gave a Boy a Cow Disease… and Invented Vaccines |
