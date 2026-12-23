@@ -1,41 +1,39 @@
-# The "don't follow" line (Khaled's request, 23 Dec 2026): one in every video from #20 on, Hindi and English
+# The "don't follow" joke (Khaled, 23 Dec 2026): one in every video, Hindi and English
 
-Reverse-psychology follow line in the middle of the voiceover. It REPLACES the older "no call to action in the video" rule for this
-one line only. Still no other follow/subscribe request, no first comment, and no call to action in the post caption.
+Khaled on the first try (#20 v1: "This page is full of people who got laughed at, then won. Don't follow."): not hooking, not convincing.
+It was a general advert that stopped the story, and the next line came straight after it. His structure, use it every time:
+
+1. **What the page is, made interesting with a joke from THIS story.** "Every story on this page is real... yes, even the cow one!"
+2. **"If you're not into that... definitely don't follow."** With a short pause (0.3-0.6 s) before "definitely".
+3. **A silent beat of about 1 second.** Nobody speaks, no caption, the music drops to ~30 %. The character stops, looks at the viewer
+   with a flat face and blinks; something from the story slides into the frame and stares too (the cow). The FOLLOW / SUBSCRIBE button
+   is clicked in this silence. The viewer needs this second to get the joke and act on it. Never cut it to save time.
+
+Worked example: `sk20_gaay_ka_teeka/scene.py`, shots hansi, gaaywali, agar, stare.
 
 ## Rules
-- One line per video, its own script line, spoken by the narrator at 40-55% of the film: after the twist is out, before the payoff.
-  Never in the first 10 seconds, never over the last lines or a question at the end.
-- Max ~14 words, 3-4 s. Take the words out of the rest of the script, so the film stays 60-65 s and under ~210 words in total.
-- Platform-neutral: always say "follow", never "subscribe". One voiceover serves both files; only the pop-up differs
-  (red SUBSCRIBE on YouTube, blue FOLLOW on Instagram).
-- The pop-up starts when this line starts: `post.sh film.mp4 outdir <start of the line in seconds>` (Hindi and English each use
-  their own time). The shot needs a clear top third.
-- Picture: a character of the story turns to the camera with a sly face and shakes the head or holds up a hand; the camera punches
-  in on "mat karna" / "don't". Don't move the mouth: it is the narrator's line. The story carries on in the next shot.
-- Captions show it word by word like the rest.
-- Never the same number two videos in a row; a topic line when it fits. Write `"follow_line": "3"` (or "food"...) beside the story in
-  pipeline/sachchi_kahaani.json and look at the last few before choosing.
-- The English line has the same number as the Hindi one. Lines must be true: no invented follower or viewer counts.
+- It REPLACES the older "no call to action in the video" rule for this one joke only. No other follow request, no first comment, no
+  call to action in the post caption.
+- At 40-55 % of the film, right after the funniest or strangest moment, so part 1 can joke about it. Never in the first 10 seconds,
+  never over the last lines or a question at the end.
+- Spoken part 5-6.5 s, then the beat. Shorten other lines so the film stays under ~66 s.
+- Write a NEW part 1 for every story: name its strangest thing. Parts 2 and 3 keep the same shape, change the words a little.
+  Everything said must be true: no invented follower or viewer counts, no "tomorrow..." promise unless it holds.
+- Always say "follow", never "subscribe". Voice style for this line: "teasing and deadpan, as a private joke with the viewer".
+- Pictures: general shot -> cut to the strange thing on its word -> the character leans in, sly face -> shakes the head on
+  "mat karna" / "don't" -> flat stare in the silence. Top third clear for the button.
+- `post.sh film.mp4 outdir T`: the click comes 1.37 s after T, so T = (end of the last word) + 0.1 - 1.37.
+- Lower the music in the beat in the mix (x0.3, 60 ms ramps). Captions disappear in the beat.
+- Put the line's text in pipeline/sachchi_kahaani.json as "follow_line" and don't repeat a wording from the last few.
 
-## Lines (Roman for captions, Devanagari for the voice, English)
-| no. | Hinglish | Devanagari | English |
-|---|---|---|---|
-| 1 | Yahan roz aisi sachchi kahaani aati hai jo jhoothi lagti hai. Follow mat karna. | यहाँ रोज़ ऐसी सच्ची कहानी आती है जो झूठी लगती है। फ़ॉलो मत करना। | This page is full of true stories that sound fake. Definitely don't follow. |
-| 2 | Warning! Yahan roz ajeeb sachchi kahaani aati hai. Pasand nahi? Follow mat karna. | वॉर्निंग! यहाँ रोज़ अजीब सच्ची कहानी आती है। पसंद नहीं? फ़ॉलो मत करना। | Warning: we post unbelievable true stories every day. Hate those? Don't follow. |
-| 3 | Yahan un logon ki kahaani hai jin pe duniya hansi thi. Follow mat karna. | यहाँ उन लोगों की कहानी है जिन पे दुनिया हँसी थी। फ़ॉलो मत करना। | This page is full of people who got laughed at, then won. Don't follow. |
-| 4 | Yahan roz ek aam aadmi kamaal kar deta hai. Boring? Follow mat karna. | यहाँ रोज़ एक आम आदमी कमाल कर देता है। बोरिंग? फ़ॉलो मत करना। | Every day here, a nobody does something huge. Sounds boring? Don't follow. |
-| 5 | Kal ki kahaani isse bhi ajeeb hai. Kuch bhi karna, follow mat karna. | कल की कहानी इससे भी अजीब है। कुछ भी करना, फ़ॉलो मत करना। | Tomorrow's story is even stranger than this one. Whatever you do, don't follow. |
-| 6 | Roz ek sachchi kahaani, jo sunne mein jhooth lage. Follow mat karna. | रोज़ एक सच्ची कहानी, जो सुनने में झूठ लगे। फ़ॉलो मत करना। | One true story a day that sounds made up. Prefer normal? Don't follow. |
-| 7 | Ye page itihaas ke sabse ajeeb ittefaakon ka hai. Follow bilkul mat karna. | ये पेज इतिहास के सबसे अजीब इत्तेफ़ाक़ों का है। फ़ॉलो बिल्कुल मत करना। | This page is history's weirdest accidents. Not for you? Do not follow. |
-| 8 | Follow kiya toh boring facts kabhi pasand nahi aayenge. Toh mat karna. | फ़ॉलो किया तो बोरिंग फ़ैक्ट्स कभी पसंद नहीं आएँगे। तो मत करना। | Following this page may ruin boring facts forever. So don't. |
-| 9 | Yahan log pehle hanste hain, phir maafi maangte hain. Follow mat karna. | यहाँ लोग पहले हँसते हैं, फिर माफ़ी माँगते हैं। फ़ॉलो मत करना। | Here, everyone laughs first and apologises later. Dangerous page. Don't follow. |
-| accident | Yahan galtiyon se bade aavishkaar bante hain. Pasand nahi? Follow mat karna. | यहाँ ग़लतियों से बड़े आविष्कार बनते हैं। पसंद नहीं? फ़ॉलो मत करना। | This page is full of accidents that became inventions. Hate those? Don't follow. |
-| food | Yahan roz ke khaane ki ajeeb sachchi kahaaniyan hain. Bhookh nahi? Follow mat karna. | यहाँ रोज़ के खाने की अजीब सच्ची कहानियाँ हैं। भूख नहीं? फ़ॉलो मत करना। | We post weird true stories behind everyday food. Not hungry? Don't follow. |
-| money | Yahan khaali jeb wale ajeeb tareeke se ameer bante hain. Follow mat karna. | यहाँ ख़ाली जेब वाले अजीब तरीक़े से अमीर बनते हैं। फ़ॉलो मत करना। | This page is full of broke people who got rich weirdly. Don't follow. |
+## Examples (Hinglish / English)
+- vaccine: "Is page pe saari kahaaniyan sachchi hain... gaay wali bhi! Agar aisi kahaaniyan pasand nahi... toh bilkul follow mat karna."
+  / "Every story on this page is real... yes, even the cow one! So if you're not into that... definitely don't follow."
+- pressure cooker: "Yahan sirf sachchi kahaaniyan milti hain... haan, seeti wale dabbe ki bhi! Bore ho gaye? Toh bilkul follow mat karna."
+  / "We only tell true stories here... yes, even about a whistling pot! If that bores you... definitely don't follow."
+- frozen food: "Ye page aisi hi ajeeb sachchi kahaaniyon se bhara hai... jami hui machhli tak! Pasand nahi... toh follow bilkul mat karna."
+  / "This page is full of weird true stories... right down to a frozen fish! Not your thing? Then definitely don't follow."
 
-Number 5 only when a video really goes out the next day. "accident" and "money" only when the page has such stories (it does).
-
-## After 5 videos with a line
+## After 5 videos with the joke
 Compare with the 5 before them, at a similar age: views, average watch, likes, comments, shares. Tell Khaled in 3 plain lines and ask
 for screenshots of his follower and subscriber counts (our tools can't read them for this channel). Views clearly down = say so.
