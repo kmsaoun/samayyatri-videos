@@ -6,6 +6,10 @@ Trial from 21 Dec 2026 (#18 Hawa Wali Machhli was the first). Engine: github.com
 
 **Characters: our own bean cast from #20 on. Read `tools/bean/README.md` first.** The engine's own people are only the fallback.
 **Every video from #20 on has one "don't follow" line at 40-55%, with the pop-up on it: `tools/follow_lines.md`.**
+**Extra runs (23 Dec to 3 Jan 2027, Khaled wants to use his doubled Claude limit): the daily task may also be started by hand to build a
+stock of finished videos.** So: pull main again just before you pick the story and before you push (another run may have added one); each
+video goes to the next free 15:00 day. Send "ENGINE TRIAL RESULTS" and "FOLLOW LINE RESULTS" only when every video they compare has been
+LIVE for at least 24 hours; with videos in stock that is later than the day the count is reached.
 
 1. `bash tools/setup.sh /home/claude/animation-engine` (clone, venv, headless EGL patch, AE_SAMPLES patch, doctor).
 2. Story folder `stories/<slug>/` in the engine with scene.py, voice.mp3, words.json (Hinglish words, engine format).
