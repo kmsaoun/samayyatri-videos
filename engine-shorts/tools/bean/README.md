@@ -42,3 +42,13 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
   modern with wipers), `wiper()`, `mop()`, `squeegee()`. A glass box in front of a driver hides his face from most angles:
   keep windshields low and narrow.
 - The silent beat: `tools/mix_duck.py STORY VOICE OUT.wav BEAT_START BEAT_END` lowers the music to x0.3 there (60 ms ramps).
+
+## Lessons from #22 (sk22_safed_bottle)
+- Desk scenes work: people stand behind desks at top height 1.3; a typewriter with a standing page (`typewriter()`, `page_marks()`
+  with typo / white cover / black smear on both faces) reads from the FRONT: close-ups of a prop in someone's hands are framed from
+  in front (F(page, 0.45, 3.5, ...)), never from behind the person (the camera ends up inside their body).
+- A hand near the face hides the mouth: keep held tools (brush) coming in from the side, not from below the chin.
+- m.rod(..., 81) glows orange: rods need a real material (44 wood, 48 brass); colour via blob/tube only.
+- Dark brick walls + "dusk" pulled brightness to 0.35; a white office wall (13) and "dawn" for the garage gave 0.47 with the same grade.
+- Walls must be taller than the widest shot sees (an office wall of 8 showed sky in a 15-unit wide shot): use 14.
+- `tools/../sk22_safed_bottle/` has `bottle()` (nail-polish bottle with red band), `brush()`, `eraser()`, `desk()`, `typewriter()`.

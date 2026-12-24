@@ -1,5 +1,5 @@
 {
- "next_number": 22,
+ "next_number": 23,
  "used": [
   {
    "n": 1,
@@ -117,6 +117,16 @@
    "cast": "bean",
    "follow_line": "Is page pe saari kahaaniyan sachchi hain... jhaadu wali gaadi ki bhi! Agar aisi kahaaniyan pasand nahi... toh bilkul follow mat karna.",
    "story": "Windshield wiper: a woman (Mary Anderson, New York winter 1902) sees a streetcar driver who can't see through the snowy glass and has to lean out or stop to wipe it by hand; she designs a rubber blade on the outside worked by a lever inside, pressed on by a counterweight; patent 743,801 (1903); a Canadian firm: not of commercial value (1905); people said it would distract drivers and cause accidents; rival = the smartest driver with his head out (dramatised crash into a snowbank); explained with the floor wiper at home; patent expired 1920, she never earned from it; almost every car has wipers today. Gemini voice, bean cast, follow joke at 25.98 s (40%), silent beat to 33.62 s. Trial day 3."
+  },
+  {
+   "n": 22,
+   "slug": "safed_bottle",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "review": "2-agent",
+   "follow_line": "Yahan saari kahaaniyan sachchi hain... nail polish wali bottle ki bhi! Pasand nahi... toh bilkul follow mat karna.",
+   "story": "Liquid Paper / whitener: a divorced bank secretary (Bette Nesmith Graham, Dallas 1950s) secretly paints over typing mistakes with white tempera and a watercolour brush (electric typewriters smeared when erased; artists paint over mistakes); colleagues want bottles; her son and friends fill nail-polish bottles in the garage for $1 an hour; IBM declines (1957); fired for signing a bank letter 'The Mistake Out Company'; IBM later a bulk buyer; 25 million bottles a year (1975); sold to Gillette for $47.5 million (1979). Dramatised: colleague's joke, fastest typist as rival with a torn page, painter explainer, school girl with whitener. Extra run (Khaled 24 Dec), Gemini voice after the daily quota reset; helper agents besides the 2 reviewers (Khaled asked live).",
+   "scheduled": "2026-12-25 15:00 Europe/Copenhagen"
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",
