@@ -386,6 +386,41 @@
     "tiktok"
    ],
    "facts_note": "Bette Nesmith Graham, divorced executive secretary at Texas Bank and Trust, Dallas; electric typewriters smeared when erased (Lemelson-MIT; USPTO). Artist; white tempera mixed in her kitchen, watercolour brush, used secretly for about five years, boss never noticed (Lemelson; Wikipedia; CNBC). 'Mistake Out' 1956; son Michael and friends filled nail-polish bottles in her garage for $1/hour (Wikipedia; CNBC; USPTO). IBM declined (1957), later a bulk buyer (USPTO). Fired after signing a bank letter 'The Mistake Out Company' (Wikipedia; CNBC). 25 million bottles a year by 1975 (Wikipedia); sold to Gillette for $47.5 million (Lemelson, 1979). Dramatised: the colleague's joke, the fastest typist as rival with a torn page, the painter explainer, the school girl. English version of Sachchi Kahaani #22, same picture (NoCodeHack animation engine, our bean cast); one spoken 'definitely don't follow' joke at 26.4 s with a silent beat."
+  },
+  {
+   "id": "en12",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en12_paper_bag_yt.mp4",
+    "instagram_reels": "videos/en12_paper_bag_ig.mp4",
+    "tiktok": "videos/en12_paper_bag_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en12_paper_bag_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en12_paper_bag_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en12_paper_bag_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en12_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en12_cover.jpg",
+   "length_seconds": 60,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "She Made a Bag Stand Up… and a Man Stole It",
+   "description": "Paper bags used to be thin envelopes that fell over. A young woman in a paper-bag factory built a wooden model of a machine that made bags with a square, flat bottom that stand up on their own. A man at the machine shop copied it and patented it first, and in court he argued she couldn't possibly understand the machine. She walked in with her diaries, drawings and models, and won. Her flat-bottom idea is still in the grocery bags we use today.\n\nThe true story of Margaret E. Knight and the paper bag machine.\n\n#shorts #history #truestory #inventions #womeninhistory",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#truestory",
+    "#inventions",
+    "#womeninhistory"
+   ],
+   "pinned_comment": "Next time a paper bag stands up on the counter, remember: someone tried to steal that idea from her. 🛍️⚖️",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "Margaret E. Knight, Columbia Paper Bag Company, Springfield, Massachusetts (~1867); envelope-style bags 'weak and narrow, could not stand' (Wikipedia). Machine that cut, folded and glued flat-bottom bags (1868), wooden model then iron model (Smithsonian, Wikipedia). Charles Annan copied it at the machine shop and patented it first, argued she 'could not possibly understand the mechanical complexities'; she won with drawings, journals, models and witnesses; US patent 116,842 (1871) (Wikipedia, Smithsonian). 'Her concept continues to be used in the manufacture of today's paper grocery bag' (Smithsonian NMAH 214303). ~10 billion paper bags a year in the US (Eater 2017 via Metafilter). Dramatised: the worker's stove joke, working at night, the crowd nodding, the patent flying across the court, the kirana explainer. English version of Sachchi Kahaani #23, same picture (NoCodeHack animation engine, our bean cast); one spoken 'definitely don't follow' joke at 30.1 s with a silent beat."
   }
  ]
 }
