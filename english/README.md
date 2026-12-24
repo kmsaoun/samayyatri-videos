@@ -20,3 +20,4 @@ should be posted to Samay Yatri or to the IShowSpeed clip channel).
 | en08 | `videos/en08_pressure_cooker_yt.mp4` (YouTube) / `videos/en08_pressure_cooker_ig.mp4` (Instagram, TikTok) | He Locked Bones in a Pot… and Invented the Pressure Cooker |
 | en09 | `videos/en09_vaccine_v2_yt.mp4` (YouTube) / `videos/en09_vaccine_v2_ig.mp4` (Instagram, TikTok) | He Gave a Boy a Cow Disease… and Invented Vaccines |
 | en10 | `videos/en10_wiper_yt.mp4` (YouTube) / `videos/en10_wiper_ig.mp4` (Instagram, TikTok) | She Invented the Wiper… and Got Nothing |
+| en11 | `videos/en11_whitener_yt.mp4` (YouTube) / `videos/en11_whitener_ig.mp4` (Instagram, TikTok) | She Hid a Bottle From Her Boss… Then Sold It for $47.5M |
