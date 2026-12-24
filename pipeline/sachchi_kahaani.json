@@ -1,5 +1,5 @@
 {
- "next_number": 23,
+ "next_number": 24,
  "used": [
   {
    "n": 1,
@@ -127,6 +127,16 @@
    "follow_line": "Yahan saari kahaaniyan sachchi hain... nail polish wali bottle ki bhi! Pasand nahi... toh bilkul follow mat karna.",
    "story": "Liquid Paper / whitener: a divorced bank secretary (Bette Nesmith Graham, Dallas 1950s) secretly paints over typing mistakes with white tempera and a watercolour brush (electric typewriters smeared when erased; artists paint over mistakes); colleagues want bottles; her son and friends fill nail-polish bottles in the garage for $1 an hour; IBM declines (1957); fired for signing a bank letter 'The Mistake Out Company'; IBM later a bulk buyer; 25 million bottles a year (1975); sold to Gillette for $47.5 million (1979). Dramatised: colleague's joke, fastest typist as rival with a torn page, painter explainer, school girl with whitener. Extra run (Khaled 24 Dec), Gemini voice after the daily quota reset; helper agents besides the 2 reviewers (Khaled asked live).",
    "scheduled": "2026-12-25 15:00 Europe/Copenhagen"
+  },
+  {
+   "n": 23,
+   "slug": "khada_thaila",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "review": "2-agent",
+   "follow_line": "Yahan saari kahaaniyan sachchi hain... khade thaile ki bhi! Pasand nahi... toh bilkul follow mat karna.",
+   "story": "Flat-bottom paper bag machine: a young woman at a paper-bag factory (Margaret Knight, Columbia Paper Bag Co., Springfield ~1867-68) builds a wooden model of a machine that cuts, folds and glues square-bottom bags that stand (old bags were thin envelopes that fell over; flat ones were hand-made and dear); a worker mocks it (dramatised); at the machine shop a man (Charles Annan) copies it and patents it first, argues in court she 'could not possibly understand the mechanical complexities'; she brings diaries, drawings, models and wins (patent 116,842, 1871); explained with a kirana bag tipping vs standing; ~10 billion paper bags a year in the US, her concept still used (Smithsonian). Gemini voice, bean cast, follow joke at 30.12 s (51%), silent beat 34.69-35.69 s, 2-agent review. Trial: 4th engine episode after #18.",
+   "scheduled": "2026-12-26 15:00 Europe/Copenhagen"
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",
