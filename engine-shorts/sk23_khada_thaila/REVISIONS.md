@@ -113,3 +113,7 @@ white explainer room, kirana shop (shelves of jars), 10 BILLION room (navy).
 - Third woman inventor in a row (#21, #22, #23).
 
 Files re-encoded at CRF 21 (~59 MB). Warmth came down from the set changes (navy court/10 BILLION walls, white shop wall); brightness 0.419 is just under target.
+
+## English version (en12, same clean picture)
+- Gemini English voice, Achird, one request; same engine music and effects (music x0.3 in the beat), English captions, same loop;
+  pop-up from 33.14 s. Title "She Made a Bag Stand Up… and a Man Stole It"; cover from the 4.5 s frame.

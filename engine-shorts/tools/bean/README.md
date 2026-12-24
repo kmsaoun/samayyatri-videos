@@ -52,3 +52,13 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
 - Dark brick walls + "dusk" pulled brightness to 0.35; a white office wall (13) and "dawn" for the garage gave 0.47 with the same grade.
 - Walls must be taller than the widest shot sees (an office wall of 8 showed sky in a 15-unit wide shot): use 14.
 - `tools/../sk22_safed_bottle/` has `bottle()` (nail-polish bottle with red band), `brush()`, `eraser()`, `desk()`, `typewriter()`.
+
+## Lessons from #23 (sk23_khada_thaila)
+- `blob()` is an ellipsoid: anything box-shaped (bags, crates, books, machines) reads as a potato or a pot. sk23's scene.py has
+  `sbox(m, pos, size, col, R, edge)`: a super-ellipsoid coloured box with an ink edge (|q|^0.22), same call shape as blob.
+- Ready props there: `env_bag()` (thin envelope bag that tips over its thin side), `flat_bag()` (square-bottom bag, open mouth,
+  optional eyes for the silent stare), `machine()` (wooden/iron box machine with crank, paper roll, chute), `chulha()`, `patent()`, `diary()`.
+- Court/crowd scenes: draw the crowd and the judge only in the wide shots; in close-ups they always cut at the narrow portrait edges
+  (headcheck went from 112 cuts to 4 just by that).
+- Warmth over target (+0.149) came down to +0.096 by swapping wood/brick walls for navy (35) and white (13); no grade change.
+- An explainer with a person as the subject (shopkeeper) pulls focus from the object: close-ups of the objects alone read better.
