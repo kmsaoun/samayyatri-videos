@@ -86,3 +86,15 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
 - Portrait rooms: a 5-unit bench with a kid at each end never fits; 3 units with kids 3.7 apart does (wide shot at distance ~12).
 - Whisper (medium, hi) can skip a 9 s stretch even when the line has some matched words: re-run it on fixed windows over that stretch
   (WIN=start-end in our align.py approach) and merge.
+
+## Lessons from #26 (sk26_ulti_chhalaang)
+- Bodies in the air: pose() puts the hip at o + LEG*tall, so for a jump compute the hip you want and pass o = hip - (0, LEG*tall, 0);
+  lean -pi/2 lies a bean on its back (head toward -z when yaw 0), lean > pi/2 hangs the head below the hip (an arch); feet=[(pos, None)]
+  puts the feet anywhere. The head keeps facing the camera (H has no lean): reads well as a cartoon. sk26's `flop()` (curved run-up,
+  backwards arch, landing on the back), `straddle()` (face-down roll), `arched()` (frozen over the bar) and `run_pose()` are ready.
+- A bar along X seen from the side (yaw 80-90) is end-on and the flight leaves the narrow portrait frame: film jumps at ~60° (`SIDE()` helper,
+  target ~0.7 behind the bar, distance 12). Time the top of the arc onto the key word (t0 = word - 0.45*dur).
+- Box 37 signs read correctly only from -x (mirrored from +x). Draw a sign box inside animate() for its one shot when it must not show elsewhere.
+- Footprints on a coloured apron need y above the apron top (0.09), or they vanish.
+- Ready props: `bar()` (uprights + striped crossbar that can fall), `mat()`, `medal()`, `truck()` (with eyes for the stare), `bow()`,
+  `dupatta()` (cloth that opens into an upside-down V over a clothesline), `dot()`, `arrow_down()`; stadium stands with a cheap crowd in `field()`.
