@@ -62,3 +62,14 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
   (headcheck went from 112 cuts to 4 just by that).
 - Warmth over target (+0.149) came down to +0.096 by swapping wood/brick walls for navy (35) and white (13); no grade change.
 - An explainer with a person as the subject (shopkeeper) pulls focus from the object: close-ups of the objects alone read better.
+
+## Lessons from #24 (sk24_patang_ka_pul)
+- A gorge without a terrain function: two big cliff boxes (stone 25, snow 24 on top, TOP=5) with a water box (49) between them; people stand at
+  y=TOP. Small rocks/ice in world() need `m.ball(p, radii, k, n=16, m=10)`: `blob()` always wants a colour.
+- Person + something high above (kite, drone) in portrait: put the camera so the line from the person to the object runs AWAY from it
+  (e.g. camera behind-left at yaw -22..-30); side-on they never fit in the narrow frame together.
+- Ready props in sk24's scene.py: `kite()` (diamond with tail, optional eyes), `string()` (sagging line, any thickness/colour), `cannon()`,
+  `teacup()`, `drone()`, `sack()`, `splash()`.
+- A flying object over a wide gap: frame it close, camera below looking up (sky behind) and keep its travel short; a wide shot made it a speck.
+- Snow + white sky + water measure bright and cool (0.58 / -0.12) with the engine grade.
+- Whisper can hear "ladke" as "ladki": re-run Whisper on the line alone; if it still says ladki, re-voice that line and splice it in.
