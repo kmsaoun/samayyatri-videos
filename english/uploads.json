@@ -456,6 +456,41 @@
     "tiktok"
    ],
    "facts_note": "Homan Walsh (15 or 16) won a kite contest in midwinter 1848 to get the first line across the Niagara gorge for Charles Ellet Jr.'s suspension bridge; prize $5; the string broke on rocks and ice near midnight; ferries stopped, stranded 8 days in Canada; flew again and the kite ('The Union') reached the far side; 'Next came a heavier cord, then a rope, and finally a wire cable' (discoverniagara.org; nowiknow.com). Ellet considered a cannonball with a line and rockets and dismissed both (nowiknow.com). 2017: a drone carried a 2 mm pilot rope across the Dadu River for the 4,629 ft (~1,400 m) Xingkang bridge (dronelife.com). Dramatised: the doubter's tea joke, the cannon man and his ball sinking, the balcony explainer, the battery joke. English version of Sachchi Kahaani #24, same picture (NoCodeHack animation engine, our bean cast); one spoken 'definitely don't follow' joke at 29.5 s with a silent beat."
+  },
+  {
+   "id": "en14",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en14_stethoscope_yt.mp4",
+    "instagram_reels": "videos/en14_stethoscope_ig.mp4",
+    "tiktok": "videos/en14_stethoscope_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en14_stethoscope_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en14_stethoscope_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en14_stethoscope_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en14_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en14_cover.jpg",
+   "length_seconds": 59,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "He Heard a Heart Through Rolled Paper",
+   "description": "In 1816 doctors listened to a heart by pressing an ear straight onto the patient's chest. With a young woman that was awkward, and with heavy patients the sound was lost. So one doctor rolled a stack of paper into a tube, put one end on her chest and the other to his ear, and heard the heart more clearly than ever. He made a wooden version, listened to hundreds of patients and wrote a book. For years most doctors ignored it. Today, two hundred years later, every doctor wears his idea around the neck.\n\nThe true story of Rene Laennec and the first stethoscope (Necker hospital, Paris).\n\n#shorts #history #truestory #medicine #science",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#truestory",
+    "#medicine",
+    "#science"
+   ],
+   "pinned_comment": "Next time a doctor listens to your heart, remember: it started with a roll of paper. 🩺📜",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "Rene Laennec, Necker hospital, Paris 1816: to examine a young woman with heart symptoms he rolled 'a quire of paper' into a cylinder and heard the heart 'much more clear and distinct' (PBS NewsHour); ear-to-chest was awkward with female patients and muffled in obese ones (Lemelson-MIT, PBS); later a hollow wooden cylinder about a foot long; he auscultated about 100 patients a day at Necker (Max Planck VLP essay); De l'Auscultation Mediate, 1819, 'caused hardly a stir' and many doctors kept the ear method for years (PBS, Lemelson-MIT); binaural stethoscopes with flexible tubes in the 1850s (AARC museum; PMC review). Dramatised: the doubter's newspaper-pulse joke, the big doctor with clapping students and his missed heart sound, the school-bench explainer. English version of Sachchi Kahaani #25, same picture (NoCodeHack animation engine, our bean cast); one spoken 'definitely don't follow' joke at 25.4 s with a silent beat."
   }
  ]
 }

@@ -23,3 +23,4 @@ should be posted to Samay Yatri or to the IShowSpeed clip channel).
 | en11 | `videos/en11_whitener_yt.mp4` (YouTube) / `videos/en11_whitener_ig.mp4` (Instagram, TikTok) | She Hid a Bottle From Her Boss… Then Sold It for $47.5M |
 | en12 | `videos/en12_paper_bag_yt.mp4` (YouTube) / `videos/en12_paper_bag_ig.mp4` (Instagram, TikTok) | She Made a Bag Stand Up… and a Man Stole It |
 | en13 | `videos/en13_kite_bridge_yt.mp4` (YouTube) / `videos/en13_kite_bridge_ig.mp4` (Instagram, TikTok) | They Laughed at His Kite… It Built a Bridge |
+| en14 | `videos/en14_stethoscope_yt.mp4` (YouTube) / `videos/en14_stethoscope_ig.mp4` (Instagram, TikTok) | He Heard a Heart Through Rolled Paper |
