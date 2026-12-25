@@ -491,6 +491,41 @@
     "tiktok"
    ],
    "facts_note": "Rene Laennec, Necker hospital, Paris 1816: to examine a young woman with heart symptoms he rolled 'a quire of paper' into a cylinder and heard the heart 'much more clear and distinct' (PBS NewsHour); ear-to-chest was awkward with female patients and muffled in obese ones (Lemelson-MIT, PBS); later a hollow wooden cylinder about a foot long; he auscultated about 100 patients a day at Necker (Max Planck VLP essay); De l'Auscultation Mediate, 1819, 'caused hardly a stir' and many doctors kept the ear method for years (PBS, Lemelson-MIT); binaural stethoscopes with flexible tubes in the 1850s (AARC museum; PMC review). Dramatised: the doubter's newspaper-pulse joke, the big doctor with clapping students and his missed heart sound, the school-bench explainer. English version of Sachchi Kahaani #25, same picture (NoCodeHack animation engine, our bean cast); one spoken 'definitely don't follow' joke at 25.4 s with a silent beat."
+  },
+  {
+   "id": "en15",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en15_backwards_jump_yt.mp4",
+    "instagram_reels": "videos/en15_backwards_jump_ig.mp4",
+    "tiktok": "videos/en15_backwards_jump_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en15_backwards_jump_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en15_backwards_jump_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en15_backwards_jump_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en15_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en15_cover.jpg",
+   "length_seconds": 64,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "He Jumped Backwards. They Laughed. Then Gold.",
+   "description": "In the 1960s almost every high jumper went over the bar face-down. One American teenager was hopeless at that, so he started going over backwards, head first. People said it looked like someone falling off the back of a truck, and a coach warned that a whole generation would break their necks. At the 1968 Olympics in Mexico City, on his last attempt at 2.24 m, he cleared the bar and won gold with an Olympic record. Four years later, 28 of the 40 Olympic jumpers used his style. Today almost every high jumper does.\n\nThe true story of Dick Fosbury and the Fosbury Flop.\n\n#shorts #history #truestory #olympics #sports",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#truestory",
+    "#olympics",
+    "#sports"
+   ],
+   "pinned_comment": "Next time you see a high jumper go over backwards, remember: it once looked like falling off a truck. 🏅🤸",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "Dick Fosbury: terrible at the scissors, straddle and belly roll (History.com); used his backwards style since spring 1963 in high school (World Athletics); about 95% of mid-1960s jumpers used the straddle or western roll (NBC Sports, his estimate); it 'looked like a guy falling off the back of a truck' and coach Pat Jordan said it would 'wipe out an entire generation of high jumpers because they will all have broken necks' (History.com); Mexico City 1968: clean up to 2.22 m (Olympics.com), 2.24 m on his 3rd attempt, Olympic record, gold; silver Ed Caruthers failed 2.24 three times (Olympedia); 1972 Games: 28 of 40 used his style (World Athletics); within a decade almost every elite high jumper (History.com). Dramatised: the laughing bystanders, the truck gag, the crowd cheering the rival, the curved footprints, the scarf-on-a-clothesline explainer. English version of Sachchi Kahaani #26, same picture (NoCodeHack animation engine, our bean cast); one spoken 'definitely don't follow' joke at 25.3 s with a silent beat."
   }
  ]
 }
