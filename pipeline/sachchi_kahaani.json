@@ -1,5 +1,5 @@
 {
- "next_number": 25,
+ "next_number": 26,
  "used": [
   {
    "n": 1,
@@ -146,6 +146,16 @@
    "review": "2-agent",
    "follow_line": "Ye page bhara hai sachchi kahaaniyon se... patang wale pul tak! Mazaa nahi aaya... toh bilkul follow mat karna.",
    "story": "Kite over the Niagara gorge: a boy (Homan Walsh, 15-16) wins a kite contest in midwinter 1848 to get the first line across the gorge for Charles Ellet Jr.'s suspension bridge, prize $5; the string broke on rocks and ice near midnight, ferries stopped, stranded 8 days in Canada, flew again and the kite reached the far side; a heavier cord, then rope, then wire cable began the bridge (discoverniagara.org); Ellet had considered a cannon line and rockets (dramatised as a rival cannon man whose ball sinks); explained with a balcony cord pulling up a bag; 2017 a drone carried a 2 mm pilot rope for the ~1,400 m Xingkang bridge in China (Dronelife). Gemini voice (second key), bean cast, follow joke at 28.2 s (44%), silent beat 34.4-35.5 s, 2-agent review. Line 7 re-voiced and spliced (ladke, not ladki)."
+  },
+  {
+   "n": 25,
+   "slug": "kaagaz_ki_nali",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "review": "2-agent",
+   "follow_line": "Yahan sirf sachchi kahaaniyan... kaagaz ki nali tak! Dil nahi laga... toh bilkul follow mat karna.",
+   "scheduled": "2026-12-28 15:00 Europe/Copenhagen",
+   "story": "Stethoscope: a doctor (Rene Laennec, Necker hospital, Paris 1816) rolls a quire of paper into a tube to hear a young woman's heart (ear on the chest was awkward with women and muffled in heavy patients); hears it 'much more clear and distinct'; a foot-long wooden tube; auscultated about 100 patients a day; book 1819 'caused hardly a stir', many doctors kept the ear method for years; binaural rubber-tube stethoscopes in the 1850s; 200+ years later round every doctor's neck. Dramatised: the doubter's newspaper-pulse joke, the big doctor with the clapping students and his missed heart sound, the school-bench explainer. Gemini voice (second key), bean cast, follow joke at 25.4 s (43-51%), silent beat 30.06-31.06 s, 2-agent review. Trial: 6th engine episode after #18."
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",
