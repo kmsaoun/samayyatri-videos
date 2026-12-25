@@ -127,3 +127,9 @@ Files re-encoded at CRF 21 (~67 MB).
 ## English version (en15, same clean picture)
 - Gemini English voice, Achird, one request; same engine music and effects (music x0.3 in the beat), English captions, same loop;
   pop-up from 28.97 s. Title "He Jumped Backwards. They Laughed. Then Gold."; cover from the 38.9 s frame (back arched over the Olympic bar).
+
+## Publishing (25 Dec 2026, 07:06)
+- YouTube: scheduled 29 Dec 15:00 Copenhagen (Buffer post 6b2e07e42b0a871074b217fe), thumbnail at 36.9 s (hero close-up, "aakhri mauka").
+  Title "Ulta Kooda, Sab Hanse… Phir Gold! | Sachchi Kahaani".
+- Instagram: Buffer refused again ("This channel is disconnected"). Saved as a DRAFT for 29 Dec 15:00 (6b2e07f0b153ef714d0ac7ca).
+- English en15 on branch english-shorts (Muse AI posts it).
