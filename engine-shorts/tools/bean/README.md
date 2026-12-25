@@ -73,3 +73,16 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
 - A flying object over a wide gap: frame it close, camera below looking up (sky behind) and keep its travel short; a wide shot made it a speck.
 - Snow + white sky + water measure bright and cool (0.58 / -0.12) with the engine grade.
 - Whisper can hear "ladke" as "ladki": re-run Whisper on the line alone; if it still says ladki, re-voice that line and splice it in.
+
+## Lessons from #25 (sk25_kaagaz_ki_nali)
+- Ear on someone's chest: let the patient STAND and solve the listener's base from the chest point (`rival_base()` in sk25's scene.py:
+  head_at() with lean 1.2, base = chest - dir*0.6 - head offset). A seated patient puts the chest so low that the listener's feet sink
+  through the floor; a plain lean of 0.5 only reaches the patient's face. Camera in front, on the side the listener faces.
+- A top hat on a bent-over character hides his face from most angles: give leaning characters hair, not tall hats.
+- Hair and beard the same colour as the white face read as one blob: use dark hair/beard on a character seen close.
+- Sound you can see: `ring()`/`waves()` in sk25 (circles travelling along a line); rings must be bigger than the tube they travel through.
+- Ready props there: `paper_tube()`, `sheets()` (paper stack rolling into a tube), `wood_tube()`, `newspaper()`, `heart()`, `stetho()` (worn
+  round the neck), `stetho_free()`, `eyes()` (googly eyes on any object for the silent stare), `bed()`, `desk()`.
+- Portrait rooms: a 5-unit bench with a kid at each end never fits; 3 units with kids 3.7 apart does (wide shot at distance ~12).
+- Whisper (medium, hi) can skip a 9 s stretch even when the line has some matched words: re-run it on fixed windows over that stretch
+  (WIN=start-end in our align.py approach) and merge.

@@ -122,3 +122,10 @@ Files re-encoded at CRF 21 (~57 MB).
 ## English version (en14, same clean picture)
 - Gemini English voice, Achird, one request; same engine music and effects (music x0.3 in the beat), English captions, same loop;
   pop-up from 28.37 s. Title "He Heard a Heart Through Rolled Paper"; cover from the 19.9 s frame (tube, sound rings, heart).
+
+## Publishing (25 Dec 2026, 04:30)
+- YouTube: scheduled 28 Dec 15:00 Copenhagen (Buffer post 6b2de3201190b2fe846dd7a2), thumbnail at 19.9 s.
+- Instagram: Buffer refused ("This channel is disconnected. Reconnect it in Buffer"). Saved as a DRAFT for 28 Dec 15:00
+  (6b2de3252b0a871074a865bc); once Khaled reconnects Instagram it can be added to the queue. The Instagram posts already scheduled for
+  25-27 Dec are on the same disconnected channel.
+- English en14 on branch english-shorts (Muse AI posts it).
