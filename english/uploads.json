@@ -421,6 +421,41 @@
     "tiktok"
    ],
    "facts_note": "Margaret E. Knight, Columbia Paper Bag Company, Springfield, Massachusetts (~1867); envelope-style bags 'weak and narrow, could not stand' (Wikipedia). Machine that cut, folded and glued flat-bottom bags (1868), wooden model then iron model (Smithsonian, Wikipedia). Charles Annan copied it at the machine shop and patented it first, argued she 'could not possibly understand the mechanical complexities'; she won with drawings, journals, models and witnesses; US patent 116,842 (1871) (Wikipedia, Smithsonian). 'Her concept continues to be used in the manufacture of today's paper grocery bag' (Smithsonian NMAH 214303). ~10 billion paper bags a year in the US (Eater 2017 via Metafilter). Dramatised: the worker's stove joke, working at night, the crowd nodding, the patent flying across the court, the kirana explainer. English version of Sachchi Kahaani #23, same picture (NoCodeHack animation engine, our bean cast); one spoken 'definitely don't follow' joke at 30.1 s with a silent beat."
+  },
+  {
+   "id": "en13",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en13_kite_bridge_yt.mp4",
+    "instagram_reels": "videos/en13_kite_bridge_ig.mp4",
+    "tiktok": "videos/en13_kite_bridge_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en13_kite_bridge_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en13_kite_bridge_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en13_kite_bridge_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en13_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en13_cover.jpg",
+   "length_seconds": 65,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "They Laughed at His Kite… It Built a Bridge",
+   "description": "In the winter of 1848 nobody could get a first line across the deep, wild gorge below Niagara Falls to start a bridge between the US and Canada. The engineer offered five dollars to any kid whose kite could reach the other side. A teenage boy tried; at midnight his string snapped on the rocks and he was stranded for eight days. Then he flew again, and the string caught on the far side. That string pulled a cord, the cord a rope, the rope an iron cable, and the bridge began. Today drones do the same job.\n\nThe true story of Homan Walsh and Charles Ellet Jr.'s Niagara suspension bridge.\n\n#shorts #history #truestory #engineering #niagarafalls",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#truestory",
+    "#engineering",
+    "#niagarafalls"
+   ],
+   "pinned_comment": "Next time you fly a kite, remember: one of them started a bridge between two countries. 🪁🌉",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "Homan Walsh (15 or 16) won a kite contest in midwinter 1848 to get the first line across the Niagara gorge for Charles Ellet Jr.'s suspension bridge; prize $5; the string broke on rocks and ice near midnight; ferries stopped, stranded 8 days in Canada; flew again and the kite ('The Union') reached the far side; 'Next came a heavier cord, then a rope, and finally a wire cable' (discoverniagara.org; nowiknow.com). Ellet considered a cannonball with a line and rockets and dismissed both (nowiknow.com). 2017: a drone carried a 2 mm pilot rope across the Dadu River for the 4,629 ft (~1,400 m) Xingkang bridge (dronelife.com). Dramatised: the doubter's tea joke, the cannon man and his ball sinking, the balcony explainer, the battery joke. English version of Sachchi Kahaani #24, same picture (NoCodeHack animation engine, our bean cast); one spoken 'definitely don't follow' joke at 29.5 s with a silent beat."
   }
  ]
 }

@@ -22,3 +22,4 @@ should be posted to Samay Yatri or to the IShowSpeed clip channel).
 | en10 | `videos/en10_wiper_yt.mp4` (YouTube) / `videos/en10_wiper_ig.mp4` (Instagram, TikTok) | She Invented the Wiper… and Got Nothing |
 | en11 | `videos/en11_whitener_yt.mp4` (YouTube) / `videos/en11_whitener_ig.mp4` (Instagram, TikTok) | She Hid a Bottle From Her Boss… Then Sold It for $47.5M |
 | en12 | `videos/en12_paper_bag_yt.mp4` (YouTube) / `videos/en12_paper_bag_ig.mp4` (Instagram, TikTok) | She Made a Bag Stand Up… and a Man Stole It |
+| en13 | `videos/en13_kite_bridge_yt.mp4` (YouTube) / `videos/en13_kite_bridge_ig.mp4` (Instagram, TikTok) | They Laughed at His Kite… It Built a Bridge |
