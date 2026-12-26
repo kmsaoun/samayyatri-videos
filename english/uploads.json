@@ -526,6 +526,41 @@
     "tiktok"
    ],
    "facts_note": "Dick Fosbury: terrible at the scissors, straddle and belly roll (History.com); used his backwards style since spring 1963 in high school (World Athletics); about 95% of mid-1960s jumpers used the straddle or western roll (NBC Sports, his estimate); it 'looked like a guy falling off the back of a truck' and coach Pat Jordan said it would 'wipe out an entire generation of high jumpers because they will all have broken necks' (History.com); Mexico City 1968: clean up to 2.22 m (Olympics.com), 2.24 m on his 3rd attempt, Olympic record, gold; silver Ed Caruthers failed 2.24 three times (Olympedia); 1972 Games: 28 of 40 used his style (World Athletics); within a decade almost every elite high jumper (History.com). Dramatised: the laughing bystanders, the truck gag, the crowd cheering the rival, the curved footprints, the scarf-on-a-clothesline explainer. English version of Sachchi Kahaani #26, same picture (NoCodeHack animation engine, our bean cast); one spoken 'definitely don't follow' joke at 25.3 s with a silent beat."
+  },
+  {
+   "id": "en16",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en16_six_dots_yt.mp4",
+    "instagram_reels": "videos/en16_six_dots_ig.mp4",
+    "tiktok": "videos/en16_six_dots_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en16_six_dots_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en16_six_dots_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en16_six_dots_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en16_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en16_cover.jpg",
+   "length_seconds": 66,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "A Blind Boy Poked Dots in Paper. Now Lifts Have Them.",
+   "description": "At three, a French boy was blinded by a sharp tool in his father's leather workshop. At his school for blind children, books were huge and heavy, with raised letters you had to trace slowly with a finger. At fifteen he took an army code of twelve dots for reading in the dark and cut it down to six, small enough to fit under one fingertip. A later director banned it, burned books and punished students caught using it. Two years after he died, the school adopted his six dots. Today you can find them on lift buttons around the world.\n\nThe true story of Louis Braille and the braille alphabet.\n\n#shorts #history #truestory #braille #inventions",
+   "hashtags": [
+    "#shorts",
+    "#history",
+    "#truestory",
+    "#braille",
+    "#inventions"
+   ],
+   "pinned_comment": "Next time you press a lift button, feel the little dots beside it: a 15-year-old made them possible. ☝️✨",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "Louis Braille: blinded at 3 by an awl/sharp tool in his father's saddler workshop (PBS, History Hit); Charles Barbier's 'night writing' for soldiers used a 12-dot grid, Braille cut it to six dots at 15, 1824 (PBS, History Hit, National Geographic); Haüy's raised-letter books were heavy and expensive (History Hit); director Pierre-Armand Dufau 'flatly rejected the use of braille. He even burned books and punished students caught using it' (National Geographic); the Paris institute adopted braille in 1854 (PBS, History Hit), two years after Braille died on 6 January 1852. Dramatised: the friends' joke, kids reading under a blanket, the falling book stack, all dialogue."
   }
  ]
 }
