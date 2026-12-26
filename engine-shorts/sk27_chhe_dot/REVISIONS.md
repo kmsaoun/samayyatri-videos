@@ -117,3 +117,14 @@ Files re-encoded at CRF 21 (~69 MB). Warmth and saturation are on target for the
 - By eye: blindness is shown only by the story and a crying kid at 8 s (no injury shown). Is that respectful and clear enough?
 - The pointing hand at 47-53 s is the only non-bean hand in the series (skin colour, blue sleeve).
 - The look: brightness 0.405 is a little under target (night dorm and dusk scenes); the grade was not changed.
+
+## English version (en16, same clean picture)
+- Gemini English voice, Achird, one request + one fix request (lines 7 and 10 shortened); same engine music and effects (music x0.3 in the
+  beat), English captions, same loop; pop-up from 35.60 s. Title "A Blind Boy Poked Dots in Paper. Now Lifts Have Them."; cover from the
+  49.6 s frame (hero, happy, six dots in front of him) with a big title. Branch english-shorts, status "ready" (Muse AI posts it).
+
+## Publishing (26 Dec 2026, ~06:35 CET)
+- YouTube: scheduled 30 Dec 15:00 Copenhagen (Buffer post 6b2f51ecb240e18b87cd1c72), thumbnail at 49.6 s (hero close-up, excited).
+  Title "Andhe Ladke Ke 6 Dot… Sab Hanse | Sachchi Kahaani".
+- Instagram: scheduled 30 Dec 15:00 (Buffer post 6b2f51ed2b0a8710741e5e60): the channel accepted the post again (it was disconnected on 25 Dec).
+- Caption (both): "Sab hanse chhedon pe… aaj lift button pe wahi dot ☝️✨ #SachchiKahaani #History #Science" (lowercase tags on Instagram).
