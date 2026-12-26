@@ -98,3 +98,15 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
 - Footprints on a coloured apron need y above the apron top (0.09), or they vanish.
 - Ready props: `bar()` (uprights + striped crossbar that can fall), `mat()`, `medal()`, `truck()` (with eyes for the stare), `bow()`,
   `dupatta()` (cloth that opens into an upside-down V over a clothesline), `dot()`, `arrow_down()`; stadium stands with a cheap crowd in `field()`.
+
+## Lessons from #27 (sk27_chhe_dot)
+- Indoor rooms: `room()` in sk27's scene.py (floor + back wall + two side walls, 14 high, cream 31) with "dusk" for night scenes kept
+  brightness ~0.41 and warmth +0.10 (wood floors); a full night shot ("night" light) is fine for one short beat.
+- A close-up hand for an object (fingertip on dots): draw it lying palm-down and coming in from the side with a sleeve (`finger()` in sk27).
+  A finger pointing straight DOWN with a round palm on top read badly (a rude shape): never draw that.
+- Held props in front of the chest cover the face in a medium shot: hold cards/books at belt height or to the side.
+- Ready props in sk27: `paper()` (dots appear as he pokes), `awl()`, `holes_sheet()`, `open_book()` with raised letters (`letter()`, A B C D
+  E H L O ?), `big_book()`, `dice()`, `cell6()`, `card12()` (12 dots shrinking to 6), `sieve()` (chhalni with eyes), `stove()` with fire,
+  `bubble()` (thought bubble whose letters vanish), `panel()` (lift buttons with braille), `candle()`, `bed()`, `snow()`.
+- Tools added: `tools/whisper_words.py` (faster-whisper word times, optional window), `tools/align_words.py` (char-level difflib),
+  `tools/measure.py` (brightness, blacks, saturation, warmth, LUFS).

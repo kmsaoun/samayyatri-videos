@@ -1,5 +1,5 @@
 {
- "next_number": 27,
+ "next_number": 28,
  "used": [
   {
    "n": 1,
@@ -166,8 +166,19 @@
    "follow_line": "Is page pe saari kahaaniyan sachchi hain... truck se girne wali chhalaang tak! Pasand nahi... toh bilkul follow mat karna.",
    "scheduled": "2026-12-29 15:00 Europe/Copenhagen",
    "story": "Fosbury flop: a teenager (Dick Fosbury, Oregon, from 1963) who was terrible at the straddle goes over the high-jump bar backwards, head first; mocked ('looked like a guy falling off the back of a truck'; a coach: a whole generation will break their necks); Mexico City 1968 final: the silver medallist fails 2.24 m three times, he clears it on his 3rd attempt: gold, Olympic record; curved run-up arches the back like a bow, explained with a dupatta over a clothesline (weight hangs below); 1972: 28 of 40 jumpers used his style; today almost every high jumper. Gemini voice. First sports story."
+  },
+  {
+   "n": 27,
+   "slug": "chhe_dot",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "review": "2-agent",
+   "follow_line": "Is channel pe har kahaani sachchi hai... chhalni wale kaagaz ki bhi! Pasand nahi... toh bilkul follow mat karna.",
+   "scheduled": "2026-12-30 15:00 Europe/Copenhagen",
+   "story": "Braille: a blind boy (Louis Braille, blinded at 3 by an awl in his father's saddlery; Paris institute) shrinks Barbier's 12-dot army night writing to 6 dots at 15 (1824); friends laugh, teachers prefer Haüy's big raised-letter books, director Dufau bans braille, burns books and punishes students; the school adopts it in 1854, two years after his death (1852); today on lift buttons. Mechanism: six dots fit under one fingertip like a dice six."
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",
- "test_results_20dec": "3 cartoon tests avg: YT 1,371 views / 16 likes, IG 2,244 views / ~55% viewed; last 5 3D avg: YT 2,070 / 38, IG 2,209 / 56%. #12 Popsicle YT 18,578 a one-off."
+ "test_results_20dec": "3 cartoon tests avg: YT 1,371 views / 16 likes, IG 2,244 views / ~55% viewed; last 5 3D avg: YT 2,070 / 38, IG 2,209 / 56%. #12 Popsicle YT 18,578 a one-off.",
+ "engine_trial_results_sent": "2026-12-26"
 }
