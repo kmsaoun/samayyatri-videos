@@ -1,5 +1,7 @@
 # The "don't follow" joke (Khaled, 23 Dec 2026): one in every video, Hindi and English
 
+**From #28 on ("Aisa Kyun?" format): keep the structure below, but part 1 no longer says every story is real. See `aisa_kyun.md`.**
+
 Khaled on the first try (#20 v1: "This page is full of people who got laughed at, then won. Don't follow."): not hooking, not convincing.
 It was a general advert that stopped the story, and the next line came straight after it. His structure, use it every time:
 
