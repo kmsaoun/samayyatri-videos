@@ -1,6 +1,6 @@
 # Sachchi Kahaani with the NoCodeHack animation engine
 
-**NEW STORY FORMAT FROM #28 ON (Khaled, 26 Dec 2026): "Aisa Kyun?", everyday questions with a twist, 35-45 s, instead of true
+**NEW STORY FORMAT FROM #28 ON (Khaled, 26 Dec 2026): "Aisa Kyun?", everyday questions with a twist and dark humour, 60-66 s, instead of true
 history stories. Read `tools/aisa_kyun.md` FIRST: it wins over the daily task's STORY, title and caption text. First story: the mosquito.**
 
 Trial from 21 Dec 2026 (#18 Hawa Wali Machhli was the first). Engine: github.com/nocodehack/animation-engine
