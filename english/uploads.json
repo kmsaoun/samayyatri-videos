@@ -561,6 +561,41 @@
     "tiktok"
    ],
    "facts_note": "Louis Braille: blinded at 3 by an awl/sharp tool in his father's saddler workshop (PBS, History Hit); Charles Barbier's 'night writing' for soldiers used a 12-dot grid, Braille cut it to six dots at 15, 1824 (PBS, History Hit, National Geographic); Haüy's raised-letter books were heavy and expensive (History Hit); director Pierre-Armand Dufau 'flatly rejected the use of braille. He even burned books and punished students caught using it' (National Geographic); the Paris institute adopted braille in 1854 (PBS, History Hit), two years after Braille died on 6 January 1852. Dramatised: the friends' joke, kids reading under a blanket, the falling book stack, all dialogue."
+  },
+  {
+   "id": "en17",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en17_mosquito_yt.mp4",
+    "instagram_reels": "videos/en17_mosquito_ig.mp4",
+    "tiktok": "videos/en17_mosquito_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en17_mosquito_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en17_mosquito_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en17_mosquito_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en17_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en17_cover.jpg",
+   "length_seconds": 66,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "Why Do Mosquitoes Bite YOU the Most?",
+   "description": "She tracks your breath, then your smell, then your heat, and the real reason she bites has nothing to do with being hungry for sweet blood.\n\n#shorts #science #facts #mosquito #didyouknow",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#facts",
+    "#mosquito",
+    "#didyouknow"
+   ],
+   "pinned_comment": "Be honest: are you the one in your room the mosquitoes always pick? 🦟🙋",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "Mosquitoes find people by exhaled CO2 from far, then skin odour, then body heat; some people are much more attractive to them and stay so for years because of skin carboxylic acids (Rockefeller University / Cell 2022, Vosshall lab). Only females bite; they need blood to make eggs; Aedes lay about 100 eggs at a time in small water containers; egg to adult in about 7-10 days (CDC). The video says 'the most', not 'only you'; no sweet-blood or blood-type claim. Dramatised: the five friends, the detective cap, the slipper jokes, the mosquito funeral, the eyes in the window, the address card. First video of the 'why?' format (everyday questions with a twist)."
   }
  ]
 }
