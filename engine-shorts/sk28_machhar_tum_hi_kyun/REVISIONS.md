@@ -102,3 +102,11 @@ Files encoded at ~7.2 Mbit/s (~61 MB). Brightness and warmth are still off targe
 - Gemini English voice, Achird, one request + one fix request (lines 10 and 11 shortened); same engine music and effects (music x0.3 in the
   beat), English captions, same loop; pop-up from 37.04 s. Title "Why Do Mosquitoes Bite YOU the Most?"; cover from a hero + mosquito frame with a
   big title. Branch english-shorts, status "ready" (Muse AI posts it).
+
+## Publishing (27 Dec 2026, ~07:00 CET)
+- YouTube: scheduled 31 Dec 15:00 Copenhagen (Buffer post 6b30a8a3b240e18b87451d6a), thumbnail at 28.1 s (hero close-up, shocked at the bite).
+  Title "Machhar Sirf Tumhe Hi Kyun Kaatta Hai? | Aisa Kyun?".
+- Instagram: scheduled 31 Dec 15:00 (Buffer post 6b30a8a3c0bef71c6913e6a4).
+- Caption (both): "Machhar tumhe hi kyun dhoondhta hai? Jawaab chaunka dega 🦟😱 #AisaKyun #Science #Facts" (lowercase tags on Instagram).
+- English en17 on branch english-shorts (status "ready"). Note: the first en17 push dropped the branch's other files by mistake (sparse
+  clone); the next commit restored all of them within minutes (same tree as before + the en17 files).

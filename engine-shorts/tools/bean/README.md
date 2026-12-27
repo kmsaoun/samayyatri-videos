@@ -110,3 +110,13 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
   `bubble()` (thought bubble whose letters vanish), `panel()` (lift buttons with braille), `candle()`, `bed()`, `snow()`.
 - Tools added: `tools/whisper_words.py` (faster-whisper word times, optional window), `tools/align_words.py` (char-level difflib),
   `tools/measure.py` (brightness, blacks, saturation, warmth, LUFS).
+
+## Lessons from #28 (sk28_machhar_tum_hi_kyun, first "Aisa Kyun?")
+- People asleep on floor mattresses: `sleeper()` in sk28's scene.py: yaw=pi, lean -1.45 (head toward the camera at +z), hip y 0.55, feet
+  along -z, and **turn = pi** so the head faces the camera (without it you see the back of every head); sit 0..1 sits them up with the same call.
+  Pillow drawn under the returned head, blanket blob over the legs. A row of 5 sleepers 1.3 apart: film it at ~34° (row going into depth).
+- `mozzie()` (cartoon mosquito: striped body, big eyes, nose, 6 legs, flapping wings; options hat/lens = detective, bow = lashes and bow,
+  belly, card) and props `slipper()`, `bucket()` (water, handle), `eggs()`, `larva()`, `tiffin()` (person standing inside), `flower()`,
+  `wavy()` (smell lines), `puff()` (breath), `halo()` (heat rings / crosshair).
+- Sign box 50 (red) is unreadable under "dusk": draw short words as gold tubes on a red card (VIP in sk28).
+- F() with a big yaw can put the camera inside a side wall in the loop pull-back (all-blue frame): keep eye x inside the room.
