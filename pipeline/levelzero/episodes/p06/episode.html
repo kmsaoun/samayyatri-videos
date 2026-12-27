@@ -1,0 +1,164 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Arial,Helvetica,sans-serif}
+#cap{position:absolute;left:70px;right:70px;bottom:330px;text-align:center;color:#fff;font-size:52px;font-weight:bold;line-height:1.25;background:rgba(10,8,20,.72);border-radius:24px;padding:20px 26px;visibility:hidden}
+#cap b{color:#ffd84a}
+</style></head><body>
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg>
+<div id="cap"></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .08 0"/></filter></svg>
+<div style="position:absolute;inset:0;filter:url(#grain);background:#888;mix-blend-mode:overlay;opacity:.4;pointer-events:none"></div>
+<script src="../../lib/cast.js"></script><script src="../../lib/scenes.js"></script>
+<script>
+const DUR=window.DUR||{"n1": 5.0, "r1": 2.8, "n2": 4.7, "s1": 5.2, "r2": 4.3, "n3": 5.2, "s2": 4.3, "r3": 3.3, "n4": 5.0, "n5": 4.7, "r4": 3.8, "n6": 3.8, "n7": 5.2, "n8": 3.8, "r5": 3.0, "n9": 4.3, "n10": 4.3, "n11": 3.8, "r6": 3.8, "n12": 3.3, "n13": 4.7};
+const SPK={"n1": "", "r1": "Rohan", "n2": "", "s1": "Maa", "r2": "Rohan", "n3": "", "s2": "Maa", "r3": "Rohan (mann mein)", "n4": "", "n5": "", "r4": "Rohan (mann mein)", "n6": "", "n7": "", "n8": "", "r5": "Rohan (mann mein)", "n9": "", "n10": "", "n11": "", "r6": "Papa ka message", "n12": "", "n13": ""};
+const TXT={"n1": "Us raat, Rohan ne Maa se pehli baar seedha sawaal poocha.", "r1": "Maa, Papa ka phone kahan hai?", "n2": "Maa ke haath ruk gaye. Roti tawe pe jalne lagi.", "s1": "Kaun sa phone? Paanch saal ho gaye, Rohan. Sab kho gaya.", "r2": "Maa, Papa koi game khelte the? UTTHAN naam ka?", "n3": "Maa ka chehra safed pad gaya. Phir unhone nazar pher li.", "s2": "Faltu baatein mat karo. Khana khao aur padhai karo.", "r3": "Maa jhooth bol rahi thi. Pehli baar.", "n4": "Raat ke do baje. Maa kursi pe hi so gayi thi.", "n5": "Unke gale mein ek chhoti si chaabi latak rahi thi.", "r4": "Woh chaabi... Maa ki steel ki peti ki.", "n6": "Rohan ne saans roki. Dheere se chaabi nikaali.", "n7": "Peti khuli. Andar purani saadiyan... aur kapde mein lipta kuch.", "n8": "Papa ka purana phone. Wahi toota hua screen.", "r5": "Yeh crack... bilkul mere phone jaisa.", "n9": "Rohan ne button dabaya. Screen jali. Battery: ek percent.", "n10": "Aur screen ke beech mein... wahi neela icon. UTTHAN.", "n11": "Ek message khula tha. Kabhi bheja nahi gaya.", "r6": "Sunita, Rohan ko yeh app kabhi mat dena. Woh mujhe dhoondne aayega.", "n12": "Aur tabhi... screen bujh gayi. Andhera.", "n13": "Papa nahi chahte the ki Rohan unhe dhoonde. Par kyun?"};
+const L={};const SH=[];let T=0;
+function line(k,at){L[k]={s:at,e:at+DUR[k]};return L[k]}
+function shot(name,len,draw){SH.push({name,s:T,e:T+len,draw});T+=len}
+{ let s;
+ shot('thumb',1.0,thumb);
+ s=T;line('n1',s+0.15);shot('s1',0.15+DUR.n1+0.5,s1);
+ s=T;line('r1',s+0.1);shot('s2',0.1+DUR.r1+0.3,s2);
+ s=T;line('n2',s+0.1);line('s1',L.n2.e+0.4);shot('s3',0.1+DUR.n2+0.4+DUR.s1+0.3,s3);
+ s=T;line('r2',s+0.1);line('n3',L.r2.e+0.25);line('s2',L.n3.e+0.2);shot('s4',0.1+DUR.r2+0.25+DUR.n3+0.2+DUR.s2+0.3,s4);
+ s=T;line('r3',s+0.1);shot('s5',0.1+DUR.r3+0.8,s5);
+ s=T;line('n4',s+0.6);line('n5',L.n4.e+0.2);line('r4',L.n5.e+0.25);shot('s6',0.6+DUR.n4+0.2+DUR.n5+0.25+DUR.r4+0.25,s6);
+ s=T;line('n6',s+0.1);window.S7T=L.n6.e+0.15;line('n7',L.n6.e+0.35);shot('s7',0.1+DUR.n6+0.35+DUR.n7+0.5,s7);
+ s=T;line('n8',s+0.1);line('r5',L.n8.e+0.5);shot('s8',0.1+DUR.n8+0.5+DUR.r5+0.4,s8);
+ s=T;line('n9',s+0.1);line('n10',L.n9.e+0.25);shot('s9',0.1+DUR.n9+0.25+DUR.n10+1.0,s9);
+ s=T;line('n11',s+0.1);line('r6',L.n11.e+0.5);shot('s10',0.1+DUR.n11+0.5+DUR.r6+1.0,s10);
+ s=T;line('n12',s+0.1);line('n13',L.n12.e+0.8);shot('s11',0.1+DUR.n12+0.8+DUR.n13+1.4,s11);
+ shot('end',2.2,endcard);
+}
+window.TOTAL=T;window.LINES=L;
+const act=(k,t)=>L[k]&&t>=L[k].s&&t<L[k].e;
+const lp=(k,t)=>L[k]?cl((t-L[k].s)/(L[k].e-L[k].s)):0;
+const VIG=`<rect width="1080" height="1920" fill="url(#vig)"/>`;
+const BIG=(txt,y,col,fs=150,r=0)=>`<g transform="translate(540 ${y}) rotate(${r})"><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="${fs/7}">${txt}</text><text text-anchor="middle" font-size="${fs}" font-weight="900" font-family="Impact,Arial Black,Arial" fill="${col}">${txt}</text></g>`;
+const at=(x,y,sc,body)=>`<g transform="translate(${x} ${y}) scale(${sc})">${body}</g>`;
+const R_=(x,y,sc,o={})=>at(x,y-1000*sc,sc,rohan({bag:false,...o}));
+const MS=(x,y,sc,o={})=>at(x,y-1000*sc,sc,maaStand(o));
+const dim=(a,c='#140a24')=>`<rect width="1080" height="1920" fill="${c}" opacity="${a}"/>`;
+const ring=(G,cx=540,cy=900)=>`<ellipse cx="${cx}" cy="${cy}" rx="${420+30*Math.sin(G*6)}" ry="520" fill="none" stroke="#5fd0ff" stroke-width="6" opacity=".35"/>`;
+const blurH=(G,px=5)=>`<g style="filter:blur(${px}px)">${home(G)}</g>`;
+// kitchen evening: Maa at the stove (right), Rohan left
+function kitchen(G,{rM='flat',rE='flat',rX=280,mM='flat',mB='sad',mLook=-6,turn=0,pale=0,burn=0,smoke=0,armUp=.3}={}){
+  return home(G)+at(560,1180,1,stove(G,{burn,smoke}))+MS(660,1720,.95,{mouthT:mM,brow:mB,look:mLook,turn,pale,armUp})+R_(rX,1800,1.0,{expr:rE,mouthT:rM,look:6});
+}
+// night: same room, lights off, moonlight; Maa asleep in the chair, the trunk on the floor
+function night(G,{key=0,trunkO=0,bundle=1,lock=1,rohanX=null,rohanO={}}={}){
+  let o=home(G*0.3)+dim(.62,'#060818')+`<polygon points="80,380 340,380 760,1900 120,1900" fill="#9ab0ff" opacity=".10"/>`+at(450,560,1,wallClock(2,0));
+  o+=at(760,1760-1000*.95,.95,maa({breath:Math.sin(G*2.2),key}));
+  o+=at(300,1700,1,trunk({open:trunkO,bundle,lock}));
+  if(rohanX!==null)o+=`<g style="filter:brightness(.55)">${R_(rohanX,1900,1.05,rohanO)}</g>`;
+  return o;
+}
+function crack(sc=1,glow=0){return `<g transform="scale(${sc})"><path d="M-70 -150 L10 -40 L-40 70 L-10 150 M10 -40 L100 -90 M-40 70 L-110 130" fill="none" stroke="#5fd0ff" stroke-width="16" opacity="${glow*.6}" filter="url(#b6)"/><path d="M-70 -150 L10 -40 L-40 70 L-10 150 M10 -40 L100 -90 M-40 70 L-110 130" fill="none" stroke="#e8f0ff" stroke-width="5" opacity=".8"/></g>`}
+// old phone, centre (0,0), 380x720
+function oldPhone({on=0,icon=0,dead=0,body='#3a3a40',t=0,label=''}={}){
+  const blink=(Math.floor(t*3)%2)?1:.35;
+  let scr=`<rect x="-160" y="-310" width="320" height="600" rx="14" fill="#06080e"/>`;
+  if(on>0)scr+=`<g opacity="${on*(1-dead)}"><rect x="-160" y="-310" width="320" height="600" rx="14" fill="#0a1e3a"/><rect x="-160" y="-310" width="320" height="600" rx="14" fill="url(#pglow)" opacity=".35"/>
+<g transform="translate(96 -280)" opacity="${blink}"><rect x="-30" y="-14" width="52" height="26" rx="4" fill="none" stroke="#ff5a5a" stroke-width="4"/><rect x="22" y="-6" width="6" height="10" fill="#ff5a5a"/><rect x="-26" y="-10" width="5" height="18" fill="#ff5a5a"/></g>
+<text x="40" y="-272" text-anchor="end" font-size="26" font-weight="bold" font-family="Arial" fill="#ff5a5a" opacity="${blink}">1%</text>
+<g opacity="${icon}" transform="translate(0 -40) scale(${.7+.3*icon})"><rect x="-80" y="-80" width="160" height="160" rx="36" fill="#0e2a4a" stroke="#5fd0ff" stroke-width="8"/><path d="M-40 25 L0 -30 L40 25 M-22 45 L0 15 L22 45" fill="none" stroke="#4fd0ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<text y="140" text-anchor="middle" font-size="44" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#4fd0ff">UTTHAN</text></g></g>`;
+  return `<g>${on>0?`<circle r="${380*on*(1-dead)}" fill="url(#pglow)" opacity=".7"/>`:''}<g stroke="${O}" stroke-width="8"><rect x="-190" y="-360" width="380" height="720" rx="46" fill="${body}"/><rect x="-60" y="-340" width="120" height="12" rx="6" fill="#222" stroke-width="3"/><circle cy="320" r="18" fill="#2a2a2e" stroke-width="4"/></g>${scr}${crack(1)}${label?`<text y="430" text-anchor="middle" font-size="54" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">${label}</text>`:''}</g>`;
+}
+function thumb(t,d,G){
+  const inner=at(540,1300,.95,trunk({open:1,bundle:0}))+dim(.5,'#060818')+at(540,1000,1.15,oldPhone({on:1,icon:1,t:0}));
+  return `<rect width="1080" height="1920" fill="#0c1024"/>`+inner+
+  `<g transform="translate(540 260) rotate(-4)"><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#000" stroke="#000" stroke-width="26">LEVEL ZERO</text><text text-anchor="middle" font-size="170" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>`+
+  `<g transform="translate(540 380)"><rect x="-150" y="-10" width="300" height="100" rx="18" fill="#e8283c" stroke="#000" stroke-width="8"/><text y="70" text-anchor="middle" font-size="72" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 6</text></g>`+
+  BIG('PAPA KA PHONE',1640,'#ffd84a',120,-3)+VIG;
+}
+function s1(t,d,G){
+  const w=eo(seg(t,0,1.2));
+  const inner=kitchen(G,{rX:60+220*w,mB:'sad',mLook:-4,armUp:.3+.2*Math.sin(G*5)});
+  return cam(inner,1.05+0.2*ez(t/d),520,1250)+VIG;
+}
+function s2(t,d,G){
+  const inner=blurH(G,5)+dim(.25)+R_(540,2250,1.9,{expr:'flat',mouthT:act('r1',G)?flap(G):'flat',look:6});
+  return cam(inner,1.05+0.15*ez(t/d),540,1000)+VIG;
+}
+function s3(t,d,G){
+  const stop=G>L.n2.s+0.2;const burn=seg(G,L.n2.s+DUR.n2*0.4,L.s1.e);const talk=act('s1',G);
+  const inner=blurH(G,5)+dim(.2)+at(700,1330,1.25,stove(G,{burn,smoke:burn}))+MS(430,2650,2.2,{mouthT:talk?flap(G):'flat',brow:G>L.s1.s?'sad':'up',look:G>L.s1.s?-8:6,armUp:stop?.55:.3+.2*Math.sin(G*5),eyesT:G>L.n2.s+0.3&&G<L.s1.s?'wide':'open'});
+  return cam(inner,1.0+0.12*ez(t/d),540,960)+VIG;
+}
+function s4(t,d,G){
+  const r=act('r2',G),m=act('s2',G);const z=ez(seg(G,L.n3.s,L.n3.s+DUR.n3*0.5));const tn=ez(seg(G,L.n3.s+DUR.n3*0.55,L.n3.s+DUR.n3*0.85));
+  const inner=kitchen(G,{rM:r?flap(G):'flat',rE:G>L.s2.s?'sad':'flat',mM:m?flap(G):(G>L.n3.s?'o':'flat'),mB:m?'angry':(G>L.n3.s?'up':'sad'),mLook:-6,turn:tn,pale:G>L.n3.s?cl(z*1.4):0,eyesT:G>L.n3.s&&G<L.n3.s+DUR.n3*0.55?'wide':'open',smoke:.6,burn:1});
+  const bk=ez(seg(G,L.s2.s,L.s2.s+0.6));const s=1.15+0.7*z-0.6*bk;const fx=420+250*z-250*bk;
+  return cam(inner,s,fx,1250-280*z+120*ez(seg(G,L.s2.s,L.s2.s+0.6)))+(r&&lp('r2',G)>0.6?BIG('UTTHAN?',560,'#4fd0ff',120,-4):'')+VIG;
+}
+function s5(t,d,G){
+  const inner=blurH(G,6)+dim(.4)+R_(540,2250,1.9,{expr:'sad',mouthT:'flat',look:-4,tint:.08});
+  return cam(inner,1.15+0.12*ez(t/d),540,1000)+ring(G,540,960)+BIG('JHOOTH',560,'#ff8a5a',130,-3).replace('<g ',`<g opacity="${eo(seg(G,L.r3.s+DUR.r3*0.3,L.r3.s+DUR.r3*0.5))}" `)+VIG;
+}
+function s6(t,d,G){
+  const kz=ez(seg(G,L.n5.s,L.n5.s+DUR.n5*0.6));const rz=ez(seg(G,L.r4.s-0.7,L.r4.s+0.05));
+  const inner=night(G,{key:G>L.n5.s?1+0*kz:0,rohanX:G>L.r4.s-0.7?150:null,rohanO:{expr:'up',mouthT:'flat',look:8}});
+  const s=1.0+0.9*kz-0.6*rz;const fx=540+150*kz-200*rz,fy=1300-150*kz+150*rz;
+  return cam(inner,s,fx,fy)+(G<L.n5.s?BIG('RAAT 2:00',420,'#cfe0ff',110,-3).replace('<g ',`<g opacity="${eo(seg(G,L.n4.s,L.n4.s+0.5))}" `):'')+VIG;
+}
+function s7(t,d,G){
+  if(G<S7T){const p=ez(seg(G,L.n6.s+DUR.n6*0.45,L.n6.e));
+    // close on Maa's neck: Rohan's hand lifts the key away
+    const inner=night(G,{key:p<.5?1:0})+(p>=.5?`<g transform="translate(${754-6*.95-200*(p-.5)} ${1760-1000*.95+452*.95-160*(p-.5)}) scale(.95)"><circle r="11" fill="#e0c050" stroke="${O}" stroke-width="4"/><rect x="-4" y="8" width="8" height="26" fill="#e0c050" stroke="${O}" stroke-width="3"/></g>`:'')+
+      `<g transform="translate(${420+330*eo(seg(G,L.n6.s+DUR.n6*0.2,L.n6.s+DUR.n6*0.45))-200*p} ${1250-150*p})"><path d="M-400 60 L-20 10" stroke="${O}" stroke-width="56" stroke-linecap="round"/><path d="M-400 60 L-20 10" stroke="#d8d4cc" stroke-width="42" stroke-linecap="round"/><circle cx="0" cy="8" r="30" fill="${SK}" stroke="${O}" stroke-width="6"/></g>`;
+    return cam(inner,2.0,740,1240)+VIG;}
+  const o=eo(seg(G,L.n7.s,L.n7.s+DUR.n7*0.3));const b=eo(seg(G,L.n7.s+DUR.n7*0.6,L.n7.e));
+  const inner=night(G,{trunkO:o,lock:0,bundle:1})+`<ellipse cx="300" cy="${1470}" rx="${260*o}" ry="${90*o}" fill="#bcd0ff" opacity="${.18*o}"/>`+`<g transform="translate(370 1468)"><circle r="${60*b}" fill="#fff6d0" opacity="${.5*b}" filter="url(#b12)"/></g>`;
+  return cam(inner,1.5+0.5*ez(seg(G,L.n7.s,L.n7.e)),330,1520)+VIG;
+}
+function s8(t,d,G){
+  const bg=`<rect width="1080" height="1920" fill="#0c1024"/>`+at(540,1500,1.6,trunk({open:1,bundle:0}))+dim(.55,'#060818');
+  if(G<L.r5.s-0.15){const u=eo(seg(G,L.n8.s,L.n8.s+DUR.n8*0.45));
+    const cloth=`<g opacity="${1-u}"><path d="M-260 -300 Q0 -420 260 -300 L240 340 Q0 420 -240 340Z" fill="#f2efe6" stroke="${O}" stroke-width="8"/><path d="M-200 -200 Q0 -120 200 -220 M-210 120 Q0 200 220 100" stroke="#cfc8b8" stroke-width="6" fill="none"/></g>`;
+    return cam(bg+at(540,880,1.1,oldPhone({}))+at(540,880,1.1+.3*u,cloth),1.0+0.1*ez(t/d),540,960)+VIG;}
+  const g=0.5+0.5*Math.sin(G*6);const sp=eo(seg(G,L.r5.s-0.15,L.r5.s+0.4));
+  return bg+at(540-230*sp,900,.95-.25*sp,oldPhone({label:sp>.5?'PAPA KA':''}))+(sp>0.05?at(540+260*sp,900,.7*sp,`<g stroke="${O}" stroke-width="8"><rect x="-190" y="-360" width="380" height="720" rx="46" fill="#111"/><rect x="-160" y="-310" width="320" height="600" rx="14" fill="#2a4a6a" stroke="none"/></g>${crack(1,g)}<text y="430" text-anchor="middle" font-size="54" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">MERA</text>`):'')+
+    `<g transform="translate(${540-230*sp} 900) scale(${.95-.25*sp})">${crack(1,g*sp)}</g>`+BIG('SAME CRACK',520,'#4fd0ff',110,-4).replace('<g ',`<g opacity="${eo(seg(G,L.r5.s+0.3,L.r5.s+0.8))}" `)+VIG;
+}
+function s9(t,d,G){
+  const on=eo(seg(G,L.n9.s+DUR.n9*0.3,L.n9.s+DUR.n9*0.45));const ic=eo(seg(G,L.n10.s+DUR.n10*0.55,L.n10.s+DUR.n10*0.75));
+  const press=G>L.n9.s+DUR.n9*0.15&&G<L.n9.s+DUR.n9*0.3;const bat=eo(seg(G,L.n9.s+DUR.n9*0.7,L.n9.s+DUR.n9*0.85));
+  const inner=`<rect width="1080" height="1920" fill="#0c1024"/>`+at(540,1520,1.6,trunk({open:1,bundle:0}))+dim(.6,'#060818')+at(540,960,1.15,oldPhone({on,icon:ic,t:G}))+
+    `<g transform="translate(${540+190*1.15+30} ${960-120}) "><circle cx="${press?-22:0}" r="34" fill="${SK}" stroke="${O}" stroke-width="6"/></g>`;
+  const k=G-(L.n10.s+DUR.n10*0.55);
+  return cam(inner,1.0+0.15*ez(t/d),540,960)+(bat>0&&G<L.n10.s?BIG('BATTERY 1%',420,'#ff6a6a',110,-3).replace('<g ',`<g opacity="${bat}" `):'')+ting(seg(k,-0.1,1.3))+VIG;
+}
+function s10(t,d,G){
+  const p=seg(G,L.n11.s+DUR.n11*0.2,L.n11.s+DUR.n11*0.5);const talk=act('r6',G);
+  const lines=['UNSENT MESSAGE',typed('Sunita, Rohan ko yeh app',seg(G,L.r6.s,L.r6.s+DUR.r6*0.33)),typed('kabhi mat dena.',seg(G,L.r6.s+DUR.r6*0.33,L.r6.s+DUR.r6*0.55)),typed('Woh mujhe dhoondne',seg(G,L.r6.s+DUR.r6*0.6,L.r6.s+DUR.r6*0.85)),typed('aayega.',seg(G,L.r6.s+DUR.r6*0.85,L.r6.e))];
+  const inner=`<rect width="1080" height="1920" fill="#0c1024"/>`+dim(.3)+`<ellipse cx="540" cy="1650" rx="620" ry="560" fill="url(#pglow)" opacity=".8"/>`+at(540,720,2.05,rohanBust({expr:G>L.r6.s+DUR.r6*0.6?'up':'sad',mouthT:talk?flap(G):'flat',tint:.3,screen:'#aef0ff'}));
+  return cam(inner,1.1+0.12*ez(t/d),540,1250)+panel(lines,{w:880,h:480,y:600,p,red:G>L.r6.s+DUR.r6*0.6?3:-1,t:G})+VIG;
+}
+function s11(t,d,G){
+  const k=G-(L.n12.s+DUR.n12*0.45);
+  if(k<0){const p=1;
+    const lines=['UNSENT MESSAGE','Sunita, Rohan ko yeh app','kabhi mat dena.','Woh mujhe dhoondne','aayega.'];
+    const fl=(Math.floor(G*14)%3==0)?.5:1;
+    const inner=`<rect width="1080" height="1920" fill="#0c1024"/>`+dim(.3)+`<ellipse cx="540" cy="1650" rx="620" ry="560" fill="url(#pglow)" opacity="${.8*fl}"/>`+at(540,720,2.05,rohanBust({expr:'up',mouthT:'o',tint:.3*fl,screen:'#aef0ff'}));
+    return cam(inner,1.25,540,1250)+`<g opacity="${fl}">${panel(lines,{w:880,h:480,y:600,p})}</g>`+VIG;}
+  const dk=ez(seg(t,0,d));const pp=eo(seg(G,L.n13.s,L.n13.s+0.8));
+  const ph=`<g opacity="${pp*.75}" transform="translate(540 700) scale(${1.0+.1*pp})"><circle r="260" fill="#ffe7a0" opacity=".2" filter="url(#b30)"/>${papaPhoto()}</g>`;
+  const inner=`<rect width="1080" height="1920" fill="#05060f"/>`+ph+`<g style="filter:brightness(.45)">${at(540,720,2.05,rohanBust({expr:'sad',mouthT:'flat',tint:0,screen:'#05070c'}))}</g>`;
+  const fo=seg(t,d-0.5,d);const flash=Math.max(0,1-k/0.25);
+  return cam(inner,1.25+0.1*dk,540,1250)+`<rect width="1080" height="1920" fill="#000" opacity="${flash*.9}"/>`+(k<1.8?BIG('0%',520,'#ff5a5a',140,-3).replace('<g ',`<g opacity="${1-seg(k,1.2,1.8)}" `):'')+`<rect width="1080" height="1920" fill="#000" opacity="${fo}"/>`+VIG;
+}
+function endcard(t,d,G){
+  const a=eo(seg(t,0,.4));
+  return `<rect width="1080" height="1920" fill="#05060f"/><g opacity="${a}"><g transform="translate(540 820)"><text text-anchor="middle" font-size="150" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">LEVEL <tspan fill="#4fd0ff">ZERO</tspan></text></g>
+<g transform="translate(540 960)"><rect x="-230" y="-10" width="460" height="110" rx="20" fill="#e8283c"/><text y="74" text-anchor="middle" font-size="76" font-weight="900" font-family="Impact,Arial Black,Arial" fill="#fff">PART 7 KAL</text></g>
+<text x="540" y="1160" text-anchor="middle" font-size="44" font-family="Arial" fill="#9fb0d0">Follow karo, taaki agla part miss na ho</text></g>`;
+}
+function setT(G){
+  let sh=SH.find(s=>G>=s.s&&G<s.e)||SH[SH.length-1];
+  document.getElementById('sv').innerHTML=DEFS+sh.draw(G-sh.s,sh.e-sh.s,G);
+  const k=Object.keys(L).find(k=>act(k,G));const c=document.getElementById('cap');
+  if(k){c.innerHTML=(SPK[k]?`<b>${SPK[k]}:</b> `:'')+TXT[k];c.style.visibility='visible'}else c.style.visibility='hidden';
+}
+setT(0);
+</script></body></html>

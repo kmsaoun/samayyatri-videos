@@ -1,0 +1,11 @@
+{"music": [{"from": "s1", "to": "s5", "mood": "hope"}, {"from": "s6", "to": "s8", "mood": "action"}, {"from": "s9", "to": "s9", "mood": "hope"}, {"from": "s10", "to": "s13", "mood": "tense"}, {"from": "s14", "to": "s14", "mood": "sad"}],
+ "murmur": ["s2", "s3", "s4", "s5", "s6", "s10", "s11", "s14"],
+ "heartbeat": ["s7", "s12"],
+ "footsteps": [{"shot": "s6"}],
+ "typing": [{"line": "n1", "frac": 0.55, "pitch": 1400}, {"line": "a1", "frac": 0.7, "pitch": 1100}, {"line": "a2", "frac": 0.9, "pitch": 1400}, {"line": "a3", "frac": 0.95, "pitch": 1100}],
+ "sfx": [{"kind": "ting", "shot": "s1", "at": 0.05}, {"kind": "peep", "shot": "s2", "at": 0.4}, {"kind": "peep", "shot": "s2", "at": 2.2},
+  {"kind": "horn", "line": "n6", "frac": 0.55}, {"kind": "whoosh", "line": "n8", "off": 0.15}, {"kind": "swoosh", "line": "n8", "off": 0.4},
+  {"kind": "horn", "shot": "s8", "at": 0.0}, {"kind": "boom", "shot": "s8", "at": 0.6}, {"kind": "whoosh", "shot": "s8", "at": 0.7},
+  {"kind": "ting", "shot": "s9", "at": 0.3}, {"kind": "boom", "line": "n12", "off": -0.2}, {"kind": "hum", "line": "n13", "frac": 0.5},
+  {"kind": "ting", "line": "a3", "off": -0.3}],
+ "end_hit": true}
