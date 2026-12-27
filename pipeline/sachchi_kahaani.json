@@ -1,13 +1,12 @@
 {
  "current_format": "aisa_kyun from #28 on: READ engine-shorts/tools/aisa_kyun.md BEFORE picking a story (Khaled, 26 Dec 2026)",
  "aisa_kyun_queue": [
-  "machhar_tum_hi_kyun",
   "khud_ko_gudgudi",
   "pyaaz_rulata_kyun",
   "jamhaai_kyun_failti_hai",
   "paani_mein_ungliyan_sikudti_kyun"
  ],
- "next_number": 28,
+ "next_number": 29,
  "used": [
   {
    "n": 1,
@@ -184,6 +183,17 @@
    "follow_line": "Is channel pe har kahaani sachchi hai... chhalni wale kaagaz ki bhi! Pasand nahi... toh bilkul follow mat karna.",
    "scheduled": "2026-12-30 15:00 Europe/Copenhagen",
    "story": "Braille: a blind boy (Louis Braille, blinded at 3 by an awl in his father's saddlery; Paris institute) shrinks Barbier's 12-dot army night writing to 6 dots at 15 (1824); friends laugh, teachers prefer Haüy's big raised-letter books, director Dufau bans braille, burns books and punishes students; the school adopts it in 1854, two years after his death (1852); today on lift buttons. Mechanism: six dots fit under one fingertip like a dice six."
+  },
+  {
+   "n": 28,
+   "slug": "machhar_tum_hi_kyun",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "review": "2-agent",
+   "format": "aisa_kyun",
+   "follow_line": "Is page pe har ajeeb \"kyun\" ka jawaab milta hai... machhar detective ka bhi! Pasand nahi... toh bilkul follow mat karna.",
+   "scheduled": "2026-12-31 15:00 Europe/Copenhagen",
+   "story": "Aisa Kyun #1: why mosquitoes bite YOU the most. Five friends asleep; the female mosquito works like a detective: breath (CO2) from far, then skin smell (some people stay mosquito magnets for years, skin carboxylic acids; Rockefeller/Cell 2022), then body heat; only females bite, they need blood to make eggs (CDC), ~100 eggs in a balcony bucket, egg to adult 7-10 days. Dark jokes: slipper hits the friend, 'you are her babies' tiffin', mosquito funeral, 'Mummy gave us this guy's address'. Gemini voice (line 2 re-voiced and spliced)."
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",
