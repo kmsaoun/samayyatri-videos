@@ -1,12 +1,11 @@
 {
  "current_format": "aisa_kyun from #28 on: READ engine-shorts/tools/aisa_kyun.md BEFORE picking a story (Khaled, 26 Dec 2026)",
  "aisa_kyun_queue": [
-  "khud_ko_gudgudi",
   "pyaaz_rulata_kyun",
   "jamhaai_kyun_failti_hai",
   "paani_mein_ungliyan_sikudti_kyun"
  ],
- "next_number": 29,
+ "next_number": 30,
  "used": [
   {
    "n": 1,
@@ -194,6 +193,17 @@
    "follow_line": "Is page pe har ajeeb \"kyun\" ka jawaab milta hai... machhar detective ka bhi! Pasand nahi... toh bilkul follow mat karna.",
    "scheduled": "2026-12-31 15:00 Europe/Copenhagen",
    "story": "Aisa Kyun #1: why mosquitoes bite YOU the most. Five friends asleep; the female mosquito works like a detective: breath (CO2) from far, then skin smell (some people stay mosquito magnets for years, skin carboxylic acids; Rockefeller/Cell 2022), then body heat; only females bite, they need blood to make eggs (CDC), ~100 eggs in a balcony bucket, egg to adult 7-10 days. Dark jokes: slipper hits the friend, 'you are her babies' tiffin', mosquito funeral, 'Mummy gave us this guy's address'. Gemini voice (line 2 re-voiced and spliced)."
+  },
+  {
+   "n": 29,
+   "slug": "khud_ko_gudgudi",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "review": "2-agent",
+   "format": "aisa_kyun",
+   "follow_line": "Is page pe aise hi ajeeb sawaalon ke jawaab milte hain... jahan tumhara apna haath bhi tumhe hasa nahi sakta! Pasand nahi... toh bilkul follow mat karna.",
+   "scheduled": "2027-01-01 15:00 Europe/Copenhagen",
+   "story": "Aisa Kyun #2: why you can't tickle yourself. Friend's finger only comes near and you laugh; your own hand, feather, both hands: almost nothing. A small part of the brain (cartoon guard with clipboard and TICKLE lever) reads your hand's plan before it moves and turns the feeling down (Blakemore, SciAm/UCL). Scientists' robot copies your hand on your palm a little late: more delay, more ticklish. Dark jokes: broken-toy key, doctor 'patient fine, just boring', late to yourself like office, friend wants the robot. Gemini voice."
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",
