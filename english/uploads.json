@@ -596,6 +596,41 @@
     "tiktok"
    ],
    "facts_note": "Mosquitoes find people by exhaled CO2 from far, then skin odour, then body heat; some people are much more attractive to them and stay so for years because of skin carboxylic acids (Rockefeller University / Cell 2022, Vosshall lab). Only females bite; they need blood to make eggs; Aedes lay about 100 eggs at a time in small water containers; egg to adult in about 7-10 days (CDC). The video says 'the most', not 'only you'; no sweet-blood or blood-type claim. Dramatised: the five friends, the detective cap, the slipper jokes, the mosquito funeral, the eyes in the window, the address card. First video of the 'why?' format (everyday questions with a twist)."
+  },
+  {
+   "id": "en18",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en18_tickle_yt.mp4",
+    "instagram_reels": "videos/en18_tickle_ig.mp4",
+    "tiktok": "videos/en18_tickle_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en18_tickle_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en18_tickle_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en18_tickle_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en18_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en18_cover.jpg",
+   "length_seconds": 65,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "Why Can't You Tickle Yourself?",
+   "description": "Your brain sees your own hand coming and turns the tickle down, until a robot made it a little late.\n\n#shorts #science #facts #brain #didyouknow",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#facts",
+    "#brain",
+    "#didyouknow"
+   ],
+   "pinned_comment": "Go on, try it right now on your own palm. Anything? 🤭🪶",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "A part of the brain (the cerebellum) predicts the touch your own movement will cause and uses that prediction to dampen the response, so self-tickling feels much less ticklish (Sarah-Jayne Blakemore, Scientific American; UCL; Blakemore, Wolpert & Frith 1998/2000). In robot experiments a small delay between your own movement and the touch on your palm made it feel more ticklish, and the longer the delay the more ticklish (Scientific American). No millisecond numbers given; 'barely', not zero. Dramatised: the friend, feather, wind-up key, the doctor's 'boring' joke, the guard with the clipboard and TICKLE lever, the office joke, the friend wanting the robot. Second video of the 'why?' format."
   }
  ]
 }

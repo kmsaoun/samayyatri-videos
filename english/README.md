@@ -27,3 +27,4 @@ should be posted to Samay Yatri or to the IShowSpeed clip channel).
 | en15 | `videos/en15_backwards_jump_yt.mp4` (YouTube) / `videos/en15_backwards_jump_ig.mp4` (Instagram, TikTok) | He Jumped Backwards. They Laughed. Then Gold. |
 | en16 | `videos/en16_six_dots_yt.mp4` (YouTube) / `videos/en16_six_dots_ig.mp4` (Instagram, TikTok) | A Blind Boy Poked Dots in Paper. Now Lifts Have Them. |
 | en17 | `videos/en17_mosquito_yt.mp4` (YouTube) / `videos/en17_mosquito_ig.mp4` (Instagram, TikTok) | Why Do Mosquitoes Bite YOU the Most? |
+| en18 | `videos/en18_tickle_yt.mp4` (YouTube) / `videos/en18_tickle_ig.mp4` (Instagram, TikTok) | Why Can't You Tickle Yourself? |
