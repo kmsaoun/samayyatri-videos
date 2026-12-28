@@ -120,3 +120,13 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
   `wavy()` (smell lines), `puff()` (breath), `halo()` (heat rings / crosshair).
 - Sign box 50 (red) is unreadable under "dusk": draw short words as gold tubes on a red card (VIP in sk28).
 - F() with a big yaw can put the camera inside a side wall in the loop pull-back (all-blue frame): keep eye x inside the room.
+
+## Lessons from #29 (sk29_khud_ko_gudgudi)
+- A prop on someone's BACK (wind-up key) is invisible when two people face each other at ~35° to the camera: put the gag on top of the head.
+- `qmark(m, q, k, col, s)` in sk29 draws big: s 0.75 is enough in a medium shot; keep them beside the head, not above it (the frame top
+  is close to the head in portrait).
+- A face close-up with the hand at the mouth (thinking, looking at a wristwatch) hides the mouth: keep the hand at chest height to the side.
+- Ready props in sk29's scene.py: `robot()` (table robot with eyes, antenna, red knob and an arm to any wrist point), `feather()` (peacock),
+  `windkey()`, `clipboard()` (with a hand drawing, tick or ?), `panel()` (desk + meter with coloured arc and needle + TICKLE sign box 50 + a
+  lever 0..1), `joystick()`, `wclock()`, `wiggles()` (tickle marks), `tears()` (laugh tears), `stars()`; rooms home/clinic/brain/lab/office.
+- Day rooms with pale walls measured 0.57 brightness; deeper teal/blue/pink walls and warm floors brought it to 0.52 (still over target).

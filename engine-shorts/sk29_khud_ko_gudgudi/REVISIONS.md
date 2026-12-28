@@ -95,3 +95,14 @@ Files re-encoded at CRF 21 (~68 MB). Brightness and warmth are still off target 
   (shortened to fit the slot, no "then").
 - By eye: is the question clear in the first 3 s (friend's finger near, hero laughs, then his own hand: flat face, "Kyun?")?
 - Dark jokes: the doctor's "bas boring hai", "late to yourself, like every morning at office", "you will never be safe again".
+
+## English version (en18, same clean picture)
+- Gemini English voice, Achird, one request + one fix request (lines 1 and 8 shortened); same engine music and effects (music x0.3 in the beat),
+  English captions, same loop; pop-up from 34.91 s. Title "Why Can't You Tickle Yourself?"; cover from the hero laughing in the lab with a big
+  title. Branch english-shorts, status "ready" (Muse AI posts it). Raw links checked (200).
+
+## Publishing (28 Dec 2026)
+- YouTube: scheduled 1 Jan 2027 15:00 Copenhagen (Buffer post 6b3265adceb6a7ba67e796d2), thumbnail at 52.6 s (hero laughing close-up in the lab).
+  Title "Khud Ko Gudgudi Kyun Nahi Kar Sakte? | Aisa Kyun?".
+- Instagram: scheduled 1 Jan 2027 15:00 (Buffer post 6b3265ae0089b5da4174677e).
+- Caption (both): "Apni gudgudi pe hansi kyun nahi aati? Jawaab mazedaar hai 🤭🪶 #AisaKyun #Science #Facts" (lowercase tags on Instagram).
