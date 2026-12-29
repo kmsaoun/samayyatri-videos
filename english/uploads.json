@@ -631,6 +631,41 @@
     "tiktok"
    ],
    "facts_note": "A part of the brain (the cerebellum) predicts the touch your own movement will cause and uses that prediction to dampen the response, so self-tickling feels much less ticklish (Sarah-Jayne Blakemore, Scientific American; UCL; Blakemore, Wolpert & Frith 1998/2000). In robot experiments a small delay between your own movement and the touch on your palm made it feel more ticklish, and the longer the delay the more ticklish (Scientific American). No millisecond numbers given; 'barely', not zero. Dramatised: the friend, feather, wind-up key, the doctor's 'boring' joke, the guard with the clipboard and TICKLE lever, the office joke, the friend wanting the robot. Second video of the 'why?' format."
+  },
+  {
+   "id": "en19",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en19_onion_tears_yt.mp4",
+    "instagram_reels": "videos/en19_onion_tears_ig.mp4",
+    "tiktok": "videos/en19_onion_tears_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en19_onion_tears_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en19_onion_tears_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en19_onion_tears_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en19_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en19_cover.jpg",
+   "length_seconds": 65,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "Why Do Onions Make You Cry?",
+   "description": "A whole onion has no tear gas. Cut it, and it fights back.\n\n#shorts #science #facts #onion #didyouknow",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#facts",
+    "#onion",
+    "#didyouknow"
+   ],
+   "pinned_comment": "Sharp knife or dull knife in your kitchen? Be honest 🧅😭",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "A whole onion contains no tear gas; cutting breaks its cells so stored chemicals mix and an enzyme (lachrymatory-factor synthase) makes syn-propanethial-S-oxide; on the eye it reacts with water to make an acid that triggers nerves and tears wash it away; it is thought to be a defence against being eaten by animals (Royal Society of Chemistry; Library of Congress). Sharp, thin blades throw far fewer droplets (dull blades up to 40x more in a lab test; Cornell 2025 preprint, Smithsonian); the video says 'far fewer drops, fewer tears, not zero'. Dramatised: the family, the neighbour and the TV garland, Dad's 'I'm still alive', the gas cloud with a face, the bell for the nerve, the mouse, the onion's helmet and white flag, the samosas. Third video of the 'why?' format."
   }
  ]
 }
