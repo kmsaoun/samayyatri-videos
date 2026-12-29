@@ -212,8 +212,8 @@
    "review": "2-agent",
    "format": "aisa_kyun",
    "follow_line": "Is page pe aise hi ajeeb sawaalon ke jawaab milte hain... jaise pyaaz ki shok sabha! Pasand nahi... toh bilkul follow mat karna.",
-   "scheduled": "2027-01-02 15:00 Europe/Copenhagen",
-   "story": "Aisa Kyun #3: why cutting an onion makes you cry. Mum cuts an onion, the whole family cries, the neighbour garlands the TV ('Main zinda hoon!'); a whole onion smells of nothing; inside, tiny bags keep two things apart; the knife bursts them, they mix and make a gas; it flies to the eye, with the eye's water makes a mild acid, a nerve rings the bell, tears wash it out; twist: the onion is thought to be fighting back (defence against animals that eat it) and it lost: now in every curry; tip: a sharp thin knife throws far fewer drops (fewer tears, not zero); the neighbour returns with onion samosas: 'shok sabha part do'. Sources: RSC, Library of Congress, Cornell 2025 / Smithsonian."
+   "story": "Aisa Kyun #3: why cutting an onion makes you cry. Mum cuts an onion, the whole family cries, the neighbour garlands the TV ('Main zinda hoon!'); a whole onion smells of nothing; inside, tiny bags keep two things apart; the knife bursts them, they mix and make a gas; it flies to the eye, with the eye's water makes a mild acid, a nerve rings the bell, tears wash it out; twist: the onion is thought to be fighting back (defence against animals that eat it) and it lost: now in every curry; tip: a sharp thin knife throws far fewer drops (fewer tears, not zero); the neighbour returns with onion samosas: 'shok sabha part do'. Sources: RSC, Library of Congress, Cornell 2025 / Smithsonian.",
+   "scheduled": "NOT SCHEDULED: Buffer refused the YouTube post on 29 Dec ('maximum number of posts YouTube allows in a day (0)'); videos ready in videos/, intended slot 2027-01-02 15:00 Europe/Copenhagen"
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",

@@ -1,7 +1,7 @@
 # Sachchi Kahaani #30 · Aisa Kyun? #3 · Pyaaz kaatte hi rona kyun aata hai? (why does cutting an onion make you cry?)
 
 Daily run (started 02:53 UTC on 29 Dec 2026, no RUNNING.json lock found), for the next free 15:00 slot (2 Jan 2027). Third video in the
-**"Aisa Kyun?"** format (engine-shorts/tools/aisa_kyun.md, story 3 fixed by Khaled: aisa_kyun_queue[0], now the queue is empty). NoCodeHack
+**"Aisa Kyun?"** format (engine-shorts/tools/aisa_kyun.md, story 3 fixed by Khaled: aisa_kyun_queue[0]; removed from the queue, 2 entries left). NoCodeHack
 **animation-engine**, our **bean cast** (11th episode), the spoken **"don't follow"** joke, **2 review agents** (script critic + final checker).
 Engine trial: 12th engine episode after #18 (trial results sent on 26 Dec; still no engine_decision).
 
@@ -103,3 +103,11 @@ the grade was not changed.
 - Gemini English voice, Achird, one request; same engine music and effects (music x0.3 in the beat), English captions, same loop; pop-up from
   36.19 s. Title "Why Do Onions Make You Cry?"; cover from the crying family with a big title. Branch english-shorts, status "ready"
   (Muse AI posts it).
+
+## Publishing (29 Dec 2026) - NOT SCHEDULED
+- Buffer refused the YouTube post 4 times (2 Jan and 3 Jan 15:00): "Limit reached: You have already scheduled the maximum number of posts
+  YouTube allows in a day (0)". The channel shows connected and unlocked; 8 posts were scheduled (#26-#29); the sent YouTube posts look normal.
+  The Instagram reel was created and then deleted again so the two go out together. Nothing of #30 is scheduled.
+- Ready to schedule: videos/sk30_pyaaz_rulata_kyun_yt.mp4 (YouTube, thumbnail 4.2 s, title "Pyaaz Kaatte Hi Rona Kyun Aata Hai? | Aisa Kyun?",
+  category 27) and _ig.mp4 (Instagram reel, share to feed), both 2 Jan 2027 15:00. Buffer assets already uploaded: 6b334035ad5661ec9cd72fc5 (yt),
+  6b334038174c323f51e35a1c (ig). Caption: "Pyaaz rulata kyun hai? Asli wajah sunke hans doge 🧅😭 #AisaKyun #Science #Facts" (lowercase tags on IG).
