@@ -1,11 +1,10 @@
 {
  "current_format": "aisa_kyun from #28 on: READ engine-shorts/tools/aisa_kyun.md BEFORE picking a story (Khaled, 26 Dec 2026)",
  "aisa_kyun_queue": [
-  "pyaaz_rulata_kyun",
   "jamhaai_kyun_failti_hai",
   "paani_mein_ungliyan_sikudti_kyun"
  ],
- "next_number": 30,
+ "next_number": 31,
  "used": [
   {
    "n": 1,
@@ -204,6 +203,17 @@
    "follow_line": "Is page pe aise hi ajeeb sawaalon ke jawaab milte hain... jahan tumhara apna haath bhi tumhe hasa nahi sakta! Pasand nahi... toh bilkul follow mat karna.",
    "scheduled": "2027-01-01 15:00 Europe/Copenhagen",
    "story": "Aisa Kyun #2: why you can't tickle yourself. Friend's finger only comes near and you laugh; your own hand, feather, both hands: almost nothing. A small part of the brain (cartoon guard with clipboard and TICKLE lever) reads your hand's plan before it moves and turns the feeling down (Blakemore, SciAm/UCL). Scientists' robot copies your hand on your palm a little late: more delay, more ticklish. Dark jokes: broken-toy key, doctor 'patient fine, just boring', late to yourself like office, friend wants the robot. Gemini voice."
+  },
+  {
+   "n": 30,
+   "slug": "pyaaz_rulata_kyun",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "review": "2-agent",
+   "format": "aisa_kyun",
+   "follow_line": "Is page pe aise hi ajeeb sawaalon ke jawaab milte hain... jaise pyaaz ki shok sabha! Pasand nahi... toh bilkul follow mat karna.",
+   "scheduled": "2027-01-02 15:00 Europe/Copenhagen",
+   "story": "Aisa Kyun #3: why cutting an onion makes you cry. Mum cuts an onion, the whole family cries, the neighbour garlands the TV ('Main zinda hoon!'); a whole onion smells of nothing; inside, tiny bags keep two things apart; the knife bursts them, they mix and make a gas; it flies to the eye, with the eye's water makes a mild acid, a nerve rings the bell, tears wash it out; twist: the onion is thought to be fighting back (defence against animals that eat it) and it lost: now in every curry; tip: a sharp thin knife throws far fewer drops (fewer tears, not zero); the neighbour returns with onion samosas: 'shok sabha part do'. Sources: RSC, Library of Congress, Cornell 2025 / Smithsonian."
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",

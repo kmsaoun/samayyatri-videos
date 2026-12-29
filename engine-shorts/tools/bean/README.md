@@ -130,3 +130,16 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
   `windkey()`, `clipboard()` (with a hand drawing, tick or ?), `panel()` (desk + meter with coloured arc and needle + TICKLE sign box 50 + a
   lever 0..1), `joystick()`, `wclock()`, `wiggles()` (tickle marks), `tears()` (laugh tears), `stars()`; rooms home/clinic/brain/lab/office.
 - Day rooms with pale walls measured 0.57 brightness; deeper teal/blue/pink walls and warm floors brought it to 0.52 (still over target).
+
+## Lessons from #30 (sk30_pyaaz_rulata_kyun)
+- **Use the renderer's shot name in animate(): `n = getattr(m, "shot", None) or SHOT(t)`.** With SHOT(t) the motion-blur samples just before a
+  cut drew the OLD scene through the NEW camera (34 s in the draft: an empty set with a stray "?"). Do this in every new scene.py.
+- A family of 4 in a kitchen (one behind an island, two in front, a short one behind): front pair 2.5 apart, camera 9.6 away, fov 46; close-ups
+  draw only the people they need; the neighbour/extra person only in her own shots.
+- A prop that "rolls in and stares" must be big (scale ~1.2) and on the floor beside the hero's feet, not behind him at counter height.
+- Ready props in sk30's scene.py: `onion()` (red onion with stripes, sprout, roots; moods innocent/happy/sad/angry, halo, tear, helmet, fists,
+  white flag), `rings()` (onion rings), `knife()` (sharp thin / dull thick), `board()`, `tv()` with a marigold `garland`, `garland_on()` (neck),
+  `plate()` with samosas, `pot()` of curry with steam, `magnifier()`, `bag()` (cell bags with eyes that burst), `puffs()` (gas cloud with sly
+  eyes), `drops()`, `eyeball()` (giant eye with red veins and a lid), `bell()` (ringing), `mouse()` (runs, bites, cries), `stand_eat()` (bowl and
+  spoon); sets kitchen (island, TV corner), inside-the-onion, eye room, field.
+- Dusty ochre kitchen walls (#c48a3e) + muted teal (#2a7470) took brightness from 0.508 to 0.474 with the same grade.
