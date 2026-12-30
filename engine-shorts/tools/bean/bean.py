@@ -17,7 +17,7 @@ from ..core import V, align, lathe, lerp, normals, roll, rot, roundmesh, tilt, u
 
 INK = "#33221f"
 MOODS = ("neutral smirk sly happy laugh excited content sad cry scared shock surprised worried confused "
-         "angry furious tired thinking blink").split()
+         "angry furious tired thinking blink yawn").split()
 ALIAS = dict(smile="smirk", squint="laugh", determined="sly")
 R = 0.62  # head radius
 LEG = 1.06

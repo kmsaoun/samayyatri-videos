@@ -15,7 +15,7 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
   hivis, tag, star, chain; beard full/goatee, mustache walrus/handlebar, beardcol; glasses, bindi, earrings, stubble; fat 0.9-1.25,
   tall 0.8-1.1.
 - Faces: neutral smirk sly happy laugh excited content sad cry scared shock surprised worried confused angry furious tired
-  thinking blink (smile, squint, determined also work).
+  thinking blink yawn (smile, squint, determined also work).
 - `talk=` moves the mouth: use it when a character says the line to camera ("Bola, ..."), not under the narrator.
 - Every character needs a different body colour AND a different hat or hair AND shape. Hero look changes every episode.
 - Hands are round balls: show an action with the prop in front of the hand, no pointing fingers.
@@ -143,3 +143,15 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
   eyes), `drops()`, `eyeball()` (giant eye with red veins and a lid), `bell()` (ringing), `mouse()` (runs, bites, cries), `stand_eat()` (bowl and
   spoon); sets kitchen (island, TV corner), inside-the-onion, eye room, field.
 - Dusty ochre kitchen walls (#c48a3e) + muted teal (#2a7470) took brightness from 0.508 to 0.474 with the same grade.
+
+## Lessons from #31 (sk31_jamhaai_kyun_failti_hai)
+- **New face "yawn"** (mood 19 in bean.glsl / MOODS in bean.py): closed sleepy eyes, raised brows, tall open mouth with tongue. Ease into it
+  with `tired` + talk=3 for ~0.2 s (sk31's `yw()` / `yface()` helpers), arms up (stretch) for a big one.
+- **Sitting on a sofa:** sk31's `sit()`: hip at y 0.82 over the seat, `o = hip - (0, LEG*tall, 0)`, feet=[(floor point 1 unit forward, None)];
+  head ends at ~2.49. Four people 0.9 apart on a 4.7-wide `sofa()` need a 13.8 camera distance at fov 46 for the wide shot.
+- People falling asleep sideways must all fall the SAME way (domino): a head banking toward a neighbour merges with it on camera.
+- A brain drawn as two side-by-side spheres reads as a heart or a bottom: draw it from the side, one wide blob + a bumpy outline of 8 blobs +
+  thick wavy folds + a small cerebellum (`brain()` in sk31).
+- Ready props in sk31's scene.py: `sofa()`, `tvset()` (any rotation), `lamp()` (on 0..1), `switch()`, `dog()` (sitting, moods neutral/yawn/sleep/
+  happy, lie 0..1, wagging tail), `phone()`, `tank()` (oxygen), `mask()` (clear mask that leaves the mouth visible + hose), `brain()` (heat 0..1,
+  sweat, cool air), `ac()`, `bubble()` (thought bubble with a yawning face), `rings()` (sound rings from A to B), `zzz()`, `table()`, `clipboard()`.

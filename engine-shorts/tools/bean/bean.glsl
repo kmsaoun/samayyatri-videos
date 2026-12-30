@@ -26,7 +26,7 @@ vec3 beanHead(vec3 q,float code){
     float tl=0.,by=.31;
     if(md==1)tl=-.10; if(md==2)tl=.30; if(md==3||md==4){tl=-.10;by=.40;} if(md==5){tl=-.12;by=.44;} if(md==6){tl=-.08;by=.36;}
     if(md==7||md==12)tl=-.50; if(md==8)tl=-.62; if(md==9){tl=-.42;by=.43;} if(md==10){tl=-.22;by=.47;} if(md==11)by=.40;
-    if(md==14)tl=.55; if(md==15){tl=.80;by=.26;} if(md==16)tl=-.18;
+    if(md==14)tl=.55; if(md==19){tl=-.30;by=.40;} if(md==15){tl=.80;by=.26;} if(md==16)tl=-.18;
     if(md==13){tl=s<0.?-.35:.12;by=s<0.?.46:.36;}
     if(md==17){tl=s<0.?0.:-.22;by=s<0.?.30:.44;}
     vec2 b=a-vec2(.33,by);
@@ -36,7 +36,7 @@ vec3 beanHead(vec3 q,float code){
     float look=.0;
     if(md==3||md==4){
         c=mix(c,binkc,cover(abs(length(e-vec2(0.,-.07))-.125),.030)*step(-.055,e.y));
-    }else if(md==6||md==18){
+    }else if(md==6||md==18||md==19){
         c=mix(c,binkc,cover(abs(length(e-vec2(0.,.08))-.13),.028)*step(e.y,.045));
     }else if(md==8){
         c=mix(c,binkc,cover(abs(length(e-vec2(0.,-.07))-.14),.030)*step(-.03,e.y));
@@ -83,6 +83,11 @@ vec3 beanHead(vec3 q,float code){
     }else if(md==8){
         u.y+=.13;float d=max(-u.y,(length(u/vec2(.19,.21))-1.)*.19);
         c=mix(c,binkc,cover(d,.034));c=mix(c,red,cover(d,0.));
+    }else if(md==19){
+        u.y+=.07;vec2 r=vec2(.17,.25);
+        float d=(length(u/r)-1.)*r.x;
+        c=mix(c,binkc,cover(d,.032));c=mix(c,red,cover(d,0.));
+        c=mix(c,tongue,cover(d,0.)*cover(length((u+vec2(0.,r.y*.72))/vec2(r.x*.72,r.y*.38)),1.));
     }else if(md==10||md==11){
         vec2 r=md==10?vec2(.115,.155):vec2(.080,.105);
         float d=(length(u/r)-1.)*r.x;
