@@ -666,6 +666,41 @@
     "tiktok"
    ],
    "facts_note": "A whole onion contains no tear gas; cutting breaks its cells so stored chemicals mix and an enzyme (lachrymatory-factor synthase) makes syn-propanethial-S-oxide; on the eye it reacts with water to make an acid that triggers nerves and tears wash it away; it is thought to be a defence against being eaten by animals (Royal Society of Chemistry; Library of Congress). Sharp, thin blades throw far fewer droplets (dull blades up to 40x more in a lab test; Cornell 2025 preprint, Smithsonian); the video says 'far fewer drops, fewer tears, not zero'. Dramatised: the family, the neighbour and the TV garland, Dad's 'I'm still alive', the gas cloud with a face, the bell for the nerve, the mouse, the onion's helmet and white flag, the samosas. Third video of the 'why?' format."
+  },
+  {
+   "id": "en20",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en20_yawn_yt.mp4",
+    "instagram_reels": "videos/en20_yawn_ig.mp4",
+    "tiktok": "videos/en20_yawn_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en20_yawn_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en20_yawn_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en20_yawn_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en20_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en20_cover.jpg",
+   "length_seconds": 68,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "Why Is Yawning Contagious?",
+   "description": "One yawn and the whole family goes down. It's not low oxygen. Here's scientists' best guess.\n\n#shorts #science #facts #yawning #didyouknow",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#facts",
+    "#yawning",
+    "#didyouknow"
+   ],
+   "pinned_comment": "Be honest: how many times did you yawn watching this? 🥱",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "Seeing, hearing, reading or even thinking about yawning can trigger a yawn (Provine; Psychology Today; Frontiers for Young Minds 2017). Breathing pure oxygen or extra CO2 did not change how often people yawn (Provine's experiment). The leading but unproven idea is that a yawn cools the brain; scientists do not know its function for sure (Frontiers for Young Minds; The Conversation). In a 2008 study 21 of 29 dogs yawned when a person yawned in front of them; later studies were mixed (National Geographic; Scientific American). Dramatised: the family, the sofa domino, the friend's video call, the oxygen mask at home, the volunteers and scientist, the brain with an AC, the dog lab. Fourth video of the 'why?' format."
   }
  ]
 }
