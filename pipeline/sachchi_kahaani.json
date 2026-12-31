@@ -1,9 +1,7 @@
 {
  "current_format": "aisa_kyun from #28 on: READ engine-shorts/tools/aisa_kyun.md BEFORE picking a story (Khaled, 26 Dec 2026)",
- "aisa_kyun_queue": [
-  "paani_mein_ungliyan_sikudti_kyun"
- ],
- "next_number": 32,
+ "aisa_kyun_queue": [],
+ "next_number": 33,
  "used": [
   {
    "n": 1,
@@ -224,6 +222,17 @@
    "follow_line": "Is page pe aise hi ajeeb sawaalon ke jawaab milte hain... jaise Papa ka muh, ghar ka off switch! Pasand nahi... toh bilkul follow mat karna.",
    "story": "Aisa Kyun #4: why seeing a yawn makes you yawn. Night TV: Papa yawns, then Mum, Didi, you, the dog; Papa knocks the whole family out with one yawn 'bina haath lagaaye'; you try to hold it (jaw stuck, watery eyes); a friend on a video call says low oxygen, so you wear an oxygen mask and yawn inside it; an experiment: pure oxygen did not change yawning; twist: scientists' best guess, a yawn is the brain's AC (cool breath, jaw stretch, hot brain cools); seeing, hearing, even thinking is enough to catch it; in one experiment most dogs (21 of 29) caught a human's yawn; nobody knows for sure; you yawned watching this too, and Papa opens his mouth again (loop). Sources: Frontiers for Young Minds 2017, Psychology Today (Provine), The Conversation, National Geographic 2008, Scientific American.",
    "scheduled": "2027-01-03 15:00 Europe/Copenhagen: Instagram via Buffer, YouTube via Muse AI (samayyatri/youtube_uploads.json)"
+  },
+  {
+   "n": 32,
+   "slug": "paani_mein_ungliyan_sikudti_kyun",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "review": "2-agent",
+   "format": "aisa_kyun",
+   "follow_line": "Is page pe aise hi ajeeb sawaalon ke jawaab milte hain... jahan behen pin leke taiyaar khadi hai! Pasand nahi... toh bilkul follow mat karna.",
+   "story": "Aisa Kyun #5: why fingers wrinkle in water. After a long bath your fingers turn to raisins ('80 saal ki, baaki tum 12 ke'); Didi says water got in and you'll swell and pop, calmly takes out a pin; you test it: the sponge swells smooth, the fingers shrink, so water didn't go in (Didi puts the pin away, a little sad); twist: the brain does it on purpose, blood vessels under the skin narrow and the skin folds; proof: a finger with a damaged nerve stays smooth; scientists' guess: grip like rain tyres, wet marbles 12% faster, dry no difference; Didi: 'Pakka?' Not sure, another test found no benefit; you're a car with rain tyres, and Didi's pin is still in her pocket (loop). Sources: Newcastle University 2013, Nature news 2013, Scientific American, PLoS One 2014.",
+   "scheduled": "2027-01-06 15:00 Europe/Copenhagen: Instagram via Buffer, YouTube via Muse AI (samayyatri/youtube_uploads.json)"
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",

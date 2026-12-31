@@ -155,3 +155,20 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
 - Ready props in sk31's scene.py: `sofa()`, `tvset()` (any rotation), `lamp()` (on 0..1), `switch()`, `dog()` (sitting, moods neutral/yawn/sleep/
   happy, lie 0..1, wagging tail), `phone()`, `tank()` (oxygen), `mask()` (clear mask that leaves the mouth visible + hose), `brain()` (heat 0..1,
   sweat, cool air), `ac()`, `bubble()` (thought bubble with a yawning face), `rings()` (sound rings from A to B), `zzz()`, `table()`, `clipboard()`.
+
+## Lessons from #32 (sk32_paani_mein_ungliyan_sikudti_kyun)
+- **Close-up hand:** `bighand()` in sk32's scene.py: palm to the camera, four fingers up + thumb, sleeve in the hero's colour, w 0..1 = wavy ink
+  wrinkle arcs on the fingertip pads (raisin fingers), `dead=i` = that finger stays smooth with a white shine and a yellow "nerve" cable plugged
+  into the finger itself, unplugged from a socket below (a cable starting at the palm did not read). Frame the WHOLE hand (distance ~5-6 at fov
+  40-42): cut fingertips hid the point of the shot.
+- A "something rolls in and stares" prop at the hero's feet needs scale ~1.5 and z ~0.8 in front of him, or the frame bottom cuts it.
+- A raisin is brown (#7a4226) with dark wavy lines; purple read as a hairy monster.
+- Skin cut-open view: `slab()` (pink block, red vessels along the front face that narrow, blood cells flowing, a top layer of flat blobs that
+  turns wavy). Tall narrow blobs on top read as teeth: keep the folds low and wide.
+- A pocket on a dress: sbox on the body front at hip + (0.25, 0.5, 0.7*fat) turned with the character's yaw; something "in the pocket" pops up
+  out of its top edge. A pin held in front of the chest at face height covers the face: hold it low and to the side.
+- Other ready props: `raisin()`, `sponge()` (swells, eyes), `bowl()`, `marbles()`, `tyre()` (treads, spokes, spin), `pushpin()`, `balloon()` (the
+  hero as a balloon with a pop), `thought()`, `bucket()`, `mug_in_hand()` (pouring), `stick()` (walking stick), `stopwatch()`, `rain()`,
+  `car_costume()` (red box car with 4 tyres round the hero's waist); sets bathroom (teal tiles), hand counter, inside the skin, brain room,
+  two labs, rainy road.
+- On a 2-core machine the 540p draft took 67 min and the 1080p clean plate ~12.5 min per 150-frame segment (~2.9 h for 66 s).
