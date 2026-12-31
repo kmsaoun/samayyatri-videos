@@ -701,6 +701,41 @@
     "tiktok"
    ],
    "facts_note": "Seeing, hearing, reading or even thinking about yawning can trigger a yawn (Provine; Psychology Today; Frontiers for Young Minds 2017). Breathing pure oxygen or extra CO2 did not change how often people yawn (Provine's experiment). The leading but unproven idea is that a yawn cools the brain; scientists do not know its function for sure (Frontiers for Young Minds; The Conversation). In a 2008 study 21 of 29 dogs yawned when a person yawned in front of them; later studies were mixed (National Geographic; Scientific American). Dramatised: the family, the sofa domino, the friend's video call, the oxygen mask at home, the volunteers and scientist, the brain with an AC, the dog lab. Fourth video of the 'why?' format."
+  },
+  {
+   "id": "en21",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en21_wrinkly_fingers_yt.mp4",
+    "instagram_reels": "videos/en21_wrinkly_fingers_ig.mp4",
+    "tiktok": "videos/en21_wrinkly_fingers_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en21_wrinkly_fingers_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en21_wrinkly_fingers_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en21_wrinkly_fingers_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en21_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en21_cover.jpg",
+   "length_seconds": 67,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "Why Do Your Fingers Wrinkle in Water?",
+   "description": "Long bath, raisin fingers. It's not water soaking in: your brain does it on purpose. Here's scientists' best guess why.\n\n#shorts #science #facts #fingers #didyouknow",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#facts",
+    "#fingers",
+    "#didyouknow"
+   ],
+   "pinned_comment": "Next bath, check your fingers: your brain is putting on rain tires 🛁🧠",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "Finger wrinkling is caused by blood vessels narrowing under the skin, controlled by the nervous system, not by skin swelling with water (Newcastle University 2013; Nature news 2013; Scientific American). It does not happen when the finger's nerves are damaged, known since the 1930s (Nature). In a 2013 test people moved wet marbles 12% faster with wrinkled fingers, with no difference for dry objects (Kareklas, Nettle & Smulders, Biology Letters 2013); a 2014 study (PLoS One, n=40) found no benefit, so the grip idea is not proven. Dramatised: the hero and his sister, the pin, the sponge test at home, the big hand, the skin cut-open view, the brain cable, the labs and volunteers, the car costume. Fifth video of the 'why?' format."
   }
  ]
 }
