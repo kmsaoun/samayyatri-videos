@@ -172,3 +172,17 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
   `car_costume()` (red box car with 4 tyres round the hero's waist); sets bathroom (teal tiles), hand counter, inside the skin, brain room,
   two labs, rainy road.
 - On a 2-core machine the 540p draft took 67 min and the 1080p clean plate ~12.5 min per 150-frame segment (~2.9 h for 66 s).
+
+## Lessons from #33 (sk33_gola_sir_dard_kyun)
+- A held lolly/gola: put the HAND at head - 1.12 and the ball on a 0.42 stick above it, so the ball sits beside the mouth; a hand at head - 0.5
+  put the ball right over the face.
+- Effects on a face: cold puffs must be small (0.035-0.085) and drift sideways from the mouth; a pain burst goes at head + (0, 0.5, 0.62) with
+  rays ~0.35 long, or it covers the eyes.
+- A stick with a crossbar in a mound reads as a cross (religious): a tiny grave is a mound + one bare stick + a flower.
+- Red blood pipes on a pink palate vanish: use a pale cream-pink surface (#f8d8d0) and make the squeeze big (radius 0.14 -> 0.04 -> 0.23).
+- "Inside the mouth" set (mouth room in sk33's scene.py): palate box with teeth along its front edge, pipes, yellow nerve cable, a tongue blob
+  that can arch up against the roof (a tall narrow tongue column read badly: use one wide blob). A bean walking on the tongue must stand in
+  front of the teeth row (z +1.3) and be filmed from slightly below, or the flat cap hides the face.
+- Ready props: `gola()` (eyes option), `cart()` (box 50 sign "GOLA" reads in noon light), `icecube()`, `dryer()`, `smoke()`, `pain()`,
+  `coldpuffs()`, `bill()` (paper on the forehead), `envelope()`, `mound()`, `cap()` (a hat as a prop so it can be taken off), `run_pose()`.
+- Day street with pale buildings measured 0.500; muted buildings (#b8643a, #2f9080, #b05a80...) and a darker road took it to 0.454.
