@@ -1,7 +1,7 @@
 {
  "current_format": "aisa_kyun from #28 on: READ engine-shorts/tools/aisa_kyun.md BEFORE picking a story (Khaled, 26 Dec 2026)",
  "aisa_kyun_queue": [],
- "next_number": 33,
+ "next_number": 34,
  "used": [
   {
    "n": 1,
@@ -233,6 +233,19 @@
    "follow_line": "Is page pe aise hi ajeeb sawaalon ke jawaab milte hain... jahan behen pin leke taiyaar khadi hai! Pasand nahi... toh bilkul follow mat karna.",
    "story": "Aisa Kyun #5: why fingers wrinkle in water. After a long bath your fingers turn to raisins ('80 saal ki, baaki tum 12 ke'); Didi says water got in and you'll swell and pop, calmly takes out a pin; you test it: the sponge swells smooth, the fingers shrink, so water didn't go in (Didi puts the pin away, a little sad); twist: the brain does it on purpose, blood vessels under the skin narrow and the skin folds; proof: a finger with a damaged nerve stays smooth; scientists' guess: grip like rain tyres, wet marbles 12% faster, dry no difference; Didi: 'Pakka?' Not sure, another test found no benefit; you're a car with rain tyres, and Didi's pin is still in her pocket (loop). Sources: Newcastle University 2013, Nature news 2013, Scientific American, PLoS One 2014.",
    "scheduled": "2027-01-06 15:00 Europe/Copenhagen: Instagram via Buffer, YouTube via Muse AI (samayyatri/youtube_uploads.json)"
+  },
+  {
+   "n": 33,
+   "slug": "gola_sir_dard_kyun",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "review": "2-agent",
+   "format": "aisa_kyun",
+   "follow_line": "Is page pe aise hi ajeeb sawaalon ke jawaab milte hain... jahan ek gole ka bhi funeral hota hai! Pasand nahi... toh bilkul follow mat karna.",
+   "scheduled": "2027-01-07 15:00 Europe/Copenhagen: Instagram via Buffer, YouTube via Muse AI (samayyatri/youtube_uploads.json)",
+   "story": "Aisa Kyun #6: why a cold gola gives you a headache (brain freeze). You win a gola race, AAH; friend: 'Tera dimaag jam gaya. RIP.', ice on your head, two minutes' silence, the vendor takes off his cap; hair dryer: hair becomes a broom; test: ice on the forehead nothing, ice on the roof of the mouth = pain in the forehead; follow joke (the gola's funeral); twist: the brain itself feels no pain; cold touches the palate, small pipes shrink then snap open, a nerve (postman) tells the brain, the brain writes the wrong address (forehead): injury in the mouth, bill on the forehead; harmless, gone in a minute; tongue on the roof / eat slowly might help, no sure cure; friend brags and eats the whole gola: AAH, silence again. Sources: Harvard Health, Johns Hopkins, UCLA Health, Cleveland Clinic, The Conversation, Live Science (REVISIONS.md).",
+   "title": "Gola Khaate Hi Sir Mein Dard Kyun Hota Hai? | Aisa Kyun?",
+   "english": "en22 Why Does Ice Give You a Headache?"
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",
