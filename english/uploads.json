@@ -736,6 +736,41 @@
     "tiktok"
    ],
    "facts_note": "Finger wrinkling is caused by blood vessels narrowing under the skin, controlled by the nervous system, not by skin swelling with water (Newcastle University 2013; Nature news 2013; Scientific American). It does not happen when the finger's nerves are damaged, known since the 1930s (Nature). In a 2013 test people moved wet marbles 12% faster with wrinkled fingers, with no difference for dry objects (Kareklas, Nettle & Smulders, Biology Letters 2013); a 2014 study (PLoS One, n=40) found no benefit, so the grip idea is not proven. Dramatised: the hero and his sister, the pin, the sponge test at home, the big hand, the skin cut-open view, the brain cable, the labs and volunteers, the car costume. Fifth video of the 'why?' format."
+  },
+  {
+   "id": "en22",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en22_ice_headache_yt.mp4",
+    "instagram_reels": "videos/en22_ice_headache_ig.mp4",
+    "tiktok": "videos/en22_ice_headache_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en22_ice_headache_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en22_ice_headache_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en22_ice_headache_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en22_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en22_cover.jpg",
+   "length_seconds": 67,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "Why Does Ice Give You a Headache?",
+   "description": "Cold shaved ice, sudden forehead pain. Your brain can't even feel pain itself: it just reads the signal from the wrong address.\n\n#shorts #science #facts #brainfreeze #didyouknow",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#facts",
+    "#brainfreeze",
+    "#didyouknow"
+   ],
+   "pinned_comment": "Next brain freeze: tongue on the roof of your mouth and eat slower. Works for some, nobody has a sure cure 🍧🧠",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "Cold touching the roof of the mouth or back of the throat makes small blood vessels there tighten and then quickly open; the signal goes via the trigeminal nerve and the brain reads it as coming from the forehead (referred pain). Harmless, usually under two minutes, no proven cure; pressing the tongue to the roof of the mouth, warm water and eating slowly are common tips (Harvard Health, Johns Hopkins, UCLA Health, Cleveland Clinic). The exact mechanism is still debated (The Conversation). Brain tissue itself has no pain receptors (Live Science, BrainFacts). Dramatised: the race, the friend, the gola vendor, the funeral, the hair dryer, the ice-cube test, the nerve as a postman, the brain's clerk, the bill on the forehead. Sixth video of the 'why?' format."
   }
  ]
 }
