@@ -771,6 +771,41 @@
     "tiktok"
    ],
    "facts_note": "Cold touching the roof of the mouth or back of the throat makes small blood vessels there tighten and then quickly open; the signal goes via the trigeminal nerve and the brain reads it as coming from the forehead (referred pain). Harmless, usually under two minutes, no proven cure; pressing the tongue to the roof of the mouth, warm water and eating slowly are common tips (Harvard Health, Johns Hopkins, UCLA Health, Cleveland Clinic). The exact mechanism is still debated (The Conversation). Brain tissue itself has no pain receptors (Live Science, BrainFacts). Dramatised: the race, the friend, the gola vendor, the funeral, the hair dryer, the ice-cube test, the nerve as a postman, the brain's clerk, the bill on the forehead. Sixth video of the 'why?' format."
+  },
+  {
+   "id": "en23",
+   "status": "ready",
+   "video_files": {
+    "youtube_shorts": "videos/en23_voice_recording_yt.mp4",
+    "instagram_reels": "videos/en23_voice_recording_ig.mp4",
+    "tiktok": "videos/en23_voice_recording_ig.mp4"
+   },
+   "video_urls": {
+    "youtube_shorts": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en23_voice_recording_yt.mp4",
+    "instagram_reels": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en23_voice_recording_ig.mp4",
+    "tiktok": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en23_voice_recording_ig.mp4"
+   },
+   "note_for_automation": "Post the _yt file on YouTube (red SUBSCRIBE pop-up) and the _ig file on Instagram/TikTok (blue FOLLOW pop-up). Video loops: the last frame matches the first.",
+   "cover_file": "videos/en23_cover.jpg",
+   "cover_url": "https://raw.githubusercontent.com/kmsaoun/samayyatri-videos/english-shorts/english/videos/en23_cover.jpg",
+   "length_seconds": 65,
+   "format": "1080x1920, 30 fps, H.264 + AAC, -14 LUFS",
+   "title": "Why Does Your Voice Sound Weird on Recordings?",
+   "description": "You hear your own voice through your skull bones too. Your phone doesn't.\n\n#shorts #science #facts #voice #didyouknow",
+   "hashtags": [
+    "#shorts",
+    "#science",
+    "#facts",
+    "#voice",
+    "#didyouknow"
+   ],
+   "pinned_comment": "Try it: block your ears and hum. That deep voice? Only you get to hear it 🎙️😳",
+   "platforms": [
+    "youtube_shorts",
+    "instagram_reels",
+    "tiktok"
+   ],
+   "facts_note": "When you speak you hear your voice by air and through the bones of your head; bone conduction boosts the low frequencies, so you sound deeper to yourself. A recording only picks up the air-conducted sound, which is closer to what other people hear (Scientific American; The Conversation; Live Science). Dramatised: the family group voice note, Grandma's reply, 'seen by 46', the friend, the tape, the sunglasses, the phone with eyes, the board. Seventh video of the 'why?' format."
   }
  ]
 }
