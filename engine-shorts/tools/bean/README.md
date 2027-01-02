@@ -186,3 +186,16 @@ Scene(..., cast=(hero, ...))                             # list every BeanSpec h
 - Ready props: `gola()` (eyes option), `cart()` (box 50 sign "GOLA" reads in noon light), `icecube()`, `dryer()`, `smoke()`, `pain()`,
   `coldpuffs()`, `bill()` (paper on the forehead), `envelope()`, `mound()`, `cap()` (a hat as a prop so it can be taken off), `run_pose()`.
 - Day street with pale buildings measured 0.500; muted buildings (#b8643a, #2f9080, #b05a80...) and a darker road took it to 0.454.
+
+## Lessons from #34 (sk34_apni_awaaz_ajeeb_kyun)
+- **Phone close-ups:** `bigphone()` in sk34's scene.py (chat screen, voice-note bubble with waveform + play triangle, blue double ticks, a
+  delete pop-up with two buttons that flash on press, a grid of up to 46 tiny faces = "seen by", optional eyes). Frame it at distance 2.1-2.5,
+  fov 40. A pressing hand must be SMALL (`hand_at()`: sleeve radius 0.045, hand 0.055): the normal hand size covered the whole bubble.
+- A 2D diagram on a board (`board()`: head in profile, a blue dotted air arc with travelling rings, a white jaw bone with orange pulses, bass rings
+  at the ear) reads well; frame close-ups on the head centre at distance >= 7 (closer cut the ear and the arc).
+- `shades()` (sunglasses that drop onto a head), `tape()` (tape over a mouth, drawn with the head's H), `vib()` (rings round a head), `dogbone()`, `redx()`.
+- "night" light turns white faces blue (the hero stopped reading as the hero): use "dusk" for a dark, moody beat.
+- Colour: a terracotta back wall (#b0683a) with the red sofa and wood floor took warmth from -0.03 (teal walls) to +0.21, over target; a muted
+  sand/beige wall or one cool side wall is the middle ground.
+- A quoted playback line can sound like a phone: band-pass only those seconds of the voice before the mix
+  (`ffmpeg -af "highpass=f=550:enable='between(t,a,b)',lowpass=f=2800:enable='between(t,a,b)'"`).
