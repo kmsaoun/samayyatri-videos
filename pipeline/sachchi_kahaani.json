@@ -1,7 +1,7 @@
 {
  "current_format": "aisa_kyun from #28 on: READ engine-shorts/tools/aisa_kyun.md BEFORE picking a story (Khaled, 26 Dec 2026)",
  "aisa_kyun_queue": [],
- "next_number": 34,
+ "next_number": 35,
  "used": [
   {
    "n": 1,
@@ -246,6 +246,19 @@
    "story": "Aisa Kyun #6: why a cold gola gives you a headache (brain freeze). You win a gola race, AAH; friend: 'Tera dimaag jam gaya. RIP.', ice on your head, two minutes' silence, the vendor takes off his cap; hair dryer: hair becomes a broom; test: ice on the forehead nothing, ice on the roof of the mouth = pain in the forehead; follow joke (the gola's funeral); twist: the brain itself feels no pain; cold touches the palate, small pipes shrink then snap open, a nerve (postman) tells the brain, the brain writes the wrong address (forehead): injury in the mouth, bill on the forehead; harmless, gone in a minute; tongue on the roof / eat slowly might help, no sure cure; friend brags and eats the whole gola: AAH, silence again. Sources: Harvard Health, Johns Hopkins, UCLA Health, Cleveland Clinic, The Conversation, Live Science (REVISIONS.md).",
    "title": "Gola Khaate Hi Sir Mein Dard Kyun Hota Hai? | Aisa Kyun?",
    "english": "en22 Why Does Ice Give You a Headache?"
+  },
+  {
+   "n": 34,
+   "slug": "apni_awaaz_ajeeb_kyun",
+   "kit": "animation-engine",
+   "cast": "bean",
+   "review": "2-agent",
+   "format": "aisa_kyun",
+   "follow_line": "Is page pe aise hi ajeeb sawaalon ke jawaab milte hain... jahan log apni awaaz sunke khud ko mute kar dete hain! Pasand nahi... toh bilkul follow mat karna.",
+   "scheduled": "2027-01-08 15:00 Europe/Copenhagen: Instagram via Buffer, YouTube via Muse AI (samayyatri/youtube_uploads.json)",
+   "story": "Aisa Kyun #7: why your own voice sounds strange in a voice note. You send 'Happy birthday Dadi!' to the family group, play it back: a thin stranger ('someone stole your throat?'); 'Delete for me' by mistake, seen by 46; Dadi: 'Beta, gala kharab hai?'; friend's phone: same voice; ear test: the voice booms inside, deep and hero-like. Twist: two roads, air outside and bone inside (bone adds the deep sound); the phone has no bones and hears only the air voice; so the thin voice is your real voice, everyone hears almost this, and still talks to you. Chill: the hero voice inside only you can hear. Sources: Scientific American, The Conversation, Live Science.",
+   "title": "Voice Note Mein Apni Awaaz Ajeeb Kyun Lagti Hai? | Aisa Kyun?",
+   "english": "en23 Why Does Your Voice Sound Weird on Recordings?"
   }
  ],
  "test_decision": "3D (tests did not beat 3D)",
